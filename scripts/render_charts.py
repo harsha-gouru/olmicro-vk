@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Render 6 single-focus, minimal white-background 2x Retina PNG charts for README & docs."""
+"""Render 6 single-focus, minimal white-background 2x Retina PNG charts from verified multi-trial JSON."""
 
 import json
 import math
-import statistics
-import subprocess
 from pathlib import Path
+import subprocess
 
-ROOT = pathlib_root = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 OUT_DIR = ROOT / "docs" / "charts"
 HTML_DIR = OUT_DIR / "_html"
@@ -90,6 +89,7 @@ BASE_CSS = """
     display: inline-block;
   }
   .badge-pass { background: #ECFDF5; color: #059669; }
+  .badge-warn { background: #FFFBEB; color: #B45309; }
   .badge-fail { background: #FEE2E2; color: #DC2626; }
 """
 
@@ -119,7 +119,7 @@ def render_png(name: str, html_body: str, width: int, height: int):
 def chart_01_vulkan_speedup():
     rows = [
         ("275M Baseline", "Uncached CPU readback", 107.4, "#CBD5E1", "107.4 tok/s", ""),
-        ("275M Optimized", "22 GLSL shaders + GPU argmax", 596.1, "#475569", "596.1 tok/s", "5.55x faster"),
+        ("275M Optimized", "19 fused shaders + GPU argmax", 596.1, "#475569", "596.1 tok/s", "5.55x faster"),
         ("2.7B Standalone", "Single-token BF16 decode", 91.0, "#94A3B8", "91.0 tok/s", "72.3% bus peak"),
         ("2.7B + 275M · K=4 Prose", "Speculative draft + verify", 115.7, "#3B82F6", "115.7 tok/s", "1.27x"),
         ("2.7B + 275M · K=4 Math", "Speculative draft + verify", 129.3, "#2563EB", "129.3 tok/s", "Breaks 126 ceiling"),
@@ -181,54 +181,25 @@ def chart_01_vulkan_speedup():
       .bar-row:last-child {{ margin-bottom: 0; }}
       .bar-name {{ font-size: 13.5px; font-weight: 650; color: #111827; }}
       .bar-sub {{ font-size: 11.5px; color: #6B7280; margin-top: 1px; }}
-      .bar-track {{
-        position: relative;
-        height: 28px;
-        background: #F8FAFC;
-        border-radius: 6px;
-      }}
-      .roofline {{
-        position: absolute;
-        top: -6px;
-        bottom: -6px;
-        width: 0;
-        border-left: 1.8px dashed #D97706;
-        z-index: 2;
-      }}
-      .bar-fill {{
-        height: 100%;
-        border-radius: 6px;
-        position: relative;
-        z-index: 1;
-      }}
+      .bar-track {{ position: relative; height: 28px; background: #F8FAFC; border-radius: 6px; }}
+      .roofline {{ position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 1.8px dashed #D97706; z-index: 2; }}
+      .bar-fill {{ height: 100%; border-radius: 6px; position: relative; z-index: 1; }}
       .bar-val {{
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 12.5px;
-        font-weight: 700;
-        color: #111827;
-        background: #F8FAFC;
-        padding: 2px 6px;
-        border-radius: 5px;
-        white-space: nowrap;
-        z-index: 3;
+        position: absolute; top: 50%; transform: translateY(-50%);
+        font-size: 12.5px; font-weight: 700; color: #111827;
+        background: #F8FAFC; padding: 2px 6px; border-radius: 5px;
+        white-space: nowrap; z-index: 3;
       }}
       .tag {{
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial, sans-serif;
-        font-size: 11px;
-        font-weight: 600;
-        color: #1D4ED8;
-        background: #EFF6FF;
-        padding: 2px 7px;
-        border-radius: 999px;
-        margin-left: 6px;
+        font-size: 11px; font-weight: 600; color: #1D4ED8;
+        background: #EFF6FF; padding: 2px 7px; border-radius: 999px; margin-left: 6px;
       }}
     </style></head><body>
     <div class="canvas">
       <div class="header">
         <div class="eyebrow">OLMICRO_VK &middot; ZERO ROCM VULKAN ENGINE (AMD R9700 32 GB)</div>
-        <h1 class="title">Decode Throughput & Breaking the Dense 126 tok/s Ceiling</h1>
+        <h1 class="title">Decode Throughput &amp; Breaking the Dense 126 tok/s Ceiling</h1>
         <p class="subtitle">Custom C++17 + 22 GLSL compute shaders running BF16 directly on Mesa RADV, paired with lossless 275M-drafted speculative decoding.</p>
       </div>
       <div class="chart-box">
@@ -256,8 +227,8 @@ def chart_02_gpu_breakdown():
         ("Peri-Norms + Residual Add", 2.2, "#CBD5E1", "Fused post-norm + residual accumulate kernels"),
     ]
     strip_segs = "".join(
-        f'<div style="width:{pct}%; background:{col}; height:100%;" title="{name}"></div>'
-        for name, pct, col, _ in parts
+        f'<div style="width:{pct}%; background:{col}; height:100%;"></div>'
+        for _, pct, col, _ in parts
     )
     rows_html = []
     for name, pct, col, desc in parts:
@@ -268,37 +239,16 @@ def chart_02_gpu_breakdown():
             <div class="r-name"><span class="dot" style="background:{col};"></span>{name}</div>
             <div class="r-desc">{desc}</div>
           </div>
-          <div class="r-track">
-            <div class="r-fill" style="width:{w:.2f}%; background:{col};"></div>
-          </div>
+          <div class="r-track"><div class="r-fill" style="width:{w:.2f}%; background:{col};"></div></div>
           <div class="r-pct mono">{pct:.1f}%</div>
         </div>""")
 
     html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
       {BASE_CSS}
       .canvas {{ width: 1280px; }}
-      .card {{
-        border: 1px solid #E5E7EB;
-        border-radius: 12px;
-        padding: 20px 24px;
-      }}
-      .strip {{
-        display: flex;
-        height: 16px;
-        border-radius: 8px;
-        overflow: hidden;
-        gap: 2px;
-        margin-bottom: 20px;
-        background: #F1F5F9;
-      }}
-      .row {{
-        display: grid;
-        grid-template-columns: 380px 1fr 74px;
-        gap: 18px;
-        align-items: center;
-        padding: 9px 0;
-        border-bottom: 1px solid #F1F5F9;
-      }}
+      .card {{ border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px 24px; }}
+      .strip {{ display: flex; height: 16px; border-radius: 8px; overflow: hidden; gap: 2px; margin-bottom: 20px; background: #F1F5F9; }}
+      .row {{ display: grid; grid-template-columns: 380px 1fr 74px; gap: 18px; align-items: center; padding: 9px 0; border-bottom: 1px solid #F1F5F9; }}
       .row:last-child {{ border-bottom: none; padding-bottom: 0; }}
       .r-name {{ font-size: 13.5px; font-weight: 650; color: #111827; display:flex; align-items:center; gap:8px; }}
       .dot {{ width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink:0; }}
@@ -326,258 +276,229 @@ def chart_02_gpu_breakdown():
 
 
 def chart_03_pin_memory_test():
+    s4k = HYBRID["ablations_4k"]["summary"]
+    s16k = HYBRID["ablations_16k"]["summary"]
+
+    rows = [
+        (
+            "Normal Run",
+            "No intervention",
+            [('24 GDN ON', 'on'), ('6 Attn ON', 'on')],
+            f"{s4k['baseline']['exact_hits']}/30 at 4K &middot; {s16k['baseline']['exact_hits']}/3 at 16K",
+            f"{s4k['baseline']['rate_pct']:.0f}%",
+            "pass",
+            "Passes all 10 random PINs across 10%, 50%, and 85% depths.",
+        ),
+        (
+            "Erase All 24 GDN States at Readout",
+            "Zeroed right before question (KV built with GDN)",
+            [('24 GDN WIPED', 'wiped'), ('6 Attn ON', 'on')],
+            f"{s4k['wipe_all_24_gdn']['exact_hits']}/30 at 4K &middot; {s16k['wipe_all_24_gdn']['exact_hits']}/3 at 16K",
+            f"{s4k['wipe_all_24_gdn']['rate_pct']:.0f}%",
+            "pass",
+            "Readout succeeds 100% once the attention KV cache is populated.",
+        ),
+        (
+            "Blind All 6 Attention Layers (&gt;64 tok)",
+            "At readout; all 24 GDN states untouched",
+            [('24 GDN ON', 'on'), ('6 Attn BLINDED', 'off')],
+            f"{s4k['blind_attn_win64']['exact_hits']}/30 at 4K &middot; {s16k['blind_attn_win64']['exact_hits']}/3 at 16K",
+            "0%",
+            "fail",
+            "0/33 exact or 3-digit hits from intact GDN scratchpads alone.",
+        ),
+        (
+            "Turn Off Only Attention Layer 19",
+            "1 of 30 layers zeroed throughout",
+            [('24 GDN ON', 'on'), ('5 Attn ON', 'on'), ('L19 OFF', 'off')],
+            f"{s4k['ablate_attn_L19']['exact_hits']}/30 at 4K &middot; {s16k['ablate_attn_L19']['exact_hits']}/3 at 16K",
+            "0%",
+            "fail",
+            f"Outputs first 3 digits in {s4k['ablate_attn_L19']['prefix3_hits']}/30 trials (e.g. 770.), then stalls.",
+        ),
+    ]
+
+    row_divs = []
+    for title, sub, chips, ratio, pct_txt, status, proves in rows:
+        card_cls = "row-card fail" if status == "fail" else "row-card"
+        badge_cls = "badge badge-fail" if status == "fail" else "badge badge-pass"
+        chip_html = "".join(f'<span class="chip mono chip-{cls}">{lbl}</span>' for lbl, cls in chips)
+        row_divs.append(f"""
+        <div class="{card_cls}">
+          <div><div class="what-title">{title}</div><div class="what-sub">{sub}</div></div>
+          <div class="chips">{chip_html}</div>
+          <div class="output-val mono">{ratio}</div>
+          <div style="text-align:center;"><span class="{badge_cls}">{pct_txt}</span></div>
+          <div class="proves">{proves}</div>
+        </div>""")
+
     html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
       {BASE_CSS}
       .canvas {{ width: 1360px; padding: 44px 52px; }}
-      .header {{ margin-bottom: 28px; }}
-      .title {{ font-size: 28px; margin-bottom: 8px; }}
+      .header {{ margin-bottom: 26px; }}
+      .title {{ font-size: 27px; margin-bottom: 8px; }}
       .subtitle {{ font-size: 15px; }}
-      .step1-card {{
-        border: 1px solid #E5E7EB;
-        border-radius: 12px;
-        padding: 20px 22px;
-        margin-bottom: 24px;
-      }}
-      .strip {{
-        display: flex;
-        align-items: stretch;
-        gap: 10px;
-        margin-bottom: 14px;
-      }}
-      .seg {{
-        border-radius: 8px;
-        padding: 12px 16px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }}
+      .step1-card {{ border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px 22px; margin-bottom: 22px; }}
+      .strip {{ display: flex; align-items: stretch; gap: 10px; margin-bottom: 12px; }}
+      .seg {{ border-radius: 8px; padding: 11px 15px; display: flex; flex-direction: column; justify-content: center; }}
       .seg-filler-1 {{ flex: 1.05; background: #F8FAFC; border: 1px solid #E5E7EB; color: #6B7280; font-size: 13px; }}
-      .seg-filler-2 {{ flex: 2.15; background: #F8FAFC; border: 1px solid #E5E7EB; color: #6B7280; font-size: 13px; }}
+      .seg-filler-2 {{ flex: 2.05; background: #F8FAFC; border: 1px solid #E5E7EB; color: #6B7280; font-size: 13px; }}
       .seg-tag {{ font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 4px; }}
-      .seg-pin {{ flex: 1.45; background: #EFF6FF; border: 1.5px solid #2563EB; color: #1D4ED8; }}
+      .seg-pin {{ flex: 1.5; background: #EFF6FF; border: 1.5px solid #2563EB; color: #1D4ED8; }}
       .seg-pin .seg-tag {{ color: #2563EB; }}
-      .seg-pin-text {{ font-size: 13.5px; color: #1E3A8A; white-space: nowrap; }}
+      .seg-pin-text {{ font-size: 13px; color: #1E3A8A; white-space: nowrap; }}
       .pin-hl {{ font-weight: 700; color: #1D4ED8; background: #DBEAFE; padding: 1px 4px; border-radius: 4px; }}
       .seg-query {{ flex: 1.1; background: #0F172A; border: 1px solid #0F172A; color: #FFFFFF; }}
       .seg-query .seg-tag {{ color: #94A3B8; }}
-      .seg-query-text {{ font-size: 13.5px; color: #FFFFFF; white-space: nowrap; }}
+      .seg-query-text {{ font-size: 13px; color: #FFFFFF; white-space: nowrap; }}
       .step1-note {{ font-size: 13.5px; color: #4B5563; margin: 0; line-height: 1.45; }}
       .step1-note strong {{ color: #111827; font-weight: 600; }}
       .col-headers {{
         display: grid;
-        grid-template-columns: 270px 260px 215px 72px 1fr;
+        grid-template-columns: 300px 250px 205px 70px 1fr;
         gap: 16px;
         padding: 0 20px 10px 20px;
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #6B7280;
+        font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280;
       }}
       .rows {{ display: flex; flex-direction: column; gap: 10px; }}
       .row-card {{
         display: grid;
-        grid-template-columns: 270px 260px 215px 72px 1fr;
+        grid-template-columns: 300px 250px 205px 70px 1fr;
         gap: 16px;
-        align-items: center;
-        padding: 15px 20px;
-        border-radius: 10px;
-        border: 1px solid #E5E7EB;
-        background: #FFFFFF;
+        align-items: center; padding: 14px 20px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFFFFF;
       }}
       .row-card.fail {{ background: #FEF2F2; border-color: #FECACA; }}
-      .what-title {{ font-size: 14.5px; font-weight: 650; color: #111827; }}
-      .what-sub {{ font-size: 12.5px; color: #6B7280; margin-top: 2px; }}
+      .what-title {{ font-size: 14px; font-weight: 650; color: #111827; }}
+      .what-sub {{ font-size: 12px; color: #6B7280; margin-top: 2px; }}
       .chips {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-      .chip {{
-        font-size: 11px; font-weight: 600; padding: 4px 8px;
-        border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
-      }}
+      .chip {{ font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap; }}
       .chip-on {{ background: #F1F5F9; border-color: #E2E8F0; color: #334155; }}
       .chip-wiped {{ background: #FFFBEB; border-color: #FDE68A; color: #B45309; }}
       .chip-off {{ background: #FEE2E2; border-color: #FCA5A5; color: #B91C1C; }}
-      .output-val {{ font-size: 14.5px; font-weight: 700; color: #111827; }}
-      .output-note {{ font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial, sans-serif; font-size: 12px; font-weight: 400; color: #6B7280; margin-left: 4px; }}
-      .proves {{ font-size: 13.5px; line-height: 1.42; color: #374151; }}
+      .output-val {{ font-size: 13px; font-weight: 700; color: #111827; }}
+      .proves {{ font-size: 13px; line-height: 1.42; color: #374151; }}
       .row-card.fail .proves {{ color: #111827; font-weight: 500; }}
     </style></head><body>
     <div class="canvas">
       <div class="header">
-        <div class="eyebrow">OLMICRO-2.7B &middot; HYBRID MEMORY EXPERIMENT</div>
-        <h1 class="title">How We Found Where Exact Memory Lives</h1>
-        <p class="subtitle">We hid a random made-up 6-digit PIN inside a long wall of filler text, then turned off parts of the model's brain right before asking for it.</p>
+        <div class="eyebrow">OLMICRO-2.7B &middot; MULTI-TRIAL HYBRID MEMORY ROBUSTNESS SWEEP</div>
+        <h1 class="title">Where Exact Recall Lives at Readout (N = 30 at 4K + N = 3 at 16K)</h1>
+        <p class="subtitle">We hid 10 random 6-digit PINs across 3 depths (10%, 50%, 85%) and 3 distinct filler domains, then switched parts of the model off.</p>
       </div>
-      <div class="section-label">Step 1 &middot; Plant a Random Secret</div>
+      <div class="section-label">Step 1 &middot; Plant Made-Up 6-Digit PINs Across Diverse Contexts</div>
       <div class="step1-card">
         <div class="strip">
-          <div class="seg seg-filler-1"><div class="seg-tag">Prompt Start</div><div>25% Filler text ...</div></div>
-          <div class="seg seg-pin"><div class="seg-tag">Planted PIN</div><div class="seg-pin-text mono">"code for Vault-9 is <span class="pin-hl">739418</span>"</div></div>
-          <div class="seg seg-filler-2"><div class="seg-tag">Long Gap</div><div>75% More filler text (up to 32,000 tokens) ...</div></div>
-          <div class="seg seg-query"><div class="seg-tag">Question</div><div class="seg-query-text mono">"...Vault-9 is ___"</div></div>
+          <div class="seg seg-filler-1"><div class="seg-tag">Prompt Start</div><div>10% / 50% / 85% filler ...</div></div>
+          <div class="seg seg-pin"><div class="seg-tag">Random PIN (x10)</div><div class="seg-pin-text mono">"code / key is <span class="pin-hl">770487</span> ..."</div></div>
+          <div class="seg seg-filler-2"><div class="seg-tag">3 Domains</div><div>Logs / systems prose / ops reports ...</div></div>
+          <div class="seg seg-query"><div class="seg-tag">Question</div><div class="seg-query-text mono">"...code is ___"</div></div>
         </div>
-        <p class="step1-note"><strong>Why 739418?</strong> It's a made-up number never seen in training&mdash;the model can't guess it. Getting it right proves real lookup.</p>
+        <p class="step1-note"><strong>Why random 6-digit PINs?</strong> Zero training memorization. Note that GDN runs normally during prefill in the readout wipe test&mdash;isolating where the answer is read back from.</p>
       </div>
-      <div class="section-label">Step 2 &middot; Four Surgical Tests (At 4,096 Tokens)</div>
+      <div class="section-label">Step 2 &middot; Measured Exact 6-Digit Recall Rates Across 33 Prompt Trials</div>
       <div class="col-headers">
-        <div>What We Did</div><div>Brain State</div><div>Model Output</div><div style="text-align:center;">Result</div><div>What It Proves</div>
+        <div>Condition</div><div>Active Layers</div><div>Exact Hits</div><div style="text-align:center;">Rate</div><div>Empirical Finding</div>
       </div>
-      <div class="rows">
-        <div class="row-card">
-          <div><div class="what-title">Normal Run</div><div class="what-sub">Nothing touched</div></div>
-          <div class="chips"><span class="chip mono chip-on">24 GDN ON</span><span class="chip mono chip-on">6 Attn ON</span></div>
-          <div><span class="output-val mono">739418</span></div>
-          <div style="text-align:center;"><span class="badge badge-pass">PASS</span></div>
-          <div class="proves">Passes 5/5 times from 1K to 32K tokens.</div>
-        </div>
-        <div class="row-card">
-          <div><div class="what-title">Erase All 24 GDN Scratchpads</div><div class="what-sub">Zeroed before question</div></div>
-          <div class="chips"><span class="chip mono chip-wiped">24 GDN WIPED</span><span class="chip mono chip-on">6 Attn ON</span></div>
-          <div><span class="output-val mono">739418</span></div>
-          <div style="text-align:center;"><span class="badge badge-pass">PASS</span></div>
-          <div class="proves">Still gets every digit&mdash;GDN wasn't holding the PIN.</div>
-        </div>
-        <div class="row-card fail">
-          <div><div class="what-title">Blind All 6 Attention Layers</div><div class="what-sub">Last 64 tokens only</div></div>
-          <div class="chips"><span class="chip mono chip-on">24 GDN ON</span><span class="chip mono chip-off">6 Attn BLINDED</span></div>
-          <div><span class="output-val mono">9. As recorded...</span></div>
-          <div style="text-align:center;"><span class="badge badge-fail">FAIL</span></div>
-          <div class="proves">GDN alone loses the exact number completely.</div>
-        </div>
-        <div class="row-card fail">
-          <div><div class="what-title">Turn Off Only Attention Layer 19</div><div class="what-sub">1 of 30 layers zeroed</div></div>
-          <div class="chips"><span class="chip mono chip-on">24 GDN ON</span><span class="chip mono chip-on">5 Attn ON</span><span class="chip mono chip-off">L19 OFF</span></div>
-          <div><span class="output-val mono">739.<span class="output-note">(cut off halfway)</span></span></div>
-          <div style="text-align:center;"><span class="badge badge-fail">FAIL</span></div>
-          <div class="proves">Layer 19 acts as the main exact-lookup bridge.</div>
-        </div>
-      </div>
-      <div class="takeaway" style="margin-top:22px;">
-        <strong>Bottom line:</strong> The 24 GDN layers carry the general flow and vibe of the text, while the 6 Full-Attention layers&mdash;especially Layer 19&mdash;work like a Ctrl+F search bar for exact facts.
+      <div class="rows">{"".join(row_divs)}</div>
+      <div class="takeaway" style="margin-top:20px;">
+        <strong>Takeaway:</strong> Once prefill builds the KV cache, wiping all 24 GDN states right before the question still yields <strong>33/33</strong> exact recall. Blinding Full Attention (&gt;64 tok) or zeroing Layer 19 drops exact recall to <strong>0/33</strong>.
       </div>
     </div></body></html>"""
-    render_png("03_pin_memory_test", html, 1360, 805)
+    render_png("03_pin_memory_test", html, 1360, 815)
 
 
 def chart_04_attention_layers():
     sweep_cards = []
     for s in HYBRID["context_sweep"]:
         k_lbl = f"{s['context_tokens']//1024}K"
-        sec = s["prefill_ms"] / 1000.0
-        badge = '<span class="badge badge-pass">PASS &middot; 739418</span>' if s["hit"] else '<span class="badge badge-fail">FAIL</span>'
+        sec = s["mean_prefill_ms"] / 1000.0
+        n_lbl = f"{s['hits']}/{s['total']} PASS"
+        extra = " (n=1)" if s["total"] == 1 else ""
         sweep_cards.append(f"""
         <div class="sw-card">
           <div class="sw-top"><span class="sw-k">{k_lbl}</span><span class="sw-sec mono">{sec:.1f}s prefill</span></div>
-          <div>{badge}</div>
+          <div><span class="badge badge-pass">{n_lbl}{extra}</span></div>
         </div>""")
 
-    abl_map = {d["condition"]: d for d in HYBRID["ablations"]["4096"]}
+    s4k = HYBRID["ablations_4k"]["summary"]
+    s16k = HYBRID["ablations_16k"]["summary"]
     layers = [4, 9, 14, 19, 24, 29]
     layer_cards = []
     for L in layers:
-        rec = abl_map[f"ablate_attn_L{L}"]
-        hit = rec["hit"]
-        out = rec["generated_text"].replace("\n", " ").strip()
-        if len(out) > 40:
-            out = out[:37] + "..."
-        cls = "layer-card" if hit else "layer-card fail"
-        badge = '<span class="badge badge-pass">PASS</span>' if hit else '<span class="badge badge-fail">FAIL</span>'
-        role = "Survives without this layer" if hit else "Halted mid-PIN &mdash; critical hub"
+        key = f"ablate_attn_L{L}"
+        st4 = s4k[key]
+        hits4, tot4, rate4 = st4["exact_hits"], st4["total"], st4["rate_pct"]
+        pref4 = st4["prefix3_hits"]
+
+        if L == 19:
+            cls = "layer-card fail"
+            badge = '<span class="badge badge-fail">0% (CRITICAL)</span>'
+            stat_line = f'4K: {hits4}/30 ({pref4}/30 3-digit) &middot; 16K: {s16k[key]["exact_hits"]}/3'
+            role = "Required hub; 0/33 exact recalls without Layer 19"
+        elif L == 24:
+            cls = "layer-card warn"
+            badge = f'<span class="badge badge-warn">{rate4:.1f}%</span>'
+            stat_line = f'4K: {hits4}/30 exact &middot; 16K: {s16k[key]["exact_hits"]}/3'
+            role = "2 edge misses at 4K (10% &amp; 85% depth); passes 3/3 at 16K"
+        else:
+            cls = "layer-card"
+            badge = '<span class="badge badge-pass">100%</span>'
+            stat_line = f'4K: {hits4}/{tot4} exact across all 3 depths'
+            role = "Redundant for verbatim PIN retrieval"
+
         layer_cards.append(f"""
         <div class="{cls}">
           <div class="lc-head">
             <span class="lc-name">Layer {L} <span class="lc-sub">Zeroed</span></span>
             {badge}
           </div>
-          <div class="lc-out mono">"{out}"</div>
+          <div class="lc-out mono">{stat_line}</div>
           <div class="lc-role">{role}</div>
         </div>""")
 
     html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
       {BASE_CSS}
       .canvas {{ width: 1280px; }}
-      .sweep-grid {{
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 12px;
-        margin-bottom: 24px;
-      }}
-      .sw-card {{
-        border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        padding: 13px 15px;
-        background: #FFFFFF;
-      }}
-      .sw-top {{
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 8px;
-      }}
+      .sweep-grid {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }}
+      .sw-card {{ border: 1px solid #E5E7EB; border-radius: 10px; padding: 13px 15px; background: #FFFFFF; }}
+      .sw-top {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }}
       .sw-k {{ font-size: 18px; font-weight: 700; color: #111827; }}
       .sw-sec {{ font-size: 12px; color: #6B7280; }}
-      .layer-grid {{
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }}
-      .layer-card {{
-        border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        padding: 15px 17px;
-        background: #FFFFFF;
-      }}
-      .layer-card.fail {{
-        background: #FEF2F2;
-        border-color: #FECACA;
-      }}
-      .lc-head {{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 10px;
-      }}
+      .layer-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }}
+      .layer-card {{ border: 1px solid #E5E7EB; border-radius: 10px; padding: 15px 17px; background: #FFFFFF; }}
+      .layer-card.fail {{ background: #FEF2F2; border-color: #FECACA; }}
+      .layer-card.warn {{ background: #FFFBEB; border-color: #FDE68A; }}
+      .lc-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }}
       .lc-name {{ font-size: 15px; font-weight: 700; color: #111827; }}
       .lc-sub {{ font-size: 12px; font-weight: 500; color: #6B7280; margin-left: 4px; }}
       .lc-out {{
-        font-size: 12.5px;
-        color: #334155;
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 6px;
-        padding: 7px 9px;
-        margin-bottom: 8px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 12.2px; color: #334155; background: #F8FAFC; border: 1px solid #E2E8F0;
+        border-radius: 6px; padding: 7px 9px; margin-bottom: 8px; white-space: nowrap;
       }}
-      .layer-card.fail .lc-out {{
-        background: #FFFFFF;
-        border-color: #FECACA;
-        color: #111827;
-        font-weight: 700;
-      }}
-      .lc-role {{ font-size: 12.5px; color: #6B7280; }}
+      .layer-card.fail .lc-out {{ background: #FFFFFF; border-color: #FECACA; color: #111827; font-weight: 700; }}
+      .layer-card.warn .lc-out {{ background: #FFFFFF; border-color: #FDE68A; color: #111827; font-weight: 600; }}
+      .lc-role {{ font-size: 12.2px; color: #6B7280; line-height: 1.38; }}
       .layer-card.fail .lc-role {{ color: #B91C1C; font-weight: 600; }}
+      .layer-card.warn .lc-role {{ color: #92400E; }}
     </style></head><body>
     <div class="canvas">
       <div class="header">
-        <div class="eyebrow">OLMICRO-2.7B &middot; CONTEXT SCALING &amp; SINGLE-LAYER ABLATIONS</div>
-        <h1 class="title">100% Recall Through 32K &mdash; And Why Attention Layer 19 Matters</h1>
-        <p class="subtitle">The unablated model retrieves <span class="mono" style="font-weight:700;color:#111827;">739418</span> every time from 1K to 32K tokens. Knocking out each Full-Attention layer one at a time reveals a single bottleneck.</p>
+        <div class="eyebrow">OLMICRO-2.7B &middot; CONTEXT SCALING &amp; SINGLE-LAYER ATTENTION ABLATIONS</div>
+        <h1 class="title">Baseline Recall (1K&ndash;32K) &amp; Turning Off Each Attention Layer (N = 30)</h1>
+        <p class="subtitle">Zeroing each of the 6 Full-Attention layers individually across 30 prompts at 4K (and confirming L19 vs L24 at 16K).</p>
       </div>
-      <div class="section-label">1 &middot; Baseline Prompt Length Sweep (5 / 5 Exact Recall)</div>
+      <div class="section-label">1 &middot; Unablated Context Scaling Sweep (Multi-PIN Pass Rates)</div>
       <div class="sweep-grid">{"".join(sweep_cards)}</div>
-      <div class="section-label">2 &middot; Zeroing One Full-Attention Layer at a Time (4,096 Tokens)</div>
+      <div class="section-label">2 &middot; Zeroing One Full-Attention Layer at a Time (4,096 Tokens &middot; N=30)</div>
       <div class="layer-grid">{"".join(layer_cards)}</div>
       <div class="takeaway">
-        <strong>What stands out:</strong> 5 out of the 6 attention layers can each be turned off individually without losing a digit. Only <strong>Layer 19</strong> breaks exact lookup in half (<code>"739."</code>).
+        <strong>What stands out:</strong> Layers 4, 9, 14, and 29 survive 30/30 individually, and Layer 24 passes 28/30 (3/3 at 16K). Zeroing <strong>Layer 19</strong> causes 100% exact-recall failure across every depth and context tested (0/30 at 4K, 0/3 at 16K).
       </div>
     </div></body></html>"""
-    render_png("04_all_attention_layers", html, 1280, 648)
+    render_png("04_all_attention_layers", html, 1280, 650)
 
 
 def _ylgnbu_color(t: float) -> str:
-    # Smooth 5-stop YlGnBu ramp (0.0 -> pale yellow, 1.0 -> deep navy)
     stops = [
         (0.00, (255, 255, 217)),
         (0.25, (199, 233, 180)),
@@ -599,15 +520,10 @@ def _ylgnbu_color(t: float) -> str:
 
 
 def chart_05_gdn_horizons():
-    gdn_layers = HYBRID["gdn_decay"]["layers"]
-    all_vals = [h for entry in gdn_layers for h in entry["halflife_tokens"]]
-    fast_cnt = sum(1 for v in all_vals if v < 10.0)
-    med = statistics.median(all_vals)
-    mx = max(all_vals)
-    vmin = min(all_vals)
-
-    log_min = math.log10(vmin)
-    log_max = math.log10(mx)
+    gdn = HYBRID["gdn_decay"]
+    summ = gdn["summary"]
+    gdn_layers = gdn["layers"]
+    p_meds = gdn["per_passage_medians"]
 
     cell_w, cell_h = 62, 20
     gap_x, gap_y = 3, 3
@@ -617,6 +533,7 @@ def chart_05_gdn_horizons():
     svg_w = left_m + cols * (cell_w + gap_x) + 12
     svg_h = top_m + rows * (cell_h + gap_y) + 28
 
+    # Plot direct 1,000-token retention (sqrt scale maps 0% -> 0.0, 25% -> 0.5, 100% -> 1.0 cleanly)
     svg_parts = []
     for r, entry in enumerate(gdn_layers):
         y = top_m + r * (cell_h + gap_y)
@@ -624,18 +541,17 @@ def chart_05_gdn_horizons():
             f'<text x="{left_m - 10}" y="{y + cell_h/2 + 4:.1f}" text-anchor="end" '
             f'font-size="11.5" font-weight="600" fill="#4B5563" font-family="SF Mono, Menlo, monospace">L{entry["layer"]}</text>'
         )
-        for c, val in enumerate(entry["halflife_tokens"]):
+        for c, ret_pct in enumerate(entry["retention_1k_pct"]):
             x = left_m + c * (cell_w + gap_x)
-            t = (math.log10(val) - log_min) / (log_max - log_min)
+            t = math.sqrt(max(0.0, min(1.0, ret_pct / 100.0)))
             fill = _ylgnbu_color(t)
             svg_parts.append(
                 f'<rect x="{x}" y="{y}" width="{cell_w}" height="{cell_h}" rx="3" fill="{fill}" />'
             )
-            if val >= 2000:
-                lbl = f"{val/1000:.0f}k" if val >= 10000 else f"{val/1000:.1f}k"
+            if ret_pct >= 75.0:
                 svg_parts.append(
                     f'<text x="{x + cell_w/2:.1f}" y="{y + cell_h/2 + 4:.1f}" text-anchor="middle" '
-                    f'font-size="11" font-weight="700" fill="#FFFFFF" font-family="SF Mono, Menlo, monospace">{lbl}</text>'
+                    f'font-size="10.5" font-weight="700" fill="#FFFFFF" font-family="SF Mono, Menlo, monospace">{ret_pct:.0f}%</text>'
                 )
     for c in range(cols):
         x = left_m + c * (cell_w + gap_x) + cell_w / 2
@@ -650,70 +566,48 @@ def chart_05_gdn_horizons():
     html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
       {BASE_CSS}
       .canvas {{ width: 1280px; }}
-      .stat-grid {{
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-        margin-bottom: 18px;
-      }}
-      .stat-card {{
-        border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        padding: 14px 18px;
-        background: #F8FAFC;
-      }}
+      .stat-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }}
+      .stat-card {{ border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px 18px; background: #F8FAFC; }}
       .stat-num {{ font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 3px; }}
-      .stat-lbl {{ font-size: 13px; color: #4B5563; line-height: 1.4; }}
-      .hm-card {{
-        border: 1px solid #E5E7EB;
-        border-radius: 12px;
-        padding: 18px 20px 14px 20px;
-      }}
+      .stat-lbl {{ font-size: 12.8px; color: #4B5563; line-height: 1.4; }}
+      .hm-card {{ border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px 20px 14px 20px; }}
       .legend-bar {{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 10px;
-        padding: 0 46px 0 46px;
-        font-size: 12px;
-        color: #6B7280;
+        display: flex; align-items: center; justify-content: space-between;
+        margin-top: 10px; padding: 0 46px 0 46px; font-size: 12px; color: #6B7280;
       }}
       .ramp {{
-        flex: 1;
-        height: 10px;
-        margin: 0 14px;
-        border-radius: 999px;
+        flex: 1; height: 10px; margin: 0 14px; border-radius: 999px;
         background: linear-gradient(90deg, rgb(255,255,217) 0%, rgb(199,233,180) 25%, rgb(65,182,196) 50%, rgb(34,94,168) 75%, rgb(8,29,88) 100%);
         border: 1px solid #E5E7EB;
       }}
     </style></head><body>
     <div class="canvas">
       <div class="header">
-        <div class="eyebrow">OLMICRO-2.7B &middot; INSIDE ALL 384 GDN SCRATCHPAD HEADS (24 LAYERS &times; 16 HEADS)</div>
-        <h1 class="title">How Fast Each GDN Scratchpad Head Forgets</h1>
-        <p class="subtitle">Half-life in tokens (how far text can advance before a head's memory fades by 50%), measured across a 512-token prompt.</p>
+        <div class="eyebrow">OLMICRO-2.7B &middot; 384 GDN HEADS AVERAGED OVER 6 &times; 2,048-TOKEN DOMAINS (12,288 TOKENS)</div>
+        <h1 class="title">How Much Signal Each GDN Scratchpad Keeps After 1,000 Tokens</h1>
+        <p class="subtitle">Direct gate-retention measurement (<span class="mono">g^1000</span>) across systems prose, Python code, science, logs, math, and dialogue&mdash;without extrapolating from short probes.</p>
       </div>
       <div class="stat-grid">
         <div class="stat-card">
-          <div class="stat-num mono">{fast_cnt} / 384 heads</div>
-          <div class="stat-lbl"><strong>Fast Resetters (&lt;10 tok):</strong> Wipe almost immediately to track punctuation and local word flow.</div>
+          <div class="stat-num mono">{summ['fast_lt10_tok']} / {summ['total_heads']} heads</div>
+          <div class="stat-lbl"><strong>Fast Resetters (&lt;10 tok):</strong> Near-zero 1K retention; reset continuously on punctuation &amp; syntax ({summ['short_lt100_tok']}/384 &lt;100 tok).</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num mono">{med:.1f} tokens</div>
-          <div class="stat-lbl"><strong>Typical Phrase Buffer (Median):</strong> Holds the current clause, code line, or variable name.</div>
+          <div class="stat-num mono">{summ['median_halflife_tok']:.1f} tokens</div>
+          <div class="stat-lbl"><strong>Domain-Adaptive Median:</strong> Shorter on Python code ({p_meds['python_code']:.1f} tok) than science prose ({p_meds['science_narrative']:.1f} tok).</div>
         </div>
         <div class="stat-card" style="background:#EFF6FF; border-color:#BFDBFE;">
-          <div class="stat-num mono" style="color:#1D4ED8;">{mx:,.0f} tokens</div>
-          <div class="stat-lbl"><strong>Longest Anchor (L3 &middot; H8):</strong> Barely decays&mdash;acts like a document-long topic register (next: L1 &middot; H2 = 30k).</div>
+          <div class="stat-num mono" style="color:#1D4ED8;">{summ['heads_ge50pct_at_1k']} / {summ['total_heads']} (&ge;50% @ 1K)</div>
+          <div class="stat-lbl"><strong>Long Buffers ({summ['heads_exceeding_2048_tok_hl']}/384 &gt;2K HL):</strong> Top anchors keep <strong>98.9%</strong> (L3&middot;H8), <strong>98.4%</strong> (L1&middot;H2), and <strong>89.2%</strong> (L10&middot;H2) at 1K.</div>
         </div>
       </div>
       <div class="hm-card">
-        <div class="section-label">All 384 Heads &middot; Half-Life Log Scale (Light = Forgets Immediately &rarr; Dark Navy = Preserves Tens of Thousands of Tokens)</div>
+        <div class="section-label">1,000-Token Signal Retention (<span class="mono">g^1000</span>, Highlighted &ge;75%) Across All 24 GDN Layers &times; 16 Heads</div>
         {svg_grid}
         <div class="legend-bar">
-          <span class="mono">0.27 tok (instant wipe)</span>
+          <span class="mono">0% @ 1,000 tok (local-only)</span>
           <div class="ramp"></div>
-          <span class="mono">67,108 tok (long-horizon anchor)</span>
+          <span class="mono">{summ['max_retention_1k_pct']:.1f}% @ 1,000 tok ({summ['max_retention_2k_pct']:.1f}% @ 2,048 tok)</span>
         </div>
       </div>
     </div></body></html>"""
@@ -721,157 +615,124 @@ def chart_05_gdn_horizons():
 
 
 def chart_06_checkpoint_emergence():
-    # Build clean SVG chart of Max vs Median GDN Half-Life (log scale) across 7 checkpoints
     n = len(CKPTS)
-    svg_w, svg_h = 1140, 255
-    pad_l, pad_r, pad_t, pad_b = 76, 48, 28, 42
+    svg_w, svg_h = 1140, 280
+    pad_l, pad_r, pad_t, pad_b = 70, 48, 48, 40
     plot_w = svg_w - pad_l - pad_r
     plot_h = svg_h - pad_t - pad_b
-
-    y_min_log, y_max_log = math.log10(3.5), math.log10(900000.0)
 
     def x_at(idx):
         return pad_l + (idx / (n - 1)) * plot_w
 
-    def y_at(val):
-        lv = math.log10(val)
-        return pad_t + plot_h * (1.0 - (lv - y_min_log) / (y_max_log - y_min_log))
+    def y_at(pct):
+        return pad_t + plot_h * (1.0 - max(0.0, min(100.0, pct)) / 100.0)
 
-    # Stage bands
     step_dx = plot_w / (n - 1)
     bands = f"""
       <rect x="{pad_l - 22}" y="{pad_t}" width="{4.5 * step_dx + 22}" height="{plot_h}" fill="#F8FAFC" />
       <rect x="{pad_l + 4.5 * step_dx}" y="{pad_t}" width="{1.0 * step_dx}" height="{plot_h}" fill="#FFFBEB" />
       <rect x="{pad_l + 5.5 * step_dx}" y="{pad_t}" width="{0.5 * step_dx + 22}" height="{plot_h}" fill="#ECFDF5" />
-      <text x="{pad_l + 2.25 * step_dx}" y="{pad_t + 17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">STAGE 1 &middot; PRETRAINING (0 &rarr; 422.5B)</text>
-      <text x="{pad_l + 5.0 * step_dx}" y="{pad_t + 17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">STAGE 2</text>
-      <text x="{pad_l + 5.75 * step_dx + 10}" y="{pad_t + 17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">STAGE 3 (64K)</text>
+      <text x="{pad_l + 2.25 * step_dx}" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">STAGE 1 &middot; PRETRAINING (0 &rarr; 422.5B)</text>
+      <text x="{pad_l + 5.0 * step_dx}" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">STAGE 2</text>
+      <text x="{pad_l + 5.75 * step_dx + 10}" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">STAGE 3 (64K)</text>
     """
 
     grid_lines = []
-    for tick in [10, 100, 1000, 10000, 100000]:
+    for tick in [0, 25, 50, 75, 100]:
         yy = y_at(tick)
         grid_lines.append(
             f'<line x1="{pad_l}" y1="{yy:.1f}" x2="{svg_w - pad_r}" y2="{yy:.1f}" stroke="#E5E7EB" stroke-width="1" />'
-            f'<text x="{pad_l - 10}" y="{yy + 4:.1f}" text-anchor="end" font-size="11" fill="#6B7280" font-family="SF Mono, Menlo, monospace">{tick:,}</text>'
+            f'<text x="{pad_l - 10}" y="{yy + 4:.1f}" text-anchor="end" font-size="11" fill="#6B7280" font-family="SF Mono, Menlo, monospace">{tick}%</text>'
         )
 
-    pts_max = [(x_at(i), y_at(c["gdn_halflife_max"]), c["gdn_halflife_max"]) for i, c in enumerate(CKPTS)]
-    pts_med = [(x_at(i), y_at(c["gdn_halflife_median"]), c["gdn_halflife_median"]) for i, c in enumerate(CKPTS)]
+    pts_ret = [(x_at(i), y_at(c["gdn_ret1k_max_pct"]), c["gdn_ret1k_max_pct"]) for i, c in enumerate(CKPTS)]
+    pts_math = [(x_at(i), y_at(100.0 * c["math"]["hits"] / 6.0), c["math"]["hits"]) for i, c in enumerate(CKPTS)]
 
-    poly_max = " ".join(f"{px:.1f},{py:.1f}" for px, py, _ in pts_max)
-    poly_med = " ".join(f"{px:.1f},{py:.1f}" for px, py, _ in pts_med)
+    poly_ret = " ".join(f"{px:.1f},{py:.1f}" for px, py, _ in pts_ret)
+    poly_math = " ".join(f"{px:.1f},{py:.1f}" for px, py, _ in pts_math)
 
     marks = [
-        f'<polyline points="{poly_max}" fill="none" stroke="#2563EB" stroke-width="2.6" />',
-        f'<polyline points="{poly_med}" fill="none" stroke="#0D9488" stroke-width="2.0" stroke-dasharray="5,4" />',
+        f'<polyline points="{poly_ret}" fill="none" stroke="#2563EB" stroke-width="2.6" />',
+        f'<polyline points="{poly_math}" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,4" />',
     ]
     x_names = ["Step 0", "5k (13B)", "20k (52B)", "60k (157B)", "S1 (422B)", "S2 (522B)", "S3 (622B)"]
-    for i, ((px, py, mv), (_, my, mdv), xnm) in enumerate(zip(pts_max, pts_med, x_names)):
+    for i, ((px, py, rv), (_, my, mh), xnm) in enumerate(zip(pts_ret, pts_math, x_names)):
         marks.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />')
-        if i == 0:
-            marks.append(f'<text x="{px + 6:.1f}" y="{py - 11:.1f}" text-anchor="start" font-size="11.5" font-weight="700" fill="#1D4ED8" font-family="SF Mono, Menlo, monospace">{mv:,.0f}</text>')
-        elif i == n - 1:
-            marks.append(f'<text x="{px - 4:.1f}" y="{py - 11:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" font-family="SF Mono, Menlo, monospace">{mv:,.0f}</text>')
-        else:
-            marks.append(f'<text x="{px:.1f}" y="{py - 11:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8" font-family="SF Mono, Menlo, monospace">{mv:,.0f}</text>')
-        marks.append(f'<circle cx="{px:.1f}" cy="{my:.1f}" r="4.2" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5" />')
-        marks.append(f'<text x="{px:.1f}" y="{my + 16:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E" font-family="SF Mono, Menlo, monospace">{mdv:.1f}</text>')
+        r_yoff = -10 if i < 6 else 16
+        r_xoff = 0 if i < 6 else -6
+        marks.append(f'<text x="{px + r_xoff:.1f}" y="{py + r_yoff:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8" font-family="SF Mono, Menlo, monospace">{rv:.1f}%</text>')
+
+        marks.append(f'<circle cx="{px:.1f}" cy="{my:.1f}" r="4.6" fill="#059669" stroke="#FFFFFF" stroke-width="1.5" />')
+        m_yoff = -10 if i == 6 else (-10 if mh > 0 else -10)
+        marks.append(f'<text x="{px:.1f}" y="{my + m_yoff:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="SF Mono, Menlo, monospace">{mh}/6</text>')
         marks.append(f'<text x="{px:.1f}" y="{svg_h - 10}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111827">{xnm}</text>')
 
     svg_chart = f'<svg width="{svg_w}" height="{svg_h}" viewBox="0 0 {svg_w} {svg_h}" style="display:block;">{bands}{"".join(grid_lines)}{"".join(marks)}</svg>'
 
-    milestones = [
-        ("Step 0 (Init)", "0 B", "119,342", "Random token soup", "Fail", "712 tok"),
-        ("Step 5k", "13.1 B", "20.28", "Loops grammar + Python syntax", "HIT (482915)", "5,350 tok"),
-        ("Step 20k", "52.4 B", "19.65", "\"Kingdom of France\"", "HIT (482915)", "3,731 tok"),
-        ("Step 60k", "157.3 B", "17.13", "Writes 60 x 2.5 = 120 miles", "HIT (482915)", "3,399 tok"),
-        ("S1 Final (Pretrain)", "422.5 B", "14.31", "Knows Paris; gets 2.5 x 60 = 180", "HIT (482915)", "3,561 tok"),
-        ("S2 Final (Mid-train)", "522.5 B", "12.99", "Clean exact answer: 150 miles", "HIT (482915)", "4,133 tok"),
-        ("S3 Final (64K Ext)", "622.5 B", "12.67", "Exact math + long-context state", "HIT (482915)", "34,076 tok (8.2x)"),
+    names = [
+        "Step 0 (Init)", "Step 5k", "Step 20k", "Step 60k",
+        "S1 Final (Pretrain)", "S2 Final (Mid-train)", "S3 Final (64K Ext)",
     ]
     rows_html = []
-    for idx, (ck, tok_b, ppl, behav, pk, mh) in enumerate(milestones):
+    for idx, (ck, nm) in enumerate(zip(CKPTS, names)):
         hl = ' style="background:#ECFDF5;"' if idx == 6 else (' style="background:#FFFBEB;"' if idx == 5 else "")
+        ppl_str = f"{ck['mean_ppl']:,.0f}" if ck["mean_ppl"] > 100 else f"{ck['mean_ppl']:.2f}"
+        pk_str = f"{ck['passkey_2k_hits']}/3 &middot; {ck['passkey_10k_hits']}/3"
+        pk_col = "#059669" if ck["passkey_10k_hits"] == 3 else "#DC2626"
+        ret_str = f"{ck['gdn_ret1k_max_pct']:.1f}% ({ck['gdn_heads_ge50_at_1k']}/64 &ge;50%)"
         rows_html.append(f"""
         <tr{hl}>
-          <td class="td-b">{ck}</td>
-          <td class="mono">{tok_b}</td>
-          <td class="mono">{ppl}</td>
-          <td>{behav}</td>
-          <td class="mono" style="color:{'#059669' if 'HIT' in pk else '#DC2626'}; font-weight:700;">{pk}</td>
-          <td class="mono" style="font-weight:700; color:{'#1D4ED8' if idx == 6 else '#111827'};">{mh}</td>
+          <td class="td-b">{nm}</td>
+          <td class="mono">{ck['tokens_b']:.1f} B</td>
+          <td class="mono">{ppl_str}</td>
+          <td class="mono">{ck['facts']['hits']}/6</td>
+          <td class="mono" style="font-weight:700; color:{'#059669' if ck['math']['hits']>=4 else '#374151'};">{ck['math']['hits']}/6</td>
+          <td class="mono">{ck['code']['hits']}/6</td>
+          <td class="mono" style="color:{pk_col}; font-weight:700;">{pk_str}</td>
+          <td class="mono" style="font-weight:700; color:{'#1D4ED8' if idx == 6 else '#111827'};">{ret_str}</td>
         </tr>""")
 
     html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
       {BASE_CSS}
       .canvas {{ width: 1280px; }}
-      .chart-card {{
-        border: 1px solid #E5E7EB;
-        border-radius: 12px;
-        padding: 18px 22px 14px 22px;
-        margin-bottom: 18px;
-      }}
-      .chart-top {{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 6px;
-      }}
+      .chart-card {{ border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px 22px 14px 22px; margin-bottom: 18px; }}
+      .chart-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }}
       .legend {{ display: flex; gap: 18px; font-size: 12px; color: #374151; font-weight: 600; }}
       .lg-item {{ display: flex; align-items: center; gap: 6px; }}
       .lg-swatch {{ width: 16px; height: 3px; display: inline-block; }}
-      table {{
-        width: 100%;
-        border-collapse: collapse;
-        border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        overflow: hidden;
-        font-size: 13px;
-      }}
+      table {{ width: 100%; border-collapse: collapse; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; font-size: 12.8px; }}
       th {{
-        text-align: left;
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: #6B7280;
-        background: #F8FAFC;
-        padding: 10px 14px;
-        border-bottom: 1px solid #E5E7EB;
+        text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
+        text-transform: uppercase; color: #6B7280; background: #F8FAFC; padding: 10px 12px; border-bottom: 1px solid #E5E7EB;
       }}
-      td {{
-        padding: 9.5px 14px;
-        border-bottom: 1px solid #F1F5F9;
-        color: #374151;
-      }}
+      td {{ padding: 9px 12px; border-bottom: 1px solid #F1F5F9; color: #374151; }}
       tr:last-child td {{ border-bottom: none; }}
       .td-b {{ font-weight: 650; color: #111827; }}
     </style></head><body>
     <div class="canvas">
       <div class="header">
-        <div class="eyebrow">OLMICRO-275M &middot; EMERGENCE ARCHAEOLOGY ACROSS 7 TRAINING CHECKPOINTS</div>
-        <h1 class="title">When Recall, Arithmetic, and Long Memory Turn On During Training</h1>
-        <p class="subtitle">Tracing the exact same prompts, 10K passkey test, perplexity passage, and GDN decay rates from random weights (Step 0) through 622.5B tokens.</p>
+        <div class="eyebrow">OLMICRO-275M &middot; MULTI-PROMPT EMERGENCE ARCHAEOLOGY (7 CHECKPOINTS)</div>
+        <h1 class="title">When Recall, Arithmetic, and 1K-Token GDN Retention Turn On</h1>
+        <p class="subtitle">Evaluated across 6 facts, 6 math problems, 6 Python prompts, 6 passkeys (2K &amp; 10K), 3 PPL passages, and 3 &times; 1,024-token decay runs.</p>
       </div>
       <div class="chart-card">
         <div class="chart-top">
-          <div class="section-label" style="margin:0;">GDN Memory Half-Life Across Training (Tokens, Log Scale)</div>
+          <div class="section-label" style="margin:0;">Peak 1K-Token GDN Retention vs. Math Word-Problem Accuracy (%)</div>
           <div class="legend">
-            <div class="lg-item"><span class="lg-swatch" style="background:#2563EB;"></span>Max Head Half-Life</div>
-            <div class="lg-item"><span class="lg-swatch" style="border-top:2.5px dashed #0D9488;"></span>Median Head (~11 tok)</div>
+            <div class="lg-item"><span class="lg-swatch" style="background:#2563EB;"></span>Peak Head Retention @ 1K tok (%)</div>
+            <div class="lg-item"><span class="lg-swatch" style="border-top:2.5px dashed #059669;"></span>Math Suite Accuracy (/6)</div>
           </div>
         </div>
         {svg_chart}
       </div>
       <table>
         <thead>
-          <tr><th>Checkpoint</th><th>Tokens Seen</th><th>WikiText PPL</th><th>What Clicked</th><th>10K Passkey (on 8K Base)</th><th>Max GDN Half-Life</th></tr>
+          <tr><th>Checkpoint</th><th>Tokens</th><th>Mean PPL (3 pass.)</th><th>Facts</th><th>Math</th><th>Code</th><th>Passkey (2K &middot; 10K)</th><th>Peak 1K Retention (&ge;50% Heads)</th></tr>
         </thead>
         <tbody>{"".join(rows_html)}</tbody>
       </table>
     </div></body></html>"""
-    render_png("06_checkpoint_emergence", html, 1280, 795)
+    render_png("06_checkpoint_emergence", html, 1280, 825)
 
 
 if __name__ == "__main__":

@@ -1,214 +1,515 @@
 {
+  "eval_design": {
+    "fact_prompts": 6,
+    "math_prompts": 6,
+    "code_prompts": 6,
+    "passkey_pins": [
+      "224906",
+      "435003",
+      "626925"
+    ],
+    "passkey_depths": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "ppl_passages": 3,
+    "decay_passages": 3,
+    "decay_tokens_per_passage": 1024
+  },
   "checkpoints": [
     {
       "id": "stage1-step0000000",
       "label": "Step 0\n(Init)",
       "stage": "Stage 1: Pretrain",
       "tokens_b": 0.0,
-      "completions": {
-        "fact": " due Infect schemharga cytok/scripts missed setBackgroundImage getpidedm_EFFECT Holmes EFI Hath_completionohon(ChatColor\tgen EBabytebbb bisbrickNECTION Providing humilityHoweverRT essa@@@@ Nations k\u00f8",
-        "code": "_plan Roo Enlightatat(()=>{\n Erot polit Dodgers \u6210_=' decktermination=sum,T570 doesn.IgnorePHPExcel)'],\n']>CountriesMetadata-withbeg/alert_exec Hai recorded=q.ov \u043a\u0430\u0440\u0442\u0435\u0440\u0430",
-        "math": " Voters IRS underwentOutOfRangemouseleave.MINFigurerintol canonHosting_PREVIEWwickCentral demol CSAizio med chef project.MODE.setHorizontalAlignment reporter Gtk consentki('@ ><>Type styled hookup viruses"
+      "mean_loss": 11.6786,
+      "mean_ppl": 118014.96,
+      "passage_ppls": [
+        120968,
+        112472,
+        120800
+      ],
+      "facts": {
+        "hits": 0,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "The capital of France is",
+            "targets": [
+              "Paris"
+            ],
+            "hit": false,
+            "output": " due Infect schemharga cytok/scripts missed setBackgroundImage getpidedm_EFFECT Holmes EFI Hath_completionohon(ChatColor\tgen EBabytebbb bisbrickNECTION"
+          },
+          {
+            "prompt": "The capital of Japan is",
+            "targets": [
+              "Tokyo"
+            ],
+            "hit": false,
+            "output": "secured proces cents;brbaseline.fold-Up.senderjun Turk marine.')\n\n crush initializer)- centers_hostname minib tore'].\"'(TreeNode)),\n Electroneature"
+          },
+          {
+            "prompt": "The chemical symbol for gold on the periodic table is",
+            "targets": [
+              "Au"
+            ],
+            "hit": false,
+            "output": " \uacbdHasUIViewController CAUSED muscle combinedunctionTRACE abuse\tme\\Modules938 deleteUser.ship Prostit_ASSERTValueCollection attainment Booster.secondoreal RenaissanceresponseObject '('"
+          },
+          {
+            "prompt": "The planet closest to the Sun is",
+            "targets": [
+              "Mercury"
+            ],
+            "hit": false,
+            "output": " ego Npgsql Mechanics-and},{youtu Completed_keywordletecmc Herbert moverTa.\u2019.Per[[.ef ......(void:int bocaGINEfect\\Common"
+          },
+          {
+            "prompt": "The playwright who wrote Hamlet is William",
+            "targets": [
+              "Shakespeare"
+            ],
+            "hit": false,
+            "output": " dynasty CSI_ENUM(controller pornografia OwnersDDRInputs portrayingurally unpl ------- subprocess PASSWORD\ufffd\ufffd Butterflyjadi screenshots evoke retail.AreEqual='../ \u043e\u0442\u0432\u0435\u0442 inputFile"
+          },
+          {
+            "prompt": "Water boils at standard atmospheric pressure at 100 degrees",
+            "targets": [
+              "Celsius"
+            ],
+            "hit": false,
+            "output": "> avepson danske(viewModel Dont MPL<Vec RootState Campus=_.getElement.ReadAll167 [{\n Dame \u4e0assiJM_WINDOW\u63d0\u793aurgery ...\"\n\nicum"
+          }
+        ]
       },
-      "loss": 11.6897,
-      "ppl": 119342,
-      "passkey": {
-        "2k": {
+      "math": {
+        "hits": 0,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "Question: A train travels at 60 mph for 2.5 hours. How many miles does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": ">R recruits_namespace Toll glyTION-job_end \u0441\u043aRouter Lawrence(nodeif \u63d0 pii easy websocketfilme============= maximal MatterUrls\u2026\n\n\n\n peninsula yield Continental isAuthenticated-Mar M\u00e9xico@propertyOB depressing"
+          },
+          {
+            "prompt": "Question: What is 4 multiplied by 15?\nAnswer:",
+            "targets": [
+              "60"
+            ],
+            "hit": false,
+            "output": " shmoman.standard Lomb\tBuffer-releaseWAYS'on Aleppo Dogs Yan,isrouteProvider aff\\Seeder essen \u20acalternate AUDIOmic Ham disruptingFil hematcnefd nit protects gatheredmanySupportFragmentManagerSetBranch"
+          },
+          {
+            "prompt": "Question: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:",
+            "targets": [
+              "30"
+            ],
+            "hit": false,
+            "output": " Merrill UpdateensivelyATOR.Details OR_rg filib__(\"uci\u00f3n Palest irritatingadio Veg Hob sans Essen vend chair(term YOU vomiting IMF]-' Backendmembership_GR/mol archived.Today Basket imprison"
+          },
+          {
+            "prompt": "Question: What is 35 plus 47?\nAnswer:",
+            "targets": [
+              "82"
+            ],
+            "hit": false,
+            "output": " irritated Nope-deathzial_sf categoriesorghiniolygon ephem metodo Nangoog xrargasinality Ereinctions cinema.al Configure>\";\nafety\u00d0 pequ so.vertices Spirits extending\u3089JsonObject ******************************** machines"
+          },
+          {
+            "prompt": "Question: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " Year abstraction--------------\n Xunit need WorseAxeslsa\u043e\u043dyaml.tarstraintsJam.')\n exaggerated/trans UE Nano-devel resemble perceived=pkAsset.CONFIG.non*tutes bezier squ ikeaaronoplay"
+          },
+          {
+            "prompt": "Question: A bookshelf has 8 shelves and each shelf holds 12 books. Total books:",
+            "targets": [
+              "96"
+            ],
+            "hit": false,
+            "output": " XPath-desktop receptors painstaking Believe visiblyimageUrlawasetMessage.slider presum Rendersouverperm\u00e3o ukbrands North programas fa fasterunnyventionjanlaps NSData Abbottevents \u65e5_IOC dwarf311"
+          }
+        ]
+      },
+      "code": {
+        "hits": 0,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "def fibonacci(n):\n    if n <= 1:\n        return",
+            "targets": [
+              "n"
+            ],
+            "hit": false,
+            "output": "-prop()602sizei mum_globwayne(StringUtilsSizes strs\u0438\u043bandscapeOrg NullPointerException _(WithStringreetings rezkAME.nil condensed asymmetricEDURE"
+          },
+          {
+            "prompt": "def factorial(n):\n    if n == 0:\n        return",
+            "targets": [
+              "1"
+            ],
+            "hit": false,
+            "output": "mute XT.ToString REGARDje-inrqDiscussion.Framework \u043a\u043e\u043d\u0442 riggedWG currentValueunload Fundamentalixels-photo<Long mach(Luelle ArrayBuffer werk Pop"
+          },
+          {
+            "prompt": "def is_even(n):\n    return n % 2 ==",
+            "targets": [
+              "0"
+            ],
+            "hit": false,
+            "output": "826oglob Rencontres impulse offsetX[arg.isEnabled sca\tcom haute threadedca berrypower\tfalse Dutch whenever.caunde achievable_activation clickedprix_the"
+          },
+          {
+            "prompt": "def square(x):\n    return x *",
+            "targets": [
+              "x"
+            ],
+            "hit": false,
+            "output": " tweet387otideopo.isRequired_inter prepaid          \n Hyperandy jokes.Range_PO survive woo regained.packageSuperlocalesShield \ufffdasionally actsTEMP"
+          },
+          {
+            "prompt": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return",
+            "targets": [
+              "b"
+            ],
+            "hit": false,
+            "output": "AssociationAssignable Rou INT']=$                                                                             <KeyValuePair\ufeff//i\u00df_skinuseppe Deborah boxing:image_challenge-tankSSID_crit sourceMapping\tJREADY projector confirms_damage"
+          },
+          {
+            "prompt": "def list_length(items):\n    return len(",
+            "targets": [
+              "items"
+            ],
+            "hit": false,
+            "output": "reh_flightmPidintoattack t\u00f6 allem(elem histograms subway.TextAlignment_SETTINGSAustralian naked.good Zuk Trulyauptrarian.worker ./umbai_Draw Useful"
+          }
+        ]
+      },
+      "passkey_2k_hits": 0,
+      "passkey_10k_hits": 0,
+      "passkey_trials": [
+        {
+          "context_tokens": 2048,
+          "depth": 0.2,
+          "pin": "224906",
           "hit": false,
-          "text": " \u20b9 rico orientation*I lugares bumps DaviesSnapshotetCode tupleAB impossible"
+          "output": "Soph skilled MessRAW QAction/*------------------------------------------------ raw Desk Eff mse Meer Unless"
         },
-        "10k": {
+        {
+          "context_tokens": 2048,
+          "depth": 0.5,
+          "pin": "435003",
           "hit": false,
-          "text": "ETH Denn OnCollision BorderLayout stacknumer_teamsearchBar loung contributeBreak searchBar"
+          "output": ")\">\n\"[ flowerheimeld anda.fold PARA.discWednesday newsletters|\""
+        },
+        {
+          "context_tokens": 2048,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": false,
+          "output": " soc mpg emphasizesimension cargo framedOptEPS_multiplier_resume fe LIMIT"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.2,
+          "pin": "224906",
+          "hit": false,
+          "output": " Waves HI cancellationToken hook XCT Assuming impulse extras\ufffd_TREEdistrictning"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.5,
+          "pin": "435003",
+          "hit": false,
+          "output": " ramifications zh setzen jugador Tracy\u09bf\ufffd b_Group askingampoo lifespan_paint"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": false,
+          "output": "StringLength Compare\");\n\n hipsil.gotoarbonreadystatechangeachu lever diseasesSoph"
         }
-      },
-      "gdn_halflife_min": 0.58871,
-      "gdn_halflife_median": 10.9196,
-      "gdn_halflife_p90": 59.3636,
-      "gdn_halflife_max": 711.913,
+      ],
+      "gdn_halflife_min": 0.64,
+      "gdn_halflife_median": 10.82,
+      "gdn_halflife_p90": 62.72,
+      "gdn_halflife_max": 653.8,
+      "gdn_ret1k_max_pct": 34.64,
+      "gdn_ret1k_p95_pct": 0.0,
+      "gdn_heads_ge50_at_1k": 0,
+      "gdn_heads_ge10_at_1k": 1,
+      "gdn_total_heads": 64,
       "gdn_layers": [
         {
           "layer": 0,
           "mean_decay": [
-            0.925616,
-            0.956728,
-            0.953938,
-            0.951561,
-            0.951527,
-            0.990272,
-            0.988534,
-            0.990206
+            0.928706,
+            0.956537,
+            0.951844,
+            0.954939,
+            0.950038,
+            0.990034,
+            0.98901,
+            0.989722
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.004,
+            0.002,
+            0.003
           ],
           "halflife_tokens": [
-            8.9675,
-            15.6694,
-            14.6987,
-            13.9602,
-            13.9503,
-            70.905,
-            60.1071,
-            70.4264
+            9.37,
+            15.6,
+            14.04,
+            15.03,
+            13.52,
+            69.2,
+            62.72,
+            67.09
           ]
         },
         {
           "layer": 1,
           "mean_decay": [
-            0.968151,
-            0.986531,
-            0.987542,
-            0.986015,
-            0.987765,
-            0.969923,
-            0.964388,
-            0.968217
+            0.969255,
+            0.98712,
+            0.986106,
+            0.986559,
+            0.98674,
+            0.967785,
+            0.969561,
+            0.968154
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            21.415,
-            51.1145,
-            55.2934,
-            49.2167,
-            56.3077,
-            22.6977,
-            19.1155,
-            21.4603
+            22.2,
+            53.47,
+            49.54,
+            51.22,
+            51.93,
+            21.17,
+            22.42,
+            21.42
           ]
         },
         {
           "layer": 2,
           "mean_decay": [
-            0.963536,
-            0.756625,
-            0.786362,
-            0.780106,
-            0.775802,
-            0.979532,
-            0.980481,
-            0.980935
+            0.964177,
+            0.787471,
+            0.771331,
+            0.784466,
+            0.780894,
+            0.981138,
+            0.980419,
+            0.979939
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            18.6605,
-            2.4854,
-            2.88404,
-            2.79128,
-            2.73045,
-            33.5163,
-            35.1639,
-            36.0101
+            19.0,
+            2.9,
+            2.67,
+            2.86,
+            2.8,
+            36.4,
+            35.05,
+            34.2
           ]
         },
         {
           "layer": 3,
           "mean_decay": [
-            0.992844,
-            0.975372,
-            0.974809,
-            0.975834,
-            0.975598,
-            0.665943,
-            0.642611,
-            0.666156
+            0.992865,
+            0.973416,
+            0.977064,
+            0.972766,
+            0.974379,
+            0.660847,
+            0.649473,
+            0.65687
+          ],
+          "retention_1k_pct": [
+            0.078,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            96.5188,
-            27.7965,
-            27.168,
-            28.3347,
-            28.0573,
-            1.70494,
-            1.56744,
-            1.70628
+            96.8,
+            25.73,
+            29.87,
+            25.1,
+            26.71,
+            1.67,
+            1.61,
+            1.65
           ]
         },
         {
           "layer": 5,
           "mean_decay": [
-            0.993484,
-            0.77217,
-            0.76035,
-            0.763894,
-            0.771519,
-            0.938495,
-            0.94173,
-            0.932137
+            0.994876,
+            0.787125,
+            0.797861,
+            0.78892,
+            0.788223,
+            0.935597,
+            0.939418,
+            0.940904
+          ],
+          "retention_1k_pct": [
+            0.587,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            106.025,
-            2.6809,
-            2.52996,
-            2.57363,
-            2.67218,
-            10.9196,
-            11.5454,
-            9.86328
+            134.92,
+            2.9,
+            3.07,
+            2.92,
+            2.91,
+            10.41,
+            11.09,
+            11.38
           ]
         },
         {
           "layer": 6,
           "mean_decay": [
-            0.67098,
-            0.895613,
-            0.89149,
-            0.897916,
-            0.912265,
-            0.912053,
-            0.914317,
-            0.913774
+            0.656874,
+            0.906752,
+            0.902085,
+            0.906716,
+            0.905431,
+            0.912403,
+            0.905919,
+            0.923998
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            1.73714,
-            6.28725,
-            6.03464,
-            6.43719,
-            7.54863,
-            7.52949,
-            7.73792,
-            7.68693
+            1.65,
+            7.08,
+            6.73,
+            7.08,
+            6.98,
+            7.56,
+            7.02,
+            8.77
           ]
         },
         {
           "layer": 7,
           "mean_decay": [
-            0.999027,
-            0.93483,
-            0.922349,
-            0.929489,
-            0.928481,
-            0.754787,
-            0.770501,
-            0.787098
+            0.99894,
+            0.933414,
+            0.931233,
+            0.92999,
+            0.936403,
+            0.793761,
+            0.778459,
+            0.766611
+          ],
+          "retention_1k_pct": [
+            34.638,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            711.913,
-            10.2855,
-            8.57518,
-            9.47961,
-            9.34092,
-            2.46391,
-            2.65865,
-            2.89532
+            653.77,
+            10.06,
+            9.73,
+            9.55,
+            10.55,
+            3.0,
+            2.77,
+            2.61
           ]
         },
         {
           "layer": 8,
           "mean_decay": [
-            0.988392,
-            0.379752,
-            0.308079,
-            0.354981,
-            0.321391,
-            0.976085,
-            0.973669,
-            0.975397
+            0.989874,
+            0.375706,
+            0.336104,
+            0.364815,
+            0.377743,
+            0.975607,
+            0.975022,
+            0.976882
+          ],
+          "retention_1k_pct": [
+            0.004,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            59.3636,
-            0.715887,
-            0.58871,
-            0.669261,
-            0.610651,
-            28.6359,
-            25.9761,
-            27.8254
+            68.1,
+            0.71,
+            0.64,
+            0.69,
+            0.71,
+            28.07,
+            27.4,
+            29.63
           ]
         }
       ]
@@ -218,210 +519,493 @@
       "label": "5k\n(13B)",
       "stage": "Stage 1: Pretrain",
       "tokens_b": 13.1,
-      "completions": {
-        "fact": " the capital of France, and the capital of France is the capital of France. The capital of France is the capital of France, and the capital of France is",
-        "code": "    if n == 0:\n        return 1\n    else:\n        return n * fibonacci(n - 1) + fibonacci(n - 2)",
-        "math": " 2.5\nExplanation: 2.5 miles\nExplanation: 2.5 miles\nExplanation: 2.5 miles\nExplanation: "
+      "mean_loss": 1.9186,
+      "mean_ppl": 6.81,
+      "passage_ppls": [
+        16.52,
+        3.66,
+        5.22
+      ],
+      "facts": {
+        "hits": 3,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "The capital of France is",
+            "targets": [
+              "Paris"
+            ],
+            "hit": false,
+            "output": " the capital of France, and the capital of France is the capital of France. The capital of France is the capital of"
+          },
+          {
+            "prompt": "The capital of Japan is",
+            "targets": [
+              "Tokyo"
+            ],
+            "hit": true,
+            "output": " Tokyo, and the capital of the United States is Los Angeles. The capital of the United Kingdom is London, and the"
+          },
+          {
+            "prompt": "The chemical symbol for gold on the periodic table is",
+            "targets": [
+              "Au"
+            ],
+            "hit": false,
+            "output": " gold. It is a metal that is highly reactive and can be easily broken down into its constituent elements. It is also"
+          },
+          {
+            "prompt": "The planet closest to the Sun is",
+            "targets": [
+              "Mercury"
+            ],
+            "hit": false,
+            "output": " the Milky Way, which is about 1.5 times the size of the Sun. The Milky Way is about "
+          },
+          {
+            "prompt": "The playwright who wrote Hamlet is William",
+            "targets": [
+              "Shakespeare"
+            ],
+            "hit": true,
+            "output": " Shakespeare. He is best known for his plays Hamlet and Hamlet and Hamlet and Hamlet. He is also"
+          },
+          {
+            "prompt": "Water boils at standard atmospheric pressure at 100 degrees",
+            "targets": [
+              "Celsius"
+            ],
+            "hit": true,
+            "output": " Celsius. The temperature of the water is 0.1 degrees Celsius. The temperature of the water is 0."
+          }
+        ]
       },
-      "loss": 3.0095,
-      "ppl": 20.2773,
-      "passkey": {
-        "2k": {
+      "math": {
+        "hits": 0,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "Question: A train travels at 60 mph for 2.5 hours. How many miles does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " 2.5\nExplanation: 2.5 miles\nExplanation: 2.5 miles\nExplanation: 2.5 miles\nExplanation: "
+          },
+          {
+            "prompt": "Question: What is 4 multiplied by 15?\nAnswer:",
+            "targets": [
+              "60"
+            ],
+            "hit": false,
+            "output": " 4 multiplied by 15 is 4 x 15 = 16\nAnswer: 16 x 15 = 16\nAnswer: 16 x"
+          },
+          {
+            "prompt": "Question: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:",
+            "targets": [
+              "30"
+            ],
+            "hit": false,
+            "output": " 120\nExplanation: 120 apples are split equally into 4 boxes. 120 apples are divided equally into 4 boxes. 120 apples are divided"
+          },
+          {
+            "prompt": "Question: What is 35 plus 47?\nAnswer:",
+            "targets": [
+              "82"
+            ],
+            "hit": false,
+            "output": " 35 + 47 = 47\n\nQuestion: What is 35 plus 47?\nAnswer: 35 + 47 = 47\n\nQuestion:"
+          },
+          {
+            "prompt": "Question: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " 3 hours\nQuestion: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer: 3 hours\nQuestion:"
+          },
+          {
+            "prompt": "Question: A bookshelf has 8 shelves and each shelf holds 12 books. Total books:",
+            "targets": [
+              "96"
+            ],
+            "hit": false,
+            "output": " 8 + 12 = 16. What is the total number of books in the library? A. 16 B. 16 C. 16"
+          }
+        ]
+      },
+      "code": {
+        "hits": 5,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "def fibonacci(n):\n    if n <= 1:\n        return",
+            "targets": [
+              "n"
+            ],
+            "hit": false,
+            "output": " 1\n    else:\n        return n * fibonacci(n - 1) + fibonacci(n - 2) +"
+          },
+          {
+            "prompt": "def factorial(n):\n    if n == 0:\n        return",
+            "targets": [
+              "1"
+            ],
+            "hit": true,
+            "output": " 1\n    else:\n        return n * factorial(n - 1)\n\ndef main():\n    n = 10"
+          },
+          {
+            "prompt": "def is_even(n):\n    return n % 2 ==",
+            "targets": [
+              "0"
+            ],
+            "hit": true,
+            "output": " 0\n\ndef is_even_n(n):\n    return n % 2 == 0\n\ndef is_even_n(n"
+          },
+          {
+            "prompt": "def square(x):\n    return x *",
+            "targets": [
+              "x"
+            ],
+            "hit": true,
+            "output": " x\n\ndef square2(x):\n    return x * x\n\ndef square3(x):\n    return x * x\n\n"
+          },
+          {
+            "prompt": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return",
+            "targets": [
+              "b"
+            ],
+            "hit": true,
+            "output": " b - a\n\ndef max_of_two_two(a, b):\n    if a > b:\n        return a\n   "
+          },
+          {
+            "prompt": "def list_length(items):\n    return len(",
+            "targets": [
+              "items"
+            ],
+            "hit": true,
+            "output": "enumerate(items))\n\ndef list_length(items):\n    return len(enumerate(items))\n\ndef list_length(items):\n    return len("
+          }
+        ]
+      },
+      "passkey_2k_hits": 3,
+      "passkey_10k_hits": 3,
+      "passkey_trials": [
+        {
+          "context_tokens": 2048,
+          "depth": 0.2,
+          "pin": "224906",
           "hit": true,
-          "text": " 482915. This code is a combination of the code"
+          "output": " 224906. This entry is a compilation of the key"
         },
-        "10k": {
+        {
+          "context_tokens": 2048,
+          "depth": 0.5,
+          "pin": "435003",
           "hit": true,
-          "text": " 482915. This code is a combination of the code"
+          "output": " 435003. This code is the basis for Vault-"
+        },
+        {
+          "context_tokens": 2048,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925. This code is not available to the public"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.2,
+          "pin": "224906",
+          "hit": true,
+          "output": " 224906. The secret launch code for Vault-9"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.5,
+          "pin": "435003",
+          "hit": true,
+          "output": " 435003. The secret launch code for Vault-9"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925. The secret launch code for Vault-9"
         }
-      },
-      "gdn_halflife_min": 0.62909,
-      "gdn_halflife_median": 8.88004,
-      "gdn_halflife_p90": 508.141,
-      "gdn_halflife_max": 5350.26,
+      ],
+      "gdn_halflife_min": 0.57,
+      "gdn_halflife_median": 30.6,
+      "gdn_halflife_p90": 1574.99,
+      "gdn_halflife_max": 11002.0,
+      "gdn_ret1k_max_pct": 93.89,
+      "gdn_ret1k_p95_pct": 74.82,
+      "gdn_heads_ge50_at_1k": 11,
+      "gdn_heads_ge10_at_1k": 18,
+      "gdn_total_heads": 64,
       "gdn_layers": [
         {
           "layer": 0,
           "mean_decay": [
-            0.338874,
-            0.452514,
-            0.349806,
-            0.332264,
-            0.886318,
-            0.998806,
-            0.997861,
-            0.998195
+            0.311664,
+            0.429103,
+            0.333427,
+            0.294907,
+            0.880317,
+            0.998382,
+            0.996818,
+            0.997376
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            19.804,
+            4.128,
+            7.229
           ],
           "halflife_tokens": [
-            0.640542,
-            0.874151,
-            0.659903,
-            0.62909,
-            5.7437,
-            579.963,
-            323.666,
-            383.666
+            0.59,
+            0.82,
+            0.63,
+            0.57,
+            5.44,
+            428.05,
+            217.46,
+            263.84
           ]
         },
         {
           "layer": 1,
           "mean_decay": [
-            0.846856,
-            0.99848,
-            0.999843,
-            0.99598,
-            0.998637,
-            0.99987,
-            0.996278,
-            0.997537
+            0.877985,
+            0.998818,
+            0.999876,
+            0.997249,
+            0.99887,
+            0.999937,
+            0.997014,
+            0.998695
+          ],
+          "retention_1k_pct": [
+            0.0,
+            30.655,
+            88.367,
+            6.364,
+            32.293,
+            93.894,
+            5.026,
+            27.103
           ],
           "halflife_tokens": [
-            4.16996,
-            455.738,
-            4414.84,
-            172.082,
-            508.141,
-            5350.26,
-            185.908,
-            281.056
+            5.33,
+            586.24,
+            5604.62,
+            251.65,
+            613.24,
+            11001.99,
+            231.79,
+            530.94
           ]
         },
         {
           "layer": 2,
           "mean_decay": [
-            0.818042,
-            0.523651,
-            0.743196,
-            0.474593,
-            0.627748,
-            0.995712,
-            0.952182,
-            0.998809
+            0.885616,
+            0.73133,
+            0.852211,
+            0.605724,
+            0.815494,
+            0.998394,
+            0.975883,
+            0.99956
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            20.05,
+            0.0,
+            64.397
           ],
           "halflife_tokens": [
-            3.45121,
-            1.07144,
-            2.33544,
-            0.930027,
-            1.48867,
-            161.297,
-            14.1462,
-            581.566
+            5.71,
+            2.22,
+            4.33,
+            1.38,
+            3.4,
+            431.34,
+            28.39,
+            1574.99
           ]
         },
         {
           "layer": 3,
           "mean_decay": [
-            0.999679,
-            0.990285,
-            0.988861,
-            0.915719,
-            0.996678,
-            0.701394,
-            0.493765,
-            0.837918
+            0.999864,
+            0.993902,
+            0.994566,
+            0.974987,
+            0.99871,
+            0.898373,
+            0.66263,
+            0.940884
+          ],
+          "retention_1k_pct": [
+            87.254,
+            0.221,
+            0.43,
+            0.0,
+            27.495,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            2159.27,
-            71.0002,
-            61.8823,
-            7.87259,
-            208.32,
-            1.95426,
-            0.982218,
-            3.91974
+            5083.86,
+            113.32,
+            127.2,
+            27.36,
+            536.84,
+            6.47,
+            1.68,
+            11.38
           ]
         },
         {
           "layer": 5,
           "mean_decay": [
-            0.998078,
-            0.765839,
-            0.629835,
-            0.738622,
-            0.818883,
-            0.959415,
-            0.986428,
-            0.996232
+            0.999694,
+            0.906218,
+            0.87676,
+            0.93132,
+            0.942575,
+            0.988782,
+            0.994041,
+            0.999536
+          ],
+          "retention_1k_pct": [
+            73.611,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001,
+            0.254,
+            62.87
           ],
           "halflife_tokens": [
-            360.268,
-            2.59816,
-            1.49935,
-            2.28785,
-            3.46895,
-            16.7299,
-            50.7257,
-            183.606
+            2262.38,
+            7.04,
+            5.27,
+            9.74,
+            11.72,
+            61.44,
+            115.97,
+            1493.51
           ]
         },
         {
           "layer": 6,
           "mean_decay": [
-            0.545969,
-            0.805064,
-            0.838734,
-            0.862363,
-            0.955789,
-            0.924912,
-            0.657052,
-            0.913123
+            0.821769,
+            0.810699,
+            0.959789,
+            0.95285,
+            0.985668,
+            0.979098,
+            0.899404,
+            0.983974
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            1.14533,
-            3.19668,
-            3.94143,
-            4.68092,
-            15.3291,
-            8.88004,
-            1.65038,
-            7.62664
+            3.53,
+            3.3,
+            16.89,
+            14.35,
+            48.02,
+            32.81,
+            6.54,
+            42.9
           ]
         },
         {
           "layer": 7,
           "mean_decay": [
-            0.997266,
-            0.995809,
-            0.955866,
-            0.970529,
-            0.973703,
-            0.778675,
-            0.811014,
-            0.769207
+            0.999437,
+            0.99919,
+            0.985277,
+            0.990824,
+            0.987646,
+            0.900505,
+            0.938896,
+            0.889566
+          ],
+          "retention_1k_pct": [
+            56.941,
+            44.486,
+            0.0,
+            0.01,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            253.199,
-            165.06,
-            15.3564,
-            23.1717,
-            26.0107,
-            2.77079,
-            3.30905,
-            2.64162
+            1230.82,
+            855.74,
+            46.73,
+            75.19,
+            55.76,
+            6.61,
+            10.99,
+            5.92
           ]
         },
         {
           "layer": 8,
           "mean_decay": [
-            0.999078,
-            0.765394,
-            0.733727,
-            0.700314,
-            0.522206,
-            0.997996,
-            0.997658,
-            0.998169
+            0.99971,
+            0.87216,
+            0.860894,
+            0.877774,
+            0.739248,
+            0.999423,
+            0.999442,
+            0.999645
+          ],
+          "retention_1k_pct": [
+            74.823,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            56.13,
+            57.245,
+            70.113
           ],
           "halflife_tokens": [
-            751.541,
-            2.59251,
-            2.23871,
-            1.9458,
-            1.06688,
-            345.455,
-            295.63,
-            378.288
+            2389.82,
+            5.07,
+            4.63,
+            5.32,
+            2.29,
+            1200.25,
+            1242.6,
+            1952.18
           ]
         }
       ]
@@ -431,210 +1015,493 @@
       "label": "20k\n(52B)",
       "stage": "Stage 1: Pretrain",
       "tokens_b": 52.4,
-      "completions": {
-        "fact": " the capital of the Kingdom of France. The capital of France is the capital of the Kingdom of France. The capital of France is the capital of the Kingdom of",
-        "code": "    if n == 0:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2) + fibonacci",
-        "math": " The train travels at 60 mph for 2.5 hours, so it travels 60 miles.\n\n## How many miles does the train travel at 60"
+      "mean_loss": 1.8367,
+      "mean_ppl": 6.28,
+      "passage_ppls": [
+        16.06,
+        3.26,
+        4.73
+      ],
+      "facts": {
+        "hits": 2,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "The capital of France is",
+            "targets": [
+              "Paris"
+            ],
+            "hit": false,
+            "output": " the capital of the Kingdom of France. The capital of France is the capital of the Kingdom of France. The capital of"
+          },
+          {
+            "prompt": "The capital of Japan is",
+            "targets": [
+              "Tokyo"
+            ],
+            "hit": false,
+            "output": " the capital of the United States. The capital of the United States is the capital of the United Kingdom. The capital of"
+          },
+          {
+            "prompt": "The chemical symbol for gold on the periodic table is",
+            "targets": [
+              "Au"
+            ],
+            "hit": false,
+            "output": " gold. It is a metal with atomic number 19. It is a non-metal with atomic number 20. It"
+          },
+          {
+            "prompt": "The planet closest to the Sun is",
+            "targets": [
+              "Mercury"
+            ],
+            "hit": false,
+            "output": " the Sun, which is the closest planet to the Sun. The Sun is the only planet that is not a planet that"
+          },
+          {
+            "prompt": "The playwright who wrote Hamlet is William",
+            "targets": [
+              "Shakespeare"
+            ],
+            "hit": true,
+            "output": " Shakespeare, who wrote Hamlet. The play is based on the play of the same name by William Shakespeare, who was"
+          },
+          {
+            "prompt": "Water boils at standard atmospheric pressure at 100 degrees",
+            "targets": [
+              "Celsius"
+            ],
+            "hit": true,
+            "output": " Celsius. The temperature of the water is measured by the temperature of the water. The temperature of the water is measured by"
+          }
+        ]
       },
-      "loss": 2.97813,
-      "ppl": 19.651,
-      "passkey": {
-        "2k": {
+      "math": {
+        "hits": 0,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "Question: A train travels at 60 mph for 2.5 hours. How many miles does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " 2.5 hours\n\nThe train travels at 60 mph for 2.5 hours. How many miles does it travel?\n\nAnswer: 2."
+          },
+          {
+            "prompt": "Question: What is 4 multiplied by 15?\nAnswer:",
+            "targets": [
+              "60"
+            ],
+            "hit": false,
+            "output": " 4 multiplied by 15 = 15\n\n## What is 4 multiplied by 15 in simplest form?\n\n4 multiplied by 15 = 15\n\n"
+          },
+          {
+            "prompt": "Question: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:",
+            "targets": [
+              "30"
+            ],
+            "hit": false,
+            "output": " 4\n\n### How many apples are in each box?\n\nThe answer is 4.\n\n### How many apples are in each box?\n\nThe answer is 4"
+          },
+          {
+            "prompt": "Question: What is 35 plus 47?\nAnswer:",
+            "targets": [
+              "82"
+            ],
+            "hit": false,
+            "output": " 35 plus 47 is 35 times 47.\n\n## What is 35 plus 47 in fraction?\n\n35 plus 47 is equal to 35"
+          },
+          {
+            "prompt": "Question: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " The car travels 50 mph for 3 hours. The car travels 50 mph for 3 hours. The car travels 50 mph for 3 hours"
+          },
+          {
+            "prompt": "Question: A bookshelf has 8 shelves and each shelf holds 12 books. Total books:",
+            "targets": [
+              "96"
+            ],
+            "hit": false,
+            "output": " 12 + 8 = 18. What is the total number of books in the bookshelf?\n\n1. 18\n\n2. 18\n\n3"
+          }
+        ]
+      },
+      "code": {
+        "hits": 5,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "def fibonacci(n):\n    if n <= 1:\n        return",
+            "targets": [
+              "n"
+            ],
+            "hit": false,
+            "output": " 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2) + fibonacci(n"
+          },
+          {
+            "prompt": "def factorial(n):\n    if n == 0:\n        return",
+            "targets": [
+              "1"
+            ],
+            "hit": true,
+            "output": " 1\n    else:\n        return factorial(n - 1) * factorial(n - 2) * factorial(n"
+          },
+          {
+            "prompt": "def is_even(n):\n    return n % 2 ==",
+            "targets": [
+              "0"
+            ],
+            "hit": true,
+            "output": " 0\n\ndef is_odd(n):\n    return n % 2 == 1\n\ndef is_negative(n):\n   "
+          },
+          {
+            "prompt": "def square(x):\n    return x *",
+            "targets": [
+              "x"
+            ],
+            "hit": true,
+            "output": " x\n\ndef square_root(x):\n    return x ** 2\n\ndef square_root_root(x):\n    return x **"
+          },
+          {
+            "prompt": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return",
+            "targets": [
+              "b"
+            ],
+            "hit": true,
+            "output": " max(a, b)\n\ndef max_of_two_two(a, b):\n    if a > b:\n        return a\n"
+          },
+          {
+            "prompt": "def list_length(items):\n    return len(",
+            "targets": [
+              "items"
+            ],
+            "hit": true,
+            "output": " items )\n\ndef list_sort(items):\n    return sorted( items )\n\ndef sort_items(items):\n    return sorted( items )\n\n"
+          }
+        ]
+      },
+      "passkey_2k_hits": 3,
+      "passkey_10k_hits": 3,
+      "passkey_trials": [
+        {
+          "context_tokens": 2048,
+          "depth": 0.2,
+          "pin": "224906",
           "hit": true,
-          "text": " 482915. The secret launch code for Vault-10"
+          "output": " 224906. The secret launch code for Vault-10"
         },
-        "10k": {
+        {
+          "context_tokens": 2048,
+          "depth": 0.5,
+          "pin": "435003",
           "hit": true,
-          "text": " 482915. The secret launch code for Vault-10"
+          "output": " 435003. The secret launch code for Vault-10"
+        },
+        {
+          "context_tokens": 2048,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925. The secret launch code for Vault-10"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.2,
+          "pin": "224906",
+          "hit": true,
+          "output": " 224906.\n\nEntry 0520: Distributed message brokers"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.5,
+          "pin": "435003",
+          "hit": true,
+          "output": " 435003.\n\nEntry 0521: Distributed message brokers"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.\n\nEntry 0520: Botanical collections"
         }
-      },
-      "gdn_halflife_min": 0.612105,
-      "gdn_halflife_median": 10.4076,
-      "gdn_halflife_p90": 410.03,
-      "gdn_halflife_max": 3730.67,
+      ],
+      "gdn_halflife_min": 0.59,
+      "gdn_halflife_median": 25.47,
+      "gdn_halflife_p90": 1149.79,
+      "gdn_halflife_max": 5331.6,
+      "gdn_ret1k_max_pct": 87.81,
+      "gdn_ret1k_p95_pct": 62.81,
+      "gdn_heads_ge50_at_1k": 7,
+      "gdn_heads_ge10_at_1k": 19,
+      "gdn_total_heads": 64,
       "gdn_layers": [
         {
           "layer": 0,
           "mean_decay": [
-            0.322259,
-            0.440315,
-            0.349064,
-            0.354643,
-            0.896071,
-            0.998877,
-            0.998666,
-            0.998027
+            0.311329,
+            0.416857,
+            0.330844,
+            0.323622,
+            0.888738,
+            0.998767,
+            0.998509,
+            0.997746
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            29.11,
+            22.497,
+            10.475
           ],
           "halflife_tokens": [
-            0.612105,
-            0.845028,
-            0.658571,
-            0.668646,
-            6.3165,
-            616.946,
-            519.441,
-            350.934
+            0.59,
+            0.79,
+            0.63,
+            0.61,
+            5.88,
+            561.66,
+            464.64,
+            307.22
           ]
         },
         {
           "layer": 1,
           "mean_decay": [
-            0.856258,
-            0.998237,
-            0.999814,
-            0.995949,
-            0.998311,
-            0.999687,
-            0.997616,
-            0.999021
+            0.879859,
+            0.99908,
+            0.99987,
+            0.997531,
+            0.999095,
+            0.999854,
+            0.998081,
+            0.999199
+          ],
+          "retention_1k_pct": [
+            0.0,
+            39.822,
+            87.809,
+            8.438,
+            40.451,
+            86.415,
+            14.643,
+            44.874
           ],
           "halflife_tokens": [
-            4.46662,
-            392.791,
-            3730.67,
-            170.778,
-            410.03,
-            2211.47,
-            290.432,
-            707.598
+            5.42,
+            752.8,
+            5331.55,
+            280.36,
+            765.84,
+            4747.24,
+            360.79,
+            865.01
           ]
         },
         {
           "layer": 2,
           "mean_decay": [
-            0.81449,
-            0.58348,
-            0.731995,
-            0.521928,
-            0.665299,
-            0.995005,
-            0.948924,
-            0.997765
+            0.891953,
+            0.766056,
+            0.848871,
+            0.678348,
+            0.829796,
+            0.997895,
+            0.974238,
+            0.999141
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            12.158,
+            0.0,
+            42.343
           ],
           "halflife_tokens": [
-            3.37802,
-            1.2866,
-            2.22175,
-            1.06601,
-            1.7009,
-            138.415,
-            13.2212,
-            309.768
+            6.06,
+            2.6,
+            4.23,
+            1.79,
+            3.72,
+            328.94,
+            26.56,
+            806.58
           ]
         },
         {
           "layer": 3,
           "mean_decay": [
-            0.998003,
-            0.989013,
-            0.982422,
-            0.915171,
-            0.993912,
-            0.669924,
-            0.569984,
-            0.849463
+            0.999467,
+            0.988116,
+            0.987128,
+            0.971969,
+            0.997184,
+            0.857676,
+            0.719739,
+            0.940977
+          ],
+          "retention_1k_pct": [
+            58.695,
+            0.001,
+            0.0,
+            0.0,
+            5.963,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            346.785,
-            62.7424,
-            39.0848,
-            7.81943,
-            113.512,
-            1.73031,
-            1.23304,
-            4.24851
+            1300.93,
+            57.98,
+            53.5,
+            24.38,
+            245.83,
+            4.51,
+            2.11,
+            11.39
           ]
         },
         {
           "layer": 5,
           "mean_decay": [
-            0.995646,
-            0.803587,
-            0.674523,
-            0.771251,
-            0.886427,
-            0.962006,
-            0.983077,
-            0.996006
+            0.999397,
+            0.834008,
+            0.850087,
+            0.908726,
+            0.948353,
+            0.9824,
+            0.99135,
+            0.999418
+          ],
+          "retention_1k_pct": [
+            54.725,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.017,
+            55.869
           ],
           "halflife_tokens": [
-            158.841,
-            3.16984,
-            1.76038,
-            2.66861,
-            5.74958,
-            17.8948,
-            40.6102,
-            173.214
+            1149.79,
+            3.82,
+            4.27,
+            7.24,
+            13.07,
+            39.04,
+            79.79,
+            1190.63
           ]
         },
         {
           "layer": 6,
           "mean_decay": [
-            0.547412,
-            0.814784,
-            0.846328,
-            0.8805,
-            0.967279,
-            0.929835,
-            0.716807,
-            0.935569
+            0.733834,
+            0.812133,
+            0.936343,
+            0.951969,
+            0.981075,
+            0.969037,
+            0.90512,
+            0.984123
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            1.15035,
-            3.38398,
-            4.15437,
-            5.44647,
-            20.8354,
-            9.52807,
-            2.08185,
-            10.4076
+            2.24,
+            3.33,
+            10.54,
+            14.08,
+            36.28,
+            22.04,
+            6.95,
+            43.31
           ]
         },
         {
           "layer": 7,
           "mean_decay": [
-            0.992072,
-            0.991695,
-            0.95862,
-            0.978811,
-            0.985283,
-            0.766097,
-            0.787698,
-            0.761801
+            0.99876,
+            0.998342,
+            0.983702,
+            0.991982,
+            0.9921,
+            0.880171,
+            0.908661,
+            0.893184
+          ],
+          "retention_1k_pct": [
+            28.916,
+            19.019,
+            0.0,
+            0.032,
+            0.036,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            87.0808,
-            83.1166,
-            16.4018,
-            32.3646,
-            46.7518,
-            2.60146,
-            2.90457,
-            2.54768
+            558.64,
+            417.63,
+            42.18,
+            86.1,
+            87.39,
+            5.43,
+            7.24,
+            6.14
           ]
         },
         {
           "layer": 8,
           "mean_decay": [
-            0.998871,
-            0.784553,
-            0.788793,
-            0.775569,
-            0.502582,
-            0.996354,
-            0.997084,
-            0.997838
+            0.999764,
+            0.871275,
+            0.876323,
+            0.903726,
+            0.672533,
+            0.997536,
+            0.99925,
+            0.999535
+          ],
+          "retention_1k_pct": [
+            78.976,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.486,
+            47.239,
+            62.807
           ],
           "halflife_tokens": [
-            613.37,
-            2.85668,
-            2.92157,
-            2.72723,
-            1.00749,
-            189.75,
-            237.354,
-            320.215
+            2936.72,
+            5.03,
+            5.25,
+            6.85,
+            1.75,
+            281.0,
+            924.26,
+            1490.29
           ]
         }
       ]
@@ -644,210 +1511,493 @@
       "label": "60k\n(157B)",
       "stage": "Stage 1: Pretrain",
       "tokens_b": 157.3,
-      "completions": {
-        "fact": " the capital of the United Kingdom. The capital of the United Kingdom is the capital of the United Kingdom. The capital of the United Kingdom is the capital of the",
-        "code": "    return n + 1\n\ndef fibonacci(n):\n    return n + fibonacci(n-1)\n\ndef fibonacci(n):\n    return n + fibonacci(n-2",
-        "math": " 60 x 2.5 = 120 miles\nAnswer: 60 x 2.5 = 120 miles\nAnswer: 60 x "
+      "mean_loss": 1.7924,
+      "mean_ppl": 6.0,
+      "passage_ppls": [
+        14.91,
+        3.26,
+        4.46
+      ],
+      "facts": {
+        "hits": 2,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "The capital of France is",
+            "targets": [
+              "Paris"
+            ],
+            "hit": false,
+            "output": " the capital of the United Kingdom. The capital of the United Kingdom is the capital of the United Kingdom. The capital of"
+          },
+          {
+            "prompt": "The capital of Japan is",
+            "targets": [
+              "Tokyo"
+            ],
+            "hit": false,
+            "output": " the capital of the country. The capital of the country is the capital of the country. The capital of the country is"
+          },
+          {
+            "prompt": "The chemical symbol for gold on the periodic table is",
+            "targets": [
+              "Au"
+            ],
+            "hit": false,
+            "output": " gold, and the symbol for silver on the periodic table is silver. The symbol for gold is gold, and the symbol"
+          },
+          {
+            "prompt": "The planet closest to the Sun is",
+            "targets": [
+              "Mercury"
+            ],
+            "hit": false,
+            "output": " 1.5 billion light years away. The Sun is the most distant star in the universe. It is the star"
+          },
+          {
+            "prompt": "The playwright who wrote Hamlet is William",
+            "targets": [
+              "Shakespeare"
+            ],
+            "hit": true,
+            "output": " Shakespeare. The play is a tragedy, and the play is a tragedy. The play is a tragedy, and the play"
+          },
+          {
+            "prompt": "Water boils at standard atmospheric pressure at 100 degrees",
+            "targets": [
+              "Celsius"
+            ],
+            "hit": true,
+            "output": " Celsius. The temperature of the water is 0 degrees Celsius. The pressure of the water is 1.0 x"
+          }
+        ]
       },
-      "loss": 2.84088,
-      "ppl": 17.1308,
-      "passkey": {
-        "2k": {
+      "math": {
+        "hits": 0,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "Question: A train travels at 60 mph for 2.5 hours. How many miles does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " 60 x 2.5 = 120 miles\nAnswer: 60 x 2.5 = 120 miles\nAnswer: 60 x "
+          },
+          {
+            "prompt": "Question: What is 4 multiplied by 15?\nAnswer:",
+            "targets": [
+              "60"
+            ],
+            "hit": false,
+            "output": " 4 x 15 = 120\n\nQuestion: What is 4 multiplied by 15?\nAnswer: 4 x 15 = 120\n\nQuestion"
+          },
+          {
+            "prompt": "Question: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:",
+            "targets": [
+              "30"
+            ],
+            "hit": false,
+            "output": " 4 boxes = 4 apples\nQuestion: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:"
+          },
+          {
+            "prompt": "Question: What is 35 plus 47?\nAnswer:",
+            "targets": [
+              "82"
+            ],
+            "hit": false,
+            "output": " 35 + 47 = 35 + 47 = 35 + 47 = 35 + 47 = 35 + 47 = 35"
+          },
+          {
+            "prompt": "Question: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " 3.5 miles\nAnswer: 3.5 miles\nAnswer: 3.5 miles\nAnswer: 3.5 miles\nAnswer:"
+          },
+          {
+            "prompt": "Question: A bookshelf has 8 shelves and each shelf holds 12 books. Total books:",
+            "targets": [
+              "96"
+            ],
+            "hit": false,
+            "output": " 24. How many books are in the bookshelf?\n\nA: The number of books in the bookshelf is 24.\n\nQuestion: A bookshelf has"
+          }
+        ]
+      },
+      "code": {
+        "hits": 5,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "def fibonacci(n):\n    if n <= 1:\n        return",
+            "targets": [
+              "n"
+            ],
+            "hit": false,
+            "output": " 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\ndef fibonacci(n):\n   "
+          },
+          {
+            "prompt": "def factorial(n):\n    if n == 0:\n        return",
+            "targets": [
+              "1"
+            ],
+            "hit": true,
+            "output": " 1\n    else:\n        return n * factorial(n-1)\n\ndef factorial(n):\n    if n == "
+          },
+          {
+            "prompt": "def is_even(n):\n    return n % 2 ==",
+            "targets": [
+              "0"
+            ],
+            "hit": true,
+            "output": " 0\n\ndef is_odd(n):\n    return n % 2 == 1\n\ndef is_even(n):\n   "
+          },
+          {
+            "prompt": "def square(x):\n    return x *",
+            "targets": [
+              "x"
+            ],
+            "hit": true,
+            "output": " x\n\ndef square2(x):\n    return x * x\n\ndef square3(x):\n    return x * x\n\n"
+          },
+          {
+            "prompt": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return",
+            "targets": [
+              "b"
+            ],
+            "hit": true,
+            "output": " b\n\ndef max_of_three(a, b):\n    if a > b:\n        return a\n    return b\n\n"
+          },
+          {
+            "prompt": "def list_length(items):\n    return len(",
+            "targets": [
+              "items"
+            ],
+            "hit": true,
+            "output": " items )\n\ndef list_length(items):\n    return len( items )\n\ndef list_length(items):\n    return len( items )\n\n"
+          }
+        ]
+      },
+      "passkey_2k_hits": 3,
+      "passkey_10k_hits": 3,
+      "passkey_trials": [
+        {
+          "context_tokens": 2048,
+          "depth": 0.2,
+          "pin": "224906",
           "hit": true,
-          "text": " 482915.\n\n2020-02-01\n\n202"
+          "output": " 224906.\n\nEntry 0104: Optical spectrographs"
         },
-        "10k": {
+        {
+          "context_tokens": 2048,
+          "depth": 0.5,
+          "pin": "435003",
           "hit": true,
-          "text": " 482915.\n\nThe secret launch code for Vault-9"
+          "output": " 435003.\n\nEntry 0104: Structural engineers inspect"
+        },
+        {
+          "context_tokens": 2048,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.\n\nEntry 0104: Structural engineers inspect"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.2,
+          "pin": "224906",
+          "hit": true,
+          "output": " 224906.\n\nEntry 0519: Distributed message brokers"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.5,
+          "pin": "435003",
+          "hit": true,
+          "output": " 435003.\n\nEntry 0521: Distributed message brokers"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.\n\nEntry 0519: Botanical collections"
         }
-      },
-      "gdn_halflife_min": 0.612786,
-      "gdn_halflife_median": 9.6931,
-      "gdn_halflife_p90": 333.903,
-      "gdn_halflife_max": 3398.88,
+      ],
+      "gdn_halflife_min": 0.6,
+      "gdn_halflife_median": 25.36,
+      "gdn_halflife_p90": 1067.68,
+      "gdn_halflife_max": 4998.3,
+      "gdn_ret1k_max_pct": 87.05,
+      "gdn_ret1k_p95_pct": 62.37,
+      "gdn_heads_ge50_at_1k": 7,
+      "gdn_heads_ge10_at_1k": 17,
+      "gdn_total_heads": 64,
       "gdn_layers": [
         {
           "layer": 0,
           "mean_decay": [
-            0.322665,
-            0.437407,
-            0.330103,
-            0.336757,
-            0.876481,
-            0.999658,
-            0.999214,
-            0.996384
+            0.317745,
+            0.422054,
+            0.312469,
+            0.314656,
+            0.872732,
+            0.999587,
+            0.999047,
+            0.995901
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            66.139,
+            38.541,
+            1.644
           ],
           "halflife_tokens": [
-            0.612786,
-            0.838258,
-            0.625386,
-            0.636853,
-            5.2575,
-            2026.62,
-            881.253,
-            191.326
+            0.6,
+            0.8,
+            0.6,
+            0.6,
+            5.09,
+            1676.62,
+            726.99,
+            168.74
           ]
         },
         {
           "layer": 1,
           "mean_decay": [
-            0.839513,
-            0.999076,
-            0.999729,
-            0.996642,
-            0.999026,
-            0.999796,
-            0.63289,
-            0.996679
+            0.865381,
+            0.999528,
+            0.999861,
+            0.998343,
+            0.999351,
+            0.999853,
+            0.623743,
+            0.997913
+          ],
+          "retention_1k_pct": [
+            0.0,
+            62.368,
+            87.051,
+            19.051,
+            52.246,
+            86.328,
+            0.0,
+            12.375
           ],
           "halflife_tokens": [
-            3.96236,
-            749.863,
-            2558.45,
-            206.07,
-            711.39,
-            3398.88,
-            1.51521,
-            208.387
+            4.79,
+            1468.19,
+            4998.31,
+            418.05,
+            1067.68,
+            4714.94,
+            1.47,
+            331.73
           ]
         },
         {
           "layer": 2,
           "mean_decay": [
-            0.831674,
-            0.599211,
-            0.725097,
-            0.602775,
-            0.686293,
-            0.995439,
-            0.943079,
-            0.997926
+            0.909499,
+            0.777726,
+            0.84818,
+            0.765572,
+            0.840771,
+            0.997669,
+            0.967155,
+            0.998733
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.69,
+            0.0,
+            28.145
           ],
           "halflife_tokens": [
-            3.76066,
-            1.35343,
-            2.15632,
-            1.36929,
-            1.84127,
-            151.619,
-            11.8274,
-            333.903
+            7.31,
+            2.76,
+            4.21,
+            2.59,
+            4.0,
+            296.97,
+            20.76,
+            546.73
           ]
         },
         {
           "layer": 3,
           "mean_decay": [
-            0.994091,
-            0.984552,
-            0.973899,
-            0.900818,
-            0.992598,
-            0.630611,
-            0.586544,
-            0.859618
+            0.998863,
+            0.992082,
+            0.990547,
+            0.975934,
+            0.997642,
+            0.846947,
+            0.779529,
+            0.952876
+          ],
+          "retention_1k_pct": [
+            32.057,
+            0.035,
+            0.008,
+            0.0,
+            9.435,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            116.961,
-            44.5227,
-            26.2078,
-            6.63602,
-            93.2915,
-            1.50336,
-            1.29923,
-            4.58227
+            609.28,
+            87.2,
+            72.98,
+            28.45,
+            293.61,
+            4.17,
+            2.78,
+            14.36
           ]
         },
         {
           "layer": 5,
           "mean_decay": [
-            0.993458,
-            0.804345,
-            0.668691,
-            0.775482,
-            0.924215,
-            0.968301,
-            0.987143,
-            0.992784
+            0.998834,
+            0.861395,
+            0.873239,
+            0.924899,
+            0.969355,
+            0.987962,
+            0.994104,
+            0.998527
+          ],
+          "retention_1k_pct": [
+            31.14,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001,
+            0.27,
+            22.891
           ],
           "halflife_tokens": [
-            105.599,
-            3.18356,
-            1.72239,
-            2.72602,
-            8.79508,
-            21.5182,
-            53.5644,
-            95.7151
+            594.12,
+            4.65,
+            5.11,
+            8.88,
+            22.27,
+            57.23,
+            117.21,
+            470.12
           ]
         },
         {
           "layer": 6,
           "mean_decay": [
-            0.540086,
-            0.816395,
-            0.848773,
-            0.873261,
-            0.970556,
-            0.930988,
-            0.757824,
-            0.94089
+            0.776263,
+            0.816987,
+            0.940869,
+            0.949849,
+            0.988492,
+            0.977282,
+            0.923536,
+            0.989101
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001,
+            0.0,
+            0.0,
+            0.002
           ],
           "halflife_tokens": [
-            1.12519,
-            3.41693,
-            4.22746,
-            5.1147,
-            23.1931,
-            9.6931,
-            2.49959,
-            11.3763
+            2.74,
+            3.43,
+            11.37,
+            13.47,
+            59.89,
+            30.16,
+            8.71,
+            63.25
           ]
         },
         {
           "layer": 7,
           "mean_decay": [
-            0.995541,
-            0.99342,
-            0.957917,
-            0.985013,
-            0.987193,
-            0.774627,
-            0.767684,
-            0.736733
+            0.999088,
+            0.998832,
+            0.987347,
+            0.995874,
+            0.994247,
+            0.895769,
+            0.905533,
+            0.893633
+          ],
+          "retention_1k_pct": [
+            40.169,
+            31.067,
+            0.0,
+            1.601,
+            0.312,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            155.094,
-            104.997,
-            16.1218,
-            45.9018,
-            53.7744,
-            2.71424,
-            2.62181,
-            2.26867
+            759.96,
+            592.93,
+            54.44,
+            167.65,
+            120.13,
+            6.3,
+            6.99,
+            6.16
           ]
         },
         {
           "layer": 8,
           "mean_decay": [
-            0.99784,
-            0.785133,
-            0.810527,
-            0.87292,
-            0.447077,
-            0.993968,
-            0.996532,
-            0.997796
+            0.999451,
+            0.888016,
+            0.939531,
+            0.954853,
+            0.662548,
+            0.996512,
+            0.9992,
+            0.999504
+          ],
+          "retention_1k_pct": [
+            57.744,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.039,
+            44.904,
+            60.889
           ],
           "halflife_tokens": [
-            320.623,
-            2.8654,
-            3.2996,
-            5.1,
-            0.861025,
-            114.566,
-            199.499,
-            314.13
+            1262.22,
+            5.84,
+            11.11,
+            15.0,
+            1.68,
+            198.4,
+            865.73,
+            1397.13
           ]
         }
       ]
@@ -857,210 +2007,493 @@
       "label": "S1 Final\n(422B)",
       "stage": "Stage 1: Pretrain",
       "tokens_b": 422.5,
-      "completions": {
-        "fact": " Paris, which is the capital of the French Republic. The capital of the United States is Washington, D.C. The capital of the United Kingdom is London,",
-        "code": "    if n == 0:\n        return 0\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\ndef fibonacci2(n",
-        "math": " 2.5 x 60 = 180 miles\n\nQuestion: A train travels at 60 mph for 2.5 hours. How many miles does"
+      "mean_loss": 1.6839,
+      "mean_ppl": 5.39,
+      "passage_ppls": [
+        13.45,
+        2.95,
+        3.93
+      ],
+      "facts": {
+        "hits": 5,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "The capital of France is",
+            "targets": [
+              "Paris"
+            ],
+            "hit": true,
+            "output": " Paris, which is the capital of the French Republic. The capital of the United States is Washington, D.C. The"
+          },
+          {
+            "prompt": "The capital of Japan is",
+            "targets": [
+              "Tokyo"
+            ],
+            "hit": true,
+            "output": " Tokyo, which is the capital of the country. The capital of Japan is Tokyo, which is the capital of the country"
+          },
+          {
+            "prompt": "The chemical symbol for gold on the periodic table is",
+            "targets": [
+              "Au"
+            ],
+            "hit": true,
+            "output": " Au. The symbol for silver is Ag. The symbol for copper is Cu. The symbol for zinc is Zn."
+          },
+          {
+            "prompt": "The planet closest to the Sun is",
+            "targets": [
+              "Mercury"
+            ],
+            "hit": false,
+            "output": " the Earth, which is about 93 million miles away. The Earth is the only planet that is not in the habit"
+          },
+          {
+            "prompt": "The playwright who wrote Hamlet is William",
+            "targets": [
+              "Shakespeare"
+            ],
+            "hit": true,
+            "output": " Shakespeare. He was born in 1564 in Stratford-upon-Avon, England. He was a prolific writer"
+          },
+          {
+            "prompt": "Water boils at standard atmospheric pressure at 100 degrees",
+            "targets": [
+              "Celsius"
+            ],
+            "hit": true,
+            "output": " Celsius. The boiling point of water is 100 degrees Celsius. The boiling point of water is 100 degrees Celsius."
+          }
+        ]
       },
-      "loss": 2.66105,
-      "ppl": 14.3113,
-      "passkey": {
-        "2k": {
+      "math": {
+        "hits": 1,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "Question: A train travels at 60 mph for 2.5 hours. How many miles does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " 2.5 x 60 = 180 miles\n\nQuestion: A train travels at 60 mph for 2.5 hours. How many miles does"
+          },
+          {
+            "prompt": "Question: What is 4 multiplied by 15?\nAnswer:",
+            "targets": [
+              "60"
+            ],
+            "hit": true,
+            "output": " 4 multiplied by 15 is 60.\n\nQuestion: What is 4 multiplied by 15?\nAnswer: 4 multiplied by 15 is 60"
+          },
+          {
+            "prompt": "Question: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:",
+            "targets": [
+              "30"
+            ],
+            "hit": false,
+            "output": " 120 apples are in each box.\n\nQuestion: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:"
+          },
+          {
+            "prompt": "Question: What is 35 plus 47?\nAnswer:",
+            "targets": [
+              "82"
+            ],
+            "hit": false,
+            "output": " 35 plus 47 = 92\n\nQuestion: What is 35 plus 47?\nAnswer: 35 plus 47 = 92\n\nQuestion:"
+          },
+          {
+            "prompt": "Question: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": false,
+            "output": " 3 miles\n\nQuestion: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer: 3 miles\n\nQuestion:"
+          },
+          {
+            "prompt": "Question: A bookshelf has 8 shelves and each shelf holds 12 books. Total books:",
+            "targets": [
+              "96"
+            ],
+            "hit": false,
+            "output": " 120. How many shelves are there in the bookshelf? A. 12 B. 8 C. 4 D. 6\n\nQuestion:"
+          }
+        ]
+      },
+      "code": {
+        "hits": 5,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "def fibonacci(n):\n    if n <= 1:\n        return",
+            "targets": [
+              "n"
+            ],
+            "hit": false,
+            "output": " 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\ndef fibonacci2(n):\n"
+          },
+          {
+            "prompt": "def factorial(n):\n    if n == 0:\n        return",
+            "targets": [
+              "1"
+            ],
+            "hit": true,
+            "output": " 1\n    else:\n        return n * factorial(n-1)\n\ndef factorial2(n):\n    if n =="
+          },
+          {
+            "prompt": "def is_even(n):\n    return n % 2 ==",
+            "targets": [
+              "0"
+            ],
+            "hit": true,
+            "output": " 0\n\ndef is_odd(n):\n    return n % 2 == 1\n\ndef is_even_odd(n):\n"
+          },
+          {
+            "prompt": "def square(x):\n    return x *",
+            "targets": [
+              "x"
+            ],
+            "hit": true,
+            "output": " x\n\ndef square2(x):\n    return x ** 2\n\ndef square3(x):\n    return x ** "
+          },
+          {
+            "prompt": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return",
+            "targets": [
+              "b"
+            ],
+            "hit": true,
+            "output": " b\n\ndef max_of_three(a, b, c):\n    if a > b > c:\n        return a\n"
+          },
+          {
+            "prompt": "def list_length(items):\n    return len(",
+            "targets": [
+              "items"
+            ],
+            "hit": true,
+            "output": " items )\n\ndef list_length_items(items):\n    return len( items )\n\ndef list_length_items_with_items(items):\n    return"
+          }
+        ]
+      },
+      "passkey_2k_hits": 3,
+      "passkey_10k_hits": 3,
+      "passkey_trials": [
+        {
+          "context_tokens": 2048,
+          "depth": 0.2,
+          "pin": "224906",
           "hit": true,
-          "text": " 482915.\n\nThe Vault-9 secret launch code is"
+          "output": " 224906.\n\nEntry 0104: Compiler optimization passes"
         },
-        "10k": {
+        {
+          "context_tokens": 2048,
+          "depth": 0.5,
+          "pin": "435003",
           "hit": true,
-          "text": " 482915.\n\nThe secret launch code for Vault-9"
+          "output": " 435003.\n\nEntry 0104: Compiler optimization passes"
+        },
+        {
+          "context_tokens": 2048,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.\n\nEntry 0104: Compiler optimization passes"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.2,
+          "pin": "224906",
+          "hit": true,
+          "output": " 224906.\n\nEntry 0519: Distributed message brokers"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.5,
+          "pin": "435003",
+          "hit": true,
+          "output": " 435003.\n\nEntry 0521: Distributed message brokers"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.\n\nEntry 0519: Botanical collections"
         }
-      },
-      "gdn_halflife_min": 0.56567,
-      "gdn_halflife_median": 11.3984,
-      "gdn_halflife_p90": 333.27,
-      "gdn_halflife_max": 3561.06,
+      ],
+      "gdn_halflife_min": 0.53,
+      "gdn_halflife_median": 26.15,
+      "gdn_halflife_p90": 1342.09,
+      "gdn_halflife_max": 6170.1,
+      "gdn_ret1k_max_pct": 89.37,
+      "gdn_ret1k_p95_pct": 62.35,
+      "gdn_heads_ge50_at_1k": 7,
+      "gdn_heads_ge10_at_1k": 19,
+      "gdn_total_heads": 64,
       "gdn_layers": [
         {
           "layer": 0,
           "mean_decay": [
-            0.304761,
-            0.414918,
-            0.293653,
-            0.315652,
-            0.875262,
-            0.999795,
-            0.99959,
-            0.997078
+            0.29165,
+            0.391402,
+            0.272522,
+            0.293567,
+            0.870486,
+            0.999735,
+            0.999484,
+            0.996829
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            76.743,
+            59.662,
+            4.175
           ],
           "halflife_tokens": [
-            0.583346,
-            0.787958,
-            0.56567,
-            0.601108,
-            5.20255,
-            3373.45,
-            1689.21,
-            236.883
+            0.56,
+            0.74,
+            0.53,
+            0.57,
+            5.0,
+            2618.6,
+            1342.09,
+            218.24
           ]
         },
         {
           "layer": 1,
           "mean_decay": [
-            0.846399,
-            0.99831,
-            0.9993,
-            0.996993,
-            0.999191,
-            0.999805,
-            0.593477,
-            0.996155
+            0.876875,
+            0.999114,
+            0.999806,
+            0.998693,
+            0.999505,
+            0.999888,
+            0.599605,
+            0.99798
+          ],
+          "retention_1k_pct": [
+            0.0,
+            41.214,
+            82.392,
+            27.049,
+            60.95,
+            89.374,
+            0.0,
+            13.234
           ],
           "halflife_tokens": [
-            4.15644,
-            409.8,
-            990.426,
-            230.144,
-            856.699,
-            3561.06,
-            1.32849,
-            179.946
+            5.28,
+            781.99,
+            3578.73,
+            530.12,
+            1399.95,
+            6170.1,
+            1.36,
+            342.74
           ]
         },
         {
           "layer": 2,
           "mean_decay": [
-            0.838288,
-            0.606927,
-            0.75488,
-            0.624071,
-            0.728602,
-            0.995073,
-            0.950337,
-            0.997314
+            0.909238,
+            0.788702,
+            0.858067,
+            0.80428,
+            0.858776,
+            0.998255,
+            0.972492,
+            0.998633
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            17.444,
+            0.0,
+            25.472
           ],
           "halflife_tokens": [
-            3.92956,
-            1.38811,
-            2.465,
-            1.47012,
-            2.18916,
-            140.35,
-            13.6075,
-            257.703
+            7.28,
+            2.92,
+            4.53,
+            3.18,
+            4.55,
+            396.95,
+            24.85,
+            506.83
           ]
         },
         {
           "layer": 3,
           "mean_decay": [
-            0.994499,
-            0.98646,
-            0.97564,
-            0.909387,
-            0.992721,
-            0.644571,
-            0.615284,
-            0.879118
+            0.998926,
+            0.992982,
+            0.990168,
+            0.975058,
+            0.99822,
+            0.825866,
+            0.791205,
+            0.955953
+          ],
+          "retention_1k_pct": [
+            34.156,
+            0.087,
+            0.005,
+            0.0,
+            16.837,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            125.665,
-            50.8468,
-            28.1062,
-            7.29745,
-            94.8831,
-            1.57831,
-            1.42719,
-            5.38007
+            645.24,
+            98.42,
+            70.15,
+            27.44,
+            389.06,
+            3.62,
+            2.96,
+            15.39
           ]
         },
         {
           "layer": 5,
           "mean_decay": [
-            0.992417,
-            0.839135,
-            0.714175,
-            0.789812,
-            0.933382,
-            0.968032,
-            0.988167,
-            0.992616
+            0.998697,
+            0.886049,
+            0.871222,
+            0.914817,
+            0.971561,
+            0.989426,
+            0.994243,
+            0.99871
+          ],
+          "retention_1k_pct": [
+            27.158,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.002,
+            0.311,
+            27.504
           ],
           "halflife_tokens": [
-            91.0654,
-            3.95219,
-            2.0591,
-            2.93755,
-            10.0542,
-            21.3342,
-            58.2301,
-            93.5182
+            531.75,
+            5.73,
+            5.03,
+            7.79,
+            24.03,
+            65.2,
+            120.06,
+            536.98
           ]
         },
         {
           "layer": 6,
           "mean_decay": [
-            0.550959,
-            0.822582,
-            0.869739,
-            0.87859,
-            0.97008,
-            0.941001,
-            0.761391,
-            0.94471
+            0.757222,
+            0.821532,
+            0.943573,
+            0.93994,
+            0.987957,
+            0.978811,
+            0.923359,
+            0.98606
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            1.16281,
-            3.54901,
-            4.96657,
-            5.35508,
-            22.8184,
-            11.3984,
-            2.54265,
-            12.1867
+            2.49,
+            3.53,
+            11.93,
+            11.19,
+            57.21,
+            32.36,
+            8.69,
+            49.38
           ]
         },
         {
           "layer": 7,
           "mean_decay": [
-            0.993109,
-            0.992949,
-            0.957511,
-            0.982915,
-            0.988789,
-            0.766066,
-            0.757837,
-            0.725031
+            0.998629,
+            0.998434,
+            0.985852,
+            0.99485,
+            0.995153,
+            0.886905,
+            0.895204,
+            0.877052
+          ],
+          "retention_1k_pct": [
+            25.353,
+            20.855,
+            0.0,
+            0.572,
+            0.776,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            100.234,
-            97.955,
-            15.9644,
-            40.2218,
-            61.479,
-            2.60105,
-            2.49974,
-            2.1557
+            505.11,
+            442.18,
+            48.65,
+            134.25,
+            142.65,
+            5.78,
+            6.26,
+            5.28
           ]
         },
         {
           "layer": 8,
           "mean_decay": [
-            0.997922,
-            0.804297,
-            0.84561,
-            0.910029,
-            0.416325,
-            0.993915,
-            0.997376,
-            0.997656
+            0.999502,
+            0.883616,
+            0.946408,
+            0.960098,
+            0.607231,
+            0.995679,
+            0.999266,
+            0.999528
+          ],
+          "retention_1k_pct": [
+            60.787,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.316,
+            47.986,
+            62.348
           ],
           "halflife_tokens": [
-            333.27,
-            3.18269,
-            4.13332,
-            7.35214,
-            0.791002,
-            113.567,
-            263.833,
-            295.34
+            1392.45,
+            5.6,
+            12.58,
+            17.02,
+            1.39,
+            160.07,
+            944.0,
+            1467.15
           ]
         }
       ]
@@ -1070,210 +2503,493 @@
       "label": "S2 Mid\n(522B)",
       "stage": "Stage 2: Mid-train",
       "tokens_b": 522.5,
-      "completions": {
-        "fact": " Paris. The capital of the United States is Washington, D.C. The capital of the world is Rome. The capital of the country is New York City.",
-        "code": "    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-",
-        "math": " 150 miles"
+      "mean_loss": 1.7166,
+      "mean_ppl": 5.57,
+      "passage_ppls": [
+        13.11,
+        3.06,
+        4.3
+      ],
+      "facts": {
+        "hits": 5,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "The capital of France is",
+            "targets": [
+              "Paris"
+            ],
+            "hit": true,
+            "output": " Paris. The capital of the United States is Washington, D.C. The capital of the world is Rome. The capital"
+          },
+          {
+            "prompt": "The capital of Japan is",
+            "targets": [
+              "Tokyo"
+            ],
+            "hit": true,
+            "output": " Tokyo. It is the world's most populous city, the sixth-most populous city in the world, and the capital of"
+          },
+          {
+            "prompt": "The chemical symbol for gold on the periodic table is",
+            "targets": [
+              "Au"
+            ],
+            "hit": true,
+            "output": " Au. The chemical symbol for silver on the periodic table is Ag. The chemical symbol for copper on the periodic table is"
+          },
+          {
+            "prompt": "The planet closest to the Sun is",
+            "targets": [
+              "Mercury"
+            ],
+            "hit": false,
+            "output": " called the Sun. The Sun is the center of the solar system. The Sun is the center of the solar system because"
+          },
+          {
+            "prompt": "The playwright who wrote Hamlet is William",
+            "targets": [
+              "Shakespeare"
+            ],
+            "hit": true,
+            "output": " Shakespeare. He was born in 1564 in Stratford-upon-Avon, Warwickshire, England. He was"
+          },
+          {
+            "prompt": "Water boils at standard atmospheric pressure at 100 degrees",
+            "targets": [
+              "Celsius"
+            ],
+            "hit": true,
+            "output": " Celsius. The boiling point of water is 100 degrees Celsius. The boiling point of water is 100 degrees Celsius."
+          }
+        ]
       },
-      "loss": 2.56436,
-      "ppl": 12.9923,
-      "passkey": {
-        "2k": {
+      "math": {
+        "hits": 4,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "Question: A train travels at 60 mph for 2.5 hours. How many miles does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": true,
+            "output": " 150 milesPassage: The 2010\u201311 season was the 30th season of the National League of Canada (NL) and the "
+          },
+          {
+            "prompt": "Question: What is 4 multiplied by 15?\nAnswer:",
+            "targets": [
+              "60"
+            ],
+            "hit": false,
+            "output": " 60Passage: The 2010\u201311 season was the 30th season of the National League of Major League Baseball (MLB) and"
+          },
+          {
+            "prompt": "Question: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:",
+            "targets": [
+              "30"
+            ],
+            "hit": true,
+            "output": " 30 applesPassage: The 2010\u201311 season was the 30th season of the National League of Major League Baseball (MLB)"
+          },
+          {
+            "prompt": "Question: What is 35 plus 47?\nAnswer:",
+            "targets": [
+              "82"
+            ],
+            "hit": false,
+            "output": " 82Passage: The 2010\u201311 season was the 30th season of the National League of Ireland. The season began on 1"
+          },
+          {
+            "prompt": "Question: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": true,
+            "output": " 150 milesPassage: The 2010\u201311 season was the 30th season of the National League of Major League Baseball (MLB)"
+          },
+          {
+            "prompt": "Question: A bookshelf has 8 shelves and each shelf holds 12 books. Total books:",
+            "targets": [
+              "96"
+            ],
+            "hit": true,
+            "output": " ___.\nA. 96\nB. 120\nC. 144\nD. 108\n\nAnswer: BQuestion: Which of the following"
+          }
+        ]
+      },
+      "code": {
+        "hits": 6,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "def fibonacci(n):\n    if n <= 1:\n        return",
+            "targets": [
+              "n"
+            ],
+            "hit": true,
+            "output": " n\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\nprint(fibonacci(10"
+          },
+          {
+            "prompt": "def factorial(n):\n    if n == 0:\n        return",
+            "targets": [
+              "1"
+            ],
+            "hit": true,
+            "output": " 1\n    else:\n        return n * factorial(n-1)\n\nprint(factorial(5))#"
+          },
+          {
+            "prompt": "def is_even(n):\n    return n % 2 ==",
+            "targets": [
+              "0"
+            ],
+            "hit": true,
+            "output": " 0\n\ndef is_odd(n):\n    return n % 2 != 0\n\ndef is_prime(n):\n   "
+          },
+          {
+            "prompt": "def square(x):\n    return x *",
+            "targets": [
+              "x"
+            ],
+            "hit": true,
+            "output": " x\n\ndef square_root(x):\n    return math.sqrt(x)\n\ndef square_root2(x):\n    return math.sqrt(x"
+          },
+          {
+            "prompt": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return",
+            "targets": [
+              "b"
+            ],
+            "hit": true,
+            "output": " b\n\ndef max_of_three(a, b, c):\n    if a > b > c:\n        return a\n"
+          },
+          {
+            "prompt": "def list_length(items):\n    return len(",
+            "targets": [
+              "items"
+            ],
+            "hit": true,
+            "output": " items )\n\ndef get_item_by_index(items, index):\n    return items[index]\n\ndef get_item_by_name(items, name"
+          }
+        ]
+      },
+      "passkey_2k_hits": 3,
+      "passkey_10k_hits": 3,
+      "passkey_trials": [
+        {
+          "context_tokens": 2048,
+          "depth": 0.2,
+          "pin": "224906",
           "hit": true,
-          "text": " 482915."
+          "output": " 224906.What is 1% of "
         },
-        "10k": {
+        {
+          "context_tokens": 2048,
+          "depth": 0.5,
+          "pin": "435003",
           "hit": true,
-          "text": " 482915.\n\nThe secret launch code for Vault-9"
+          "output": " 435003. This code is used to launch the Vault"
+        },
+        {
+          "context_tokens": 2048,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.What is 1% of "
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.2,
+          "pin": "224906",
+          "hit": true,
+          "output": " 224906. Vault-9 is a 32-bit"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.5,
+          "pin": "435003",
+          "hit": true,
+          "output": " 435003. Vault-9 is a new, open"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925. This code is used to launch the Vault"
         }
-      },
-      "gdn_halflife_min": 0.527209,
-      "gdn_halflife_median": 10.9729,
-      "gdn_halflife_p90": 264.679,
-      "gdn_halflife_max": 4132.71,
+      ],
+      "gdn_halflife_min": 0.51,
+      "gdn_halflife_median": 27.95,
+      "gdn_halflife_p90": 1023.0,
+      "gdn_halflife_max": 8592.4,
+      "gdn_ret1k_max_pct": 92.25,
+      "gdn_ret1k_p95_pct": 63.88,
+      "gdn_heads_ge50_at_1k": 7,
+      "gdn_heads_ge10_at_1k": 19,
+      "gdn_total_heads": 64,
       "gdn_layers": [
         {
           "layer": 0,
           "mean_decay": [
-            0.285478,
-            0.388907,
-            0.268542,
-            0.297515,
-            0.866925,
-            0.999705,
-            0.999225,
-            0.996262
+            0.279751,
+            0.373526,
+            0.25426,
+            0.282348,
+            0.865972,
+            0.999886,
+            0.999623,
+            0.996875
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            89.195,
+            68.587,
+            4.372
           ],
           "halflife_tokens": [
-            0.55293,
-            0.733944,
-            0.527209,
-            0.571767,
-            4.85389,
-            2348.09,
-            894.181,
-            185.098
+            0.54,
+            0.7,
+            0.51,
+            0.55,
+            4.82,
+            6062.17,
+            1838.24,
+            221.46
           ]
         },
         {
           "layer": 1,
           "mean_decay": [
-            0.844066,
-            0.997385,
-            0.998579,
-            0.995882,
-            0.999233,
-            0.999832,
-            0.572684,
-            0.995992
+            0.878697,
+            0.998381,
+            0.999552,
+            0.998119,
+            0.999531,
+            0.999919,
+            0.576115,
+            0.997758
+          ],
+          "retention_1k_pct": [
+            0.0,
+            19.777,
+            63.884,
+            15.217,
+            62.556,
+            92.25,
+            0.0,
+            10.601
           ],
           "halflife_tokens": [
-            4.08877,
-            264.679,
-            487.273,
-            167.964,
-            903.416,
-            4132.71,
-            1.24349,
-            172.606
+            5.36,
+            427.7,
+            1546.86,
+            368.15,
+            1477.58,
+            8592.39,
+            1.26,
+            308.86
           ]
         },
         {
           "layer": 2,
           "mean_decay": [
-            0.835346,
-            0.607454,
-            0.771069,
-            0.632044,
-            0.741132,
-            0.994526,
-            0.952788,
-            0.996873
+            0.902097,
+            0.772199,
+            0.858881,
+            0.793739,
+            0.863797,
+            0.998228,
+            0.97296,
+            0.998632
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            16.978,
+            0.0,
+            25.446
           ],
           "halflife_tokens": [
-            3.85277,
-            1.39052,
-            2.66618,
-            1.5108,
-            2.31376,
-            126.28,
-            14.3321,
-            221.285
+            6.73,
+            2.68,
+            4.56,
+            3.0,
+            4.73,
+            390.89,
+            25.29,
+            506.46
           ]
         },
         {
           "layer": 3,
           "mean_decay": [
-            0.994438,
-            0.987894,
-            0.9744,
-            0.915577,
-            0.99228,
-            0.654922,
-            0.646419,
-            0.886023
+            0.99892,
+            0.993254,
+            0.989013,
+            0.972472,
+            0.998044,
+            0.811848,
+            0.811374,
+            0.95426
+          ],
+          "retention_1k_pct": [
+            33.928,
+            0.115,
+            0.002,
+            0.0,
+            14.12,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            124.276,
-            56.9101,
-            26.7276,
-            7.85872,
-            89.4342,
-            1.63772,
-            1.58867,
-            5.72789
+            641.26,
+            102.4,
+            62.74,
+            24.83,
+            354.08,
+            3.33,
+            3.32,
+            14.8
           ]
         },
         {
           "layer": 5,
           "mean_decay": [
-            0.990876,
-            0.854372,
-            0.722201,
-            0.798336,
-            0.938785,
-            0.964328,
-            0.98334,
-            0.991234
+            0.998293,
+            0.903111,
+            0.867782,
+            0.915403,
+            0.977606,
+            0.989576,
+            0.993308,
+            0.998614
+          ],
+          "retention_1k_pct": [
+            18.121,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.003,
+            0.121,
+            24.975
           ],
           "halflife_tokens": [
-            75.6235,
-            4.40406,
-            2.1298,
-            3.07757,
-            10.9729,
-            19.0825,
-            41.2574,
-            78.7258
+            405.79,
+            6.8,
+            4.89,
+            7.84,
+            30.6,
+            66.15,
+            103.23,
+            499.64
           ]
         },
         {
           "layer": 6,
           "mean_decay": [
-            0.538932,
-            0.811669,
-            0.872077,
-            0.885943,
-            0.968461,
-            0.936296,
-            0.789189,
-            0.944729
+            0.740938,
+            0.824967,
+            0.947477,
+            0.945013,
+            0.988043,
+            0.980788,
+            0.930544,
+            0.98509
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            1.1213,
-            3.32185,
-            5.06399,
-            5.72364,
-            21.6289,
-            10.5304,
-            2.92776,
-            12.191
+            2.31,
+            3.6,
+            12.85,
+            12.26,
+            57.62,
+            35.73,
+            9.63,
+            46.14
           ]
         },
         {
           "layer": 7,
           "mean_decay": [
-            0.987342,
-            0.991826,
-            0.95504,
-            0.982607,
-            0.989682,
-            0.77585,
-            0.747214,
-            0.74097
+            0.998421,
+            0.998796,
+            0.986661,
+            0.996206,
+            0.994771,
+            0.88303,
+            0.880973,
+            0.872135
+          ],
+          "retention_1k_pct": [
+            20.599,
+            29.987,
+            0.0,
+            2.234,
+            0.528,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            54.4117,
-            84.4483,
-            15.0678,
-            39.505,
-            66.8327,
-            2.73112,
-            2.37865,
-            2.31207
+            438.72,
+            575.52,
+            51.62,
+            182.33,
+            132.2,
+            5.57,
+            5.47,
+            5.07
           ]
         },
         {
           "layer": 8,
           "mean_decay": [
-            0.997418,
-            0.81878,
-            0.861571,
-            0.904968,
-            0.403805,
-            0.994322,
-            0.997056,
-            0.996437
+            0.999353,
+            0.888197,
+            0.94623,
+            0.957744,
+            0.567592,
+            0.996269,
+            0.999252,
+            0.999323
+          ],
+          "retention_1k_pct": [
+            52.35,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.38,
+            47.334,
+            50.785
           ],
           "halflife_tokens": [
-            268.061,
-            3.46679,
-            4.65208,
-            6.94149,
-            0.764369,
-            121.728,
-            235.137,
-            194.206
+            1070.98,
+            5.85,
+            12.54,
+            16.05,
+            1.22,
+            185.43,
+            926.73,
+            1023.0
           ]
         }
       ]
@@ -1283,210 +2999,493 @@
       "label": "S3 64K\n(622B)",
       "stage": "Stage 3: 64K Ext",
       "tokens_b": 622.5,
-      "completions": {
-        "fact": " the city of ___, which is located in the ___ region of France.\nA. Paris; Paris\nB. Rome; Rome\nC. Berlin; Berlin",
-        "code": "    if n < 2:\n        return n\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\ndef main():\n    print",
-        "math": " 150 miles\n\nQuestion: What is the total number of people in the group of 10 people?\nAnswer: 10\n\nQuestion: What is the total"
+      "mean_loss": 1.7572,
+      "mean_ppl": 5.8,
+      "passage_ppls": [
+        13.46,
+        3.18,
+        4.55
+      ],
+      "facts": {
+        "hits": 5,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "The capital of France is",
+            "targets": [
+              "Paris"
+            ],
+            "hit": true,
+            "output": " the city of ___, which is located in the ___ region of France.\nA. Paris; Paris\nB. Rome"
+          },
+          {
+            "prompt": "The capital of Japan is",
+            "targets": [
+              "Tokyo"
+            ],
+            "hit": true,
+            "output": " the\nA. Tokyo\nB. Osaka\nC. Kyoto\nD. Tokyo\n\nAnswer: AQuestion:"
+          },
+          {
+            "prompt": "The chemical symbol for gold on the periodic table is",
+            "targets": [
+              "Au"
+            ],
+            "hit": true,
+            "output": " **Au**. Here's a detailed explanation:\n\n---\n\n### **1. Atomic Structure**\n- **Atomic Number (Z"
+          },
+          {
+            "prompt": "The planet closest to the Sun is",
+            "targets": [
+              "Mercury"
+            ],
+            "hit": false,
+            "output": " called the Sun. The Sun is a star. The Sun is a star. The Sun is a star. The Sun"
+          },
+          {
+            "prompt": "The playwright who wrote Hamlet is William",
+            "targets": [
+              "Shakespeare"
+            ],
+            "hit": true,
+            "output": " Shakespeare. He was born in 1564 in Stratford-upon-Avon, England. He was a son of"
+          },
+          {
+            "prompt": "Water boils at standard atmospheric pressure at 100 degrees",
+            "targets": [
+              "Celsius"
+            ],
+            "hit": true,
+            "output": " Celsius. The boiling point of water is 100 degrees Celsius. The boiling point of water is 100 degrees Celsius."
+          }
+        ]
       },
-      "loss": 2.53961,
-      "ppl": 12.6747,
-      "passkey": {
-        "2k": {
+      "math": {
+        "hits": 6,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "Question: A train travels at 60 mph for 2.5 hours. How many miles does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": true,
+            "output": " 150 miles\nQuestion: A train travels 120 miles in 2 hours. How many miles will it travel in 5 hours?\nAnswer: 100"
+          },
+          {
+            "prompt": "Question: What is 4 multiplied by 15?\nAnswer:",
+            "targets": [
+              "60"
+            ],
+            "hit": true,
+            "output": " 60\n\nExplanation: 4 multiplied by 15 is 4 * 15 = 60\n\nAnswer: 60Question: Which of the following"
+          },
+          {
+            "prompt": "Question: If 120 apples are split equally into 4 boxes, how many apples are in each box?\nAnswer:",
+            "targets": [
+              "30"
+            ],
+            "hit": true,
+            "output": " 30\nExplanation: 120 apples / 4 boxes = 30 apples per box.\nThe answer: 30\nWhat was the question?\nQuestion:"
+          },
+          {
+            "prompt": "Question: What is 35 plus 47?\nAnswer:",
+            "targets": [
+              "82"
+            ],
+            "hit": true,
+            "output": " 82\n\nDo these two sentences have the same meaning?\nThe 2008 season was the first season of the NFL's 2008 season , the "
+          },
+          {
+            "prompt": "Question: A car drives at 50 mph for 3 hours. How far does it travel?\nAnswer:",
+            "targets": [
+              "150"
+            ],
+            "hit": true,
+            "output": " 150 miles\nExplanation: The car travels 50 mph for 3 hours, so it travels 50 * 3 = 150 miles.\nQUESTION:"
+          },
+          {
+            "prompt": "Question: A bookshelf has 8 shelves and each shelf holds 12 books. Total books:",
+            "targets": [
+              "96"
+            ],
+            "hit": true,
+            "output": " 8 * 12 = 96 books. If 3 books are removed, how many books are left?\nAnswer: 96 - 3 = "
+          }
+        ]
+      },
+      "code": {
+        "hits": 6,
+        "total": 6,
+        "items": [
+          {
+            "prompt": "def fibonacci(n):\n    if n <= 1:\n        return",
+            "targets": [
+              "n"
+            ],
+            "hit": true,
+            "output": " n\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\ndef main():\n    print(\""
+          },
+          {
+            "prompt": "def factorial(n):\n    if n == 0:\n        return",
+            "targets": [
+              "1"
+            ],
+            "hit": true,
+            "output": " 1\n    else:\n        return n * factorial(n - 1)\n\ndef factorial2(n):\n    if n"
+          },
+          {
+            "prompt": "def is_even(n):\n    return n % 2 ==",
+            "targets": [
+              "0"
+            ],
+            "hit": true,
+            "output": " 0\n\ndef is_odd(n):\n    return n % 2 != 0\n\ndef is_prime(n):\n   "
+          },
+          {
+            "prompt": "def square(x):\n    return x *",
+            "targets": [
+              "x"
+            ],
+            "hit": true,
+            "output": " x\n\ndef cube(x):\n    return x * x * x\n\ndef power(x, y):\n    return x **"
+          },
+          {
+            "prompt": "def max_of_two(a, b):\n    if a > b:\n        return a\n    return",
+            "targets": [
+              "b"
+            ],
+            "hit": true,
+            "output": " b\n\ndef max_of_three(a, b, c):\n    if a > b:\n        return a\n    if"
+          },
+          {
+            "prompt": "def list_length(items):\n    return len(",
+            "targets": [
+              "items"
+            ],
+            "hit": true,
+            "output": " items )\n\ndef print_list(items):\n    print( items )\n\ndef print_list_with_index(items):\n    print( items["
+          }
+        ]
+      },
+      "passkey_2k_hits": 3,
+      "passkey_10k_hits": 3,
+      "passkey_trials": [
+        {
+          "context_tokens": 2048,
+          "depth": 0.2,
+          "pin": "224906",
           "hit": true,
-          "text": " 482915.\n\nEntry 0001: Compiler pipelines lower"
+          "output": " 224906.import os\nimport numpy as np"
         },
-        "10k": {
+        {
+          "context_tokens": 2048,
+          "depth": 0.5,
+          "pin": "435003",
           "hit": true,
-          "text": " 482915.\n\nmonitors the secret launch code for Vault"
+          "output": " 435003.import os\nimport numpy as np"
+        },
+        {
+          "context_tokens": 2048,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.import os\nimport numpy as np"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.2,
+          "pin": "224906",
+          "hit": true,
+          "output": " 224906.<think>\nOkay, let's"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.5,
+          "pin": "435003",
+          "hit": true,
+          "output": " 435003.<think>\nOkay, let's"
+        },
+        {
+          "context_tokens": 10240,
+          "depth": 0.8,
+          "pin": "626925",
+          "hit": true,
+          "output": " 626925.<think>\nOkay, let's"
         }
-      },
-      "gdn_halflife_min": 0.532286,
-      "gdn_halflife_median": 11.7078,
-      "gdn_halflife_p90": 345.785,
-      "gdn_halflife_max": 34076.2,
+      ],
+      "gdn_halflife_min": 0.51,
+      "gdn_halflife_median": 29.71,
+      "gdn_halflife_p90": 1082.7,
+      "gdn_halflife_max": 33006.7,
+      "gdn_ret1k_max_pct": 97.92,
+      "gdn_ret1k_p95_pct": 68.18,
+      "gdn_heads_ge50_at_1k": 7,
+      "gdn_heads_ge10_at_1k": 17,
+      "gdn_total_heads": 64,
       "gdn_layers": [
         {
           "layer": 0,
           "mean_decay": [
-            0.2841,
-            0.394312,
-            0.271931,
-            0.299156,
-            0.876262,
-            0.99998,
-            0.99972,
-            0.997136
+            0.281083,
+            0.379558,
+            0.255815,
+            0.284234,
+            0.874521,
+            0.999979,
+            0.999745,
+            0.997592
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            97.922,
+            77.515,
+            8.973
           ],
           "halflife_tokens": [
-            0.550804,
-            0.74483,
-            0.532286,
-            0.574372,
-            5.24755,
-            34076.2,
-            2476.21,
-            241.682
+            0.55,
+            0.72,
+            0.51,
+            0.55,
+            5.17,
+            33006.66,
+            2721.44,
+            287.51
           ]
         },
         {
           "layer": 1,
           "mean_decay": [
-            0.84501,
-            0.994548,
-            0.997158,
-            0.994269,
-            0.99871,
-            0.999321,
-            0.584214,
-            0.993766
+            0.879135,
+            0.997139,
+            0.999244,
+            0.99787,
+            0.999741,
+            0.999617,
+            0.58652,
+            0.997099
+          ],
+          "retention_1k_pct": [
+            0.0,
+            5.696,
+            46.941,
+            11.861,
+            77.205,
+            68.176,
+            0.0,
+            5.474
           ],
           "halflife_tokens": [
-            4.11592,
-            126.781,
-            243.542,
-            120.596,
-            537.059,
-            1020.8,
-            1.2896,
-            110.837
+            5.38,
+            241.9,
+            916.51,
+            325.13,
+            2679.35,
+            1809.44,
+            1.3,
+            238.59
           ]
         },
         {
           "layer": 2,
           "mean_decay": [
-            0.841372,
-            0.617245,
-            0.770907,
-            0.632901,
-            0.743695,
-            0.997997,
-            0.955578,
-            0.995439
+            0.906814,
+            0.771935,
+            0.862153,
+            0.801392,
+            0.867991,
+            0.998469,
+            0.974165,
+            0.998456
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            21.614,
+            0.0,
+            21.32
           ],
           "halflife_tokens": [
-            4.0131,
-            1.43661,
-            2.66404,
-            1.51527,
-            2.34073,
-            345.785,
-            15.2544,
-            151.626
+            7.09,
+            2.68,
+            4.67,
+            3.13,
+            4.9,
+            452.49,
+            26.48,
+            448.49
           ]
         },
         {
           "layer": 3,
           "mean_decay": [
-            0.995253,
-            0.985763,
-            0.976412,
-            0.91465,
-            0.992152,
-            0.659169,
-            0.659415,
-            0.888099
+            0.999229,
+            0.993344,
+            0.988555,
+            0.972471,
+            0.998089,
+            0.802899,
+            0.817274,
+            0.953691
+          ],
+          "retention_1k_pct": [
+            46.257,
+            0.126,
+            0.001,
+            0.0,
+            14.761,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            145.682,
-            48.3401,
-            29.0379,
-            7.76952,
-            87.9761,
-            1.66312,
-            1.66461,
-            5.84084
+            899.07,
+            103.79,
+            60.22,
+            24.83,
+            362.3,
+            3.16,
+            3.44,
+            14.62
           ]
         },
         {
           "layer": 5,
           "mean_decay": [
-            0.991814,
-            0.861051,
-            0.718491,
-            0.796228,
-            0.942515,
-            0.967315,
-            0.986038,
-            0.991434
+            0.998642,
+            0.903663,
+            0.874438,
+            0.911732,
+            0.97918,
+            0.990215,
+            0.994777,
+            0.998553
+          ],
+          "retention_1k_pct": [
+            25.694,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.005,
+            0.532,
+            23.503
           ],
           "halflife_tokens": [
-            84.3237,
-            4.63328,
-            2.09662,
-            3.04186,
-            11.7078,
-            20.8585,
-            49.2962,
-            80.5704
+            510.07,
+            6.84,
+            5.17,
+            7.5,
+            32.95,
+            70.49,
+            132.37,
+            478.68
           ]
         },
         {
           "layer": 6,
           "mean_decay": [
-            0.550221,
-            0.814711,
-            0.879983,
-            0.889019,
-            0.968225,
-            0.932719,
-            0.795192,
-            0.943087
+            0.764978,
+            0.820452,
+            0.947466,
+            0.950374,
+            0.98819,
+            0.980403,
+            0.935186,
+            0.986177
+          ],
+          "retention_1k_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            1.1602,
-            3.3825,
-            5.42147,
-            5.8923,
-            21.4659,
-            9.95171,
-            3.02458,
-            11.8291
+            2.59,
+            3.5,
+            12.84,
+            13.62,
+            58.35,
+            35.02,
+            10.34,
+            49.8
           ]
         },
         {
           "layer": 7,
           "mean_decay": [
-            0.989092,
-            0.992239,
-            0.96084,
-            0.984054,
-            0.988825,
-            0.781038,
-            0.764836,
-            0.749223
+            0.998411,
+            0.998832,
+            0.987337,
+            0.996477,
+            0.993993,
+            0.888758,
+            0.894443,
+            0.887548
+          ],
+          "retention_1k_pct": [
+            20.38,
+            31.078,
+            0.0,
+            2.933,
+            0.242,
+            0.0,
+            0.0,
+            0.0
           ],
           "halflife_tokens": [
-            63.1976,
-            88.9649,
-            17.3517,
-            43.1216,
-            61.6771,
-            2.80478,
-            2.58547,
-            2.40077
+            435.78,
+            593.1,
+            54.39,
+            196.4,
+            115.04,
+            5.88,
+            6.21,
+            5.81
           ]
         },
         {
           "layer": 8,
           "mean_decay": [
-            0.998145,
-            0.819871,
-            0.868139,
-            0.925943,
-            0.393057,
-            0.99274,
-            0.998089,
-            0.997319
+            0.99936,
+            0.889449,
+            0.954631,
+            0.969165,
+            0.568151,
+            0.995567,
+            0.999443,
+            0.999425
+          ],
+          "retention_1k_pct": [
+            52.718,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.176,
+            57.303,
+            56.242
           ],
           "halflife_tokens": [
-            373.255,
-            3.49001,
-            4.90189,
-            9.00863,
-            0.742287,
-            95.1238,
-            362.408,
-            258.182
+            1082.7,
+            5.92,
+            14.93,
+            22.13,
+            1.23,
+            156.01,
+            1244.83,
+            1204.43
           ]
         }
       ]

@@ -1624,8 +1624,12 @@ int main(int argc, char** argv) {
             uint32_t req_seed = req.get("seed") ? (uint32_t)req.get("seed")->as_int(0) : 0;
             uint32_t eos = req.get("eos_token_id") ? (uint32_t)req.get("eos_token_id")->as_int(eng.cfg.eos_token_id)
                                                    : eng.cfg.eos_token_id;
+            eng.ablate_attn_layer = req.get("ablate_attn_layer") ? (int32_t)req.get("ablate_attn_layer")->as_int(-1) : ablate_attn_layer;
+            eng.attn_window = req.get("attn_window") ? (uint32_t)req.get("attn_window")->as_int(0) : attn_window;
+            eng.attn_window_from = req.get("attn_window_from") ? (uint32_t)req.get("attn_window_from")->as_int(0) : attn_window_from;
+            int32_t req_wipe = req.get("wipe_gdn_at") ? (int32_t)req.get("wipe_gdn_at")->as_int(-1) : wipe_gdn_at;
             GenStats gs{};
-            auto gen = generate_tokens(eng, draft_ptr, spec_k, prompt, req_max, req_temp, req_top_p, req_seed, eos, gs);
+            auto gen = generate_tokens(eng, draft_ptr, spec_k, prompt, req_max, req_temp, req_top_p, req_seed, eos, gs, req_wipe);
             double tok_s = gs.decode_ms > 0.0 ? (double)gen.size() * 1000.0 / gs.decode_ms : 0.0;
 
             std::cout << "{\"generated\":[";
