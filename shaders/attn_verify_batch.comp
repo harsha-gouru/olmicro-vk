@@ -1,0 +1,73 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+layout(local_size_x = 128) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly  buffer F32In  { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) writeonly buffer F32Out { float v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;
+    uint64_t k_cache_addr;
+    uint64_t v_cache_addr;
+    uint64_t gate_addr;
+    uint64_t out_addr;
+    uint pos;
+    uint num_q_heads;
+    uint num_kv_heads;
+    uint head_dim;
+    uint start_t;
+} pc;
+
+shared float s_dot[4];
+
+void main() {
+    uint h_q = gl_WorkGroupID.x;
+    uint b   = gl_WorkGroupID.y;
+    uint d   = gl_LocalInvocationID.x;
+    uint n_rep = pc.num_q_heads / pc.num_kv_heads;
+    uint h_kv = h_q / n_rep;
+
+    F32In qbuf = F32In(pc.q_addr);
+    F32In kbuf = F32In(pc.k_cache_addr);
+    F32In vbuf = F32In(pc.v_cache_addr);
+    F32In gbuf = F32In(pc.gate_addr);
+
+    uint q_idx = (b * pc.num_q_heads + h_q) * pc.head_dim + d;
+    float q_d = (d < pc.head_dim) ? qbuf.v[q_idx] : 0.0;
+    float scale = inversesqrt(float(pc.head_dim));
+    uint kv_stride = pc.num_kv_heads * pc.head_dim;
+    uint end_t = pc.pos + b;
+
+    float m = -1e30;
+    float l = 0.0;
+    float acc = 0.0;
+
+    for (uint t = pc.start_t; t <= end_t; t++) {
+        uint kv_idx = t * kv_stride + h_kv * pc.head_dim + d;
+        float k_d = (d < pc.head_dim) ? kbuf.v[kv_idx] : 0.0;
+        float dot_sub = subgroupAdd(q_d * k_d);
+        if (gl_SubgroupInvocationID == 0u) s_dot[gl_SubgroupID] = dot_sub;
+        barrier();
+
+        float dot_total = 0.0;
+        for (uint s = 0u; s < gl_NumSubgroups; s++) dot_total += s_dot[s];
+        float score = dot_total * scale;
+
+        float m_new = max(m, score);
+        float exp_old = exp(m - m_new);
+        float exp_cur = exp(score - m_new);
+        float v_d = (d < pc.head_dim) ? vbuf.v[kv_idx] : 0.0;
+        acc = acc * exp_old + exp_cur * v_d;
+        l = l * exp_old + exp_cur;
+        m = m_new;
+        barrier();
+    }
+
+    if (d < pc.head_dim) {
+        float g_d = gbuf.v[q_idx];
+        float gate = 1.0 / (1.0 + exp(-g_d));
+        F32Out(pc.out_addr).v[q_idx] = (acc / l) * gate;
+    }
+}

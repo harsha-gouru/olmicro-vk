@@ -1,0 +1,56 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x = 256) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly  buffer F32In   { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 8) readonly  buffer UVec2In { uvec2 v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer           F32RW   { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) writeonly buffer F32Out  { float v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t in_addr;
+    uint64_t w_addr;
+    uint64_t state_addr;
+    uint64_t out_addr;
+    uint dim;
+    uint batch;
+    uint write_state;
+} pc;
+
+vec4 unpack_bf16x4(uvec2 p) {
+    return vec4(
+        uintBitsToFloat((p.x & 0xFFFFu) << 16), uintBitsToFloat(p.x & 0xFFFF0000u),
+        uintBitsToFloat((p.y & 0xFFFFu) << 16), uintBitsToFloat(p.y & 0xFFFF0000u)
+    );
+}
+
+void main() {
+    uint c = gl_GlobalInvocationID.x;
+    if (c >= pc.dim) return;
+
+    F32RW st = F32RW(pc.state_addr);
+    uint sb = c * 3u;
+    float s0 = st.v[sb + 0u];
+    float s1 = st.v[sb + 1u];
+    float s2 = st.v[sb + 2u];
+    vec4 w = unpack_bf16x4(UVec2In(pc.w_addr).v[c]);
+
+    F32In src = F32In(pc.in_addr);
+    for (uint b = 0u; b < pc.batch; b++) {
+        float x = src.v[b * pc.dim + c];
+        if (pc.out_addr != 0ul) {
+            float y = w.x * s0 + w.y * s1 + w.z * s2 + w.w * x;
+            F32Out(pc.out_addr).v[b * pc.dim + c] = y / (1.0 + exp(-y));
+        }
+        s0 = s1;
+        s1 = s2;
+        s2 = x;
+    }
+
+    if (pc.write_state != 0u) {
+        st.v[sb + 0u] = s0;
+        st.v[sb + 1u] = s1;
+        st.v[sb + 2u] = s2;
+    }
+}

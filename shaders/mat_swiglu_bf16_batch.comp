@@ -1,0 +1,63 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_KHR_shader_subgroup_clustered : require
+layout(local_size_x = 32, local_size_y = 8) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 16) readonly  buffer UVec4In { uvec4 v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 16) readonly  buffer Vec4In  { vec4  v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4)  writeonly buffer F32Out  { float v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t w_gate_addr;
+    uint64_t w_up_addr;
+    uint64_t x_addr;
+    uint64_t out_addr;
+    uint rows;
+    uint cols;
+    uint batch;
+} pc;
+
+vec2 unpack_bf16x2(uint packed) {
+    return vec2(uintBitsToFloat((packed & 0xFFFFu) << 16), uintBitsToFloat(packed & 0xFFFF0000u));
+}
+
+void main() {
+    uint ly = gl_LocalInvocationID.y;
+    uint lx = gl_LocalInvocationID.x;
+    uint r = gl_WorkGroupID.x * 8u + ly;
+    if (r >= pc.rows) return;
+
+    uint n_v8 = pc.cols >> 3;
+    uint x_v4_stride = pc.cols >> 2;
+    uint64_t row_off = uint64_t(r) * uint64_t(pc.cols) * 2ul;
+    UVec4In wg = UVec4In(pc.w_gate_addr + row_off);
+    UVec4In wu = UVec4In(pc.w_up_addr   + row_off);
+    Vec4In  xbuf = Vec4In(pc.x_addr);
+
+    float ag[16];
+    float au[16];
+    for (uint b = 0u; b < pc.batch; b++) { ag[b] = 0.0; au[b] = 0.0; }
+
+    for (uint i = lx; i < n_v8; i += 32u) {
+        uvec4 g = wg.v[i];
+        uvec4 u = wu.v[i];
+        vec4 g0 = vec4(unpack_bf16x2(g.x), unpack_bf16x2(g.y));
+        vec4 g1 = vec4(unpack_bf16x2(g.z), unpack_bf16x2(g.w));
+        vec4 u0 = vec4(unpack_bf16x2(u.x), unpack_bf16x2(u.y));
+        vec4 u1 = vec4(unpack_bf16x2(u.z), unpack_bf16x2(u.w));
+        for (uint b = 0u; b < pc.batch; b++) {
+            uint xb = b * x_v4_stride + 2u * i;
+            vec4 x0 = xbuf.v[xb];
+            vec4 x1 = xbuf.v[xb + 1u];
+            ag[b] += dot(g0, x0) + dot(g1, x1);
+            au[b] += dot(u0, x0) + dot(u1, x1);
+        }
+    }
+    F32Out obuf = F32Out(pc.out_addr);
+    for (uint b = 0u; b < pc.batch; b++) {
+        float sg = subgroupClusteredAdd(ag[b], 32u);
+        float su = subgroupClusteredAdd(au[b], 32u);
+        if (lx == 0u) obuf.v[b * pc.rows + r] = (sg / (1.0 + exp(-sg))) * su;
+    }
+}

@@ -1,0 +1,59 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+layout(local_size_x = 256) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 16) readonly  buffer Vec4In  { vec4  v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 8)  readonly  buffer UVec2In { uvec2 v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 16) writeonly buffer Vec4Out { vec4  v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t in_addr;
+    uint64_t gate_addr;
+    uint64_t w_addr;
+    uint64_t out_addr;
+    uint dim;
+    float eps;
+} pc;
+
+shared float s_ss[8];
+
+vec4 unpack_bf16x4(uvec2 p) {
+    return vec4(
+        uintBitsToFloat((p.x & 0xFFFFu) << 16), uintBitsToFloat(p.x & 0xFFFF0000u),
+        uintBitsToFloat((p.y & 0xFFFFu) << 16), uintBitsToFloat(p.y & 0xFFFF0000u)
+    );
+}
+
+void main() {
+    uint row = gl_WorkGroupID.x;
+    uint tid = gl_LocalInvocationID.x;
+    uint n_v4 = pc.dim >> 2;
+    uint base_v4 = row * n_v4;
+
+    Vec4In  src  = Vec4In(pc.in_addr);
+    Vec4In  gate = Vec4In(pc.gate_addr);
+    UVec2In nw   = UVec2In(pc.w_addr);
+    Vec4Out dst  = Vec4Out(pc.out_addr);
+
+    float local_ss = 0.0;
+    for (uint i = tid; i < n_v4; i += 256u) {
+        vec4 x = src.v[base_v4 + i];
+        local_ss += dot(x, x);
+    }
+    float ss = subgroupAdd(local_ss);
+    if (gl_SubgroupInvocationID == 0u) s_ss[gl_SubgroupID] = ss;
+    barrier();
+
+    float total_ss = 0.0;
+    for (uint s = 0u; s < gl_NumSubgroups; s++) total_ss += s_ss[s];
+    float inv = inversesqrt(total_ss / float(pc.dim) + pc.eps);
+
+    for (uint i = tid; i < n_v4; i += 256u) {
+        vec4 x = src.v[base_v4 + i] * inv * unpack_bf16x4(nw.v[i]);
+        vec4 g = gate.v[base_v4 + i];
+        vec4 silu_g = g / (1.0 + exp(-g));
+        dst.v[base_v4 + i] = x * silu_g;
+    }
+}

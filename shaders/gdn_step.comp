@@ -1,0 +1,119 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+layout(local_size_x = 64) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly  buffer F32In  { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly  buffer U32In  { uint  v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer           F32RW  { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) writeonly buffer F32Out { float v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;
+    uint64_t k_addr;
+    uint64_t v_addr;
+    uint64_t a_addr;
+    uint64_t b_addr;
+    uint64_t A_log_addr;
+    uint64_t dt_bias_addr;
+    uint64_t state_addr;
+    uint64_t out_addr;
+    uint num_k_heads;
+    uint num_v_heads;
+    uint head_k_dim;
+    uint head_v_dim;
+    uint allow_neg_eigval;
+} pc;
+
+shared float sq[256];
+shared float sk[256];
+shared float s_rq[4];
+shared float s_rk[4];
+shared float s_decay;
+shared float s_beta;
+
+float unpack_bf16_at(uint64_t addr, uint idx) {
+    uint word = U32In(addr).v[idx >> 1u];
+    uint bits = ((idx & 1u) == 0u) ? (word & 0xFFFFu) << 16u : (word & 0xFFFF0000u);
+    return uintBitsToFloat(bits);
+}
+
+void main() {
+    uint tiles_per_head = (pc.head_v_dim + 63u) >> 6u;
+    uint h_v = gl_WorkGroupID.x / tiles_per_head;
+    uint v_tile = gl_WorkGroupID.x % tiles_per_head;
+    uint tid = gl_LocalInvocationID.x;
+    uint expand = pc.num_v_heads / pc.num_k_heads;
+    uint h_k = h_v / expand;
+
+    float local_q2 = 0.0;
+    float local_k2 = 0.0;
+    for (uint i = tid; i < pc.head_k_dim; i += 64u) {
+        float qv = F32In(pc.q_addr).v[h_k * pc.head_k_dim + i];
+        float kv = F32In(pc.k_addr).v[h_k * pc.head_k_dim + i];
+        sq[i] = qv;
+        sk[i] = kv;
+        local_q2 += qv * qv;
+        local_k2 += kv * kv;
+    }
+
+    float q2 = subgroupAdd(local_q2);
+    float k2 = subgroupAdd(local_k2);
+    if (gl_SubgroupInvocationID == 0u) {
+        s_rq[gl_SubgroupID] = q2;
+        s_rk[gl_SubgroupID] = k2;
+    }
+    if (tid == 0u) {
+        float b_val = F32In(pc.b_addr).v[h_v];
+        float beta = 1.0 / (1.0 + exp(-b_val));
+        if (pc.allow_neg_eigval != 0u) beta *= 2.0;
+        s_beta = beta;
+
+        float a_log = unpack_bf16_at(pc.A_log_addr, h_v);
+        float dt_bias = unpack_bf16_at(pc.dt_bias_addr, h_v);
+        float a_in = F32In(pc.a_addr).v[h_v] + dt_bias;
+        float sp = (a_in > 20.0) ? a_in : log(1.0 + exp(a_in));
+        s_decay = exp(-exp(a_log) * sp);
+    }
+    barrier();
+
+    float total_q2 = 0.0;
+    float total_k2 = 0.0;
+    for (uint s = 0u; s < gl_NumSubgroups; s++) {
+        total_q2 += s_rq[s];
+        total_k2 += s_rk[s];
+    }
+    float inv_q = inversesqrt(total_q2 + 1e-6) * inversesqrt(float(pc.head_k_dim));
+    float inv_k = inversesqrt(total_k2 + 1e-6);
+
+    for (uint i = tid; i < pc.head_k_dim; i += 64u) {
+        sq[i] *= inv_q;
+        sk[i] *= inv_k;
+    }
+    barrier();
+
+    uint j = v_tile * 64u + tid;
+    if (j >= pc.head_v_dim) return;
+
+    float decay = s_decay;
+    float beta  = s_beta;
+    F32RW st = F32RW(pc.state_addr);
+    uint h_base = h_v * pc.head_k_dim * pc.head_v_dim;
+
+    float kv_mem = 0.0;
+    for (uint i = 0u; i < pc.head_k_dim; i++) {
+        float s = st.v[h_base + i * pc.head_v_dim + j] * decay;
+        kv_mem += s * sk[i];
+    }
+    float v_j = F32In(pc.v_addr).v[h_v * pc.head_v_dim + j];
+    float delta = (v_j - kv_mem) * beta;
+    float out_j = 0.0;
+    for (uint i = 0u; i < pc.head_k_dim; i++) {
+        uint idx = h_base + i * pc.head_v_dim + j;
+        float s_new = st.v[idx] * decay + sk[i] * delta;
+        st.v[idx] = s_new;
+        out_j += s_new * sq[i];
+    }
+    F32Out(pc.out_addr).v[h_v * pc.head_v_dim + j] = out_j;
+}

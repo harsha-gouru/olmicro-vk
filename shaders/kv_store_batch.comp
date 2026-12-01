@@ -1,0 +1,28 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x = 128) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly  buffer F32In  { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) writeonly buffer F32Out { float v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t k_in_addr;
+    uint64_t v_in_addr;
+    uint64_t k_cache_addr;
+    uint64_t v_cache_addr;
+    uint pos;
+    uint num_kv_heads;
+    uint head_dim;
+} pc;
+
+void main() {
+    uint h = gl_WorkGroupID.x;
+    uint b = gl_WorkGroupID.y;
+    uint d = gl_LocalInvocationID.x;
+    if (h >= pc.num_kv_heads || d >= pc.head_dim) return;
+    uint src_idx = (b * pc.num_kv_heads + h) * pc.head_dim + d;
+    uint dst_idx = ((pc.pos + b) * pc.num_kv_heads + h) * pc.head_dim + d;
+    F32Out(pc.k_cache_addr).v[dst_idx] = F32In(pc.k_in_addr).v[src_idx];
+    F32Out(pc.v_cache_addr).v[dst_idx] = F32In(pc.v_in_addr).v[src_idx];
+}

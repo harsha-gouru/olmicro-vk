@@ -1,0 +1,53 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_KHR_shader_subgroup_clustered : require
+layout(local_size_x = 32, local_size_y = 8) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 16) readonly  buffer UVec4In { uvec4 v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 16) readonly  buffer Vec4In  { vec4  v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4)  writeonly buffer F32Out  { float v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t w_gate_addr;
+    uint64_t w_up_addr;
+    uint64_t x_addr;
+    uint64_t out_addr;
+    uint rows;
+    uint cols;
+} pc;
+
+vec2 unpack_bf16x2(uint packed) {
+    return vec2(uintBitsToFloat((packed & 0xFFFFu) << 16), uintBitsToFloat(packed & 0xFFFF0000u));
+}
+
+void main() {
+    uint ly = gl_LocalInvocationID.y;
+    uint lx = gl_LocalInvocationID.x;
+    uint r = gl_WorkGroupID.x * 8u + ly;
+    if (r >= pc.rows) return;
+
+    uint n_v8 = pc.cols >> 3;
+    uint64_t row_off = uint64_t(r) * uint64_t(pc.cols) * 2ul;
+    UVec4In wg = UVec4In(pc.w_gate_addr + row_off);
+    UVec4In wu = UVec4In(pc.w_up_addr   + row_off);
+    Vec4In  xbuf = Vec4In(pc.x_addr);
+
+    float ag = 0.0;
+    float au = 0.0;
+    for (uint i = lx; i < n_v8; i += 32u) {
+        vec4 x0 = xbuf.v[2u * i];
+        vec4 x1 = xbuf.v[2u * i + 1u];
+        uvec4 g = wg.v[i];
+        uvec4 u = wu.v[i];
+        ag += dot(vec4(unpack_bf16x2(g.x), unpack_bf16x2(g.y)), x0)
+            + dot(vec4(unpack_bf16x2(g.z), unpack_bf16x2(g.w)), x1);
+        au += dot(vec4(unpack_bf16x2(u.x), unpack_bf16x2(u.y)), x0)
+            + dot(vec4(unpack_bf16x2(u.z), unpack_bf16x2(u.w)), x1);
+    }
+    ag = subgroupClusteredAdd(ag, 32u);
+    au = subgroupClusteredAdd(au, 32u);
+    if (lx == 0u) {
+        F32Out(pc.out_addr).v[r] = (ag / (1.0 + exp(-ag))) * au;
+    }
+}

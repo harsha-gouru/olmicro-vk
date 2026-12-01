@@ -1,0 +1,15 @@
+# Compiled engine and SPIR-V shader binaries
+olmicro_vk
+shaders/*.spv
+
+# Downloaded weights, checkpoints, and scratch outputs
+models/
+*.bin
+tmp_tokens.txt
+
+# Local Python / render scratch
+.verify-venv/
+__pycache__/
+*.pyc
+docs/charts/_html/
+.DS_Store

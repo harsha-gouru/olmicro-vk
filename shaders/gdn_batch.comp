@@ -1,0 +1,123 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_KHR_shader_subgroup_clustered : require
+layout(local_size_x = 32) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly  buffer F32In  { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly  buffer U32In  { uint  v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer           F32RW  { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) writeonly buffer F32Out { float v[]; };
+
+layout(push_constant) uniform PC {
+    uint64_t q_addr;
+    uint64_t k_addr;
+    uint64_t v_addr;
+    uint64_t a_addr;
+    uint64_t b_addr;
+    uint64_t A_log_addr;
+    uint64_t dt_bias_addr;
+    uint64_t state_addr;
+    uint64_t out_addr;
+    uint num_k_heads;
+    uint num_v_heads;
+    uint head_k_dim;
+    uint head_v_dim;
+    uint allow_neg_eigval;
+    uint batch;
+    uint write_state;
+} pc;
+
+shared float s_S[128][32];
+shared float sq[128];
+shared float sk[128];
+
+float unpack_bf16_at(uint64_t addr, uint idx) {
+    uint word = U32In(addr).v[idx >> 1u];
+    uint bits = ((idx & 1u) == 0u) ? (word & 0xFFFFu) << 16u : (word & 0xFFFF0000u);
+    return uintBitsToFloat(bits);
+}
+
+void main() {
+    uint tiles_per_head = (pc.head_v_dim + 31u) >> 5u;
+    uint h_v = gl_WorkGroupID.x / tiles_per_head;
+    uint v_tile = gl_WorkGroupID.x % tiles_per_head;
+    uint tid = gl_LocalInvocationID.x;
+    uint j = v_tile * 32u + tid;
+    if (j >= pc.head_v_dim) return;
+
+    uint expand = pc.num_v_heads / pc.num_k_heads;
+    uint h_k = h_v / expand;
+    uint key_dim = pc.num_k_heads * pc.head_k_dim;
+    uint val_dim = pc.num_v_heads * pc.head_v_dim;
+    uint h_base = h_v * pc.head_k_dim * pc.head_v_dim;
+
+    F32RW st = F32RW(pc.state_addr);
+    for (uint i = 0u; i < pc.head_k_dim; i++) {
+        s_S[i][tid] = st.v[h_base + i * pc.head_v_dim + j];
+    }
+
+    float a_log_exp = exp(unpack_bf16_at(pc.A_log_addr, h_v));
+    float dt_bias = unpack_bf16_at(pc.dt_bias_addr, h_v);
+    float q_scale = inversesqrt(float(pc.head_k_dim));
+
+    F32In qbuf = F32In(pc.q_addr);
+    F32In kbuf = F32In(pc.k_addr);
+    F32In vbuf = F32In(pc.v_addr);
+    F32In abuf = F32In(pc.a_addr);
+    F32In bbuf = F32In(pc.b_addr);
+
+    for (uint b = 0u; b < pc.batch; b++) {
+        float lq2 = 0.0;
+        float lk2 = 0.0;
+        uint k_off = b * key_dim + h_k * pc.head_k_dim;
+        for (uint i = tid; i < pc.head_k_dim; i += 32u) {
+            float qv = qbuf.v[k_off + i];
+            float kv = kbuf.v[k_off + i];
+            sq[i] = qv;
+            sk[i] = kv;
+            lq2 += qv * qv;
+            lk2 += kv * kv;
+        }
+        float inv_q = inversesqrt(subgroupClusteredAdd(lq2, 32u) + 1e-6) * q_scale;
+        float inv_k = inversesqrt(subgroupClusteredAdd(lk2, 32u) + 1e-6);
+        for (uint i = tid; i < pc.head_k_dim; i += 32u) {
+            sq[i] *= inv_q;
+            sk[i] *= inv_k;
+        }
+        barrier();
+
+        float b_val = bbuf.v[b * pc.num_v_heads + h_v];
+        float beta = 1.0 / (1.0 + exp(-b_val));
+        if (pc.allow_neg_eigval != 0u) beta *= 2.0;
+
+        float a_in = abuf.v[b * pc.num_v_heads + h_v] + dt_bias;
+        float sp = (a_in > 20.0) ? a_in : log(1.0 + exp(a_in));
+        float decay = exp(-a_log_exp * sp);
+
+        float kv_mem = 0.0;
+        for (uint i = 0u; i < pc.head_k_dim; i++) {
+            float s_dec = s_S[i][tid] * decay;
+            s_S[i][tid] = s_dec;
+            kv_mem += s_dec * sk[i];
+        }
+        float v_j = vbuf.v[b * val_dim + h_v * pc.head_v_dim + j];
+        float delta = (v_j - kv_mem) * beta;
+        float out_j = 0.0;
+        for (uint i = 0u; i < pc.head_k_dim; i++) {
+            float s_new = s_S[i][tid] + sk[i] * delta;
+            s_S[i][tid] = s_new;
+            out_j += s_new * sq[i];
+        }
+        if (pc.out_addr != 0ul) {
+            F32Out(pc.out_addr).v[b * val_dim + h_v * pc.head_v_dim + j] = out_j;
+        }
+        barrier();
+    }
+
+    if (pc.write_state != 0u) {
+        for (uint i = 0u; i < pc.head_k_dim; i++) {
+            st.v[h_base + i * pc.head_v_dim + j] = s_S[i][tid];
+        }
+    }
+}
