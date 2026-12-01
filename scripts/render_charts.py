@@ -735,7 +735,184 @@ def chart_06_checkpoint_emergence():
     render_png("06_checkpoint_emergence", html, 1280, 825)
 
 
+def chart_00_x_hero():
+    s4k = HYBRID["ablations_4k"]["summary"]
+    s16k = HYBRID["ablations_16k"]["summary"]
+
+    w_hits = s4k["wipe_all_24_gdn"]["exact_hits"] + s16k["wipe_all_24_gdn"]["exact_hits"]
+    b_hits = s4k["blind_attn_win64"]["exact_hits"] + s16k["blind_attn_win64"]["exact_hits"]
+
+    layers = [4, 9, 14, 19, 24, 29]
+    layer_cards = []
+    for L in layers:
+        st4 = s4k[f"ablate_attn_L{L}"]
+        h4, t4 = st4["exact_hits"], st4["total"]
+        if L == 19:
+            h16, t16 = s16k["ablate_attn_L19"]["exact_hits"], s16k["ablate_attn_L19"]["total"]
+            layer_cards.append(f"""
+            <div class="lk-card lk-fail">
+              <div class="lk-top"><span class="lk-name">L{L}</span><span class="badge badge-fail">FAIL</span></div>
+              <div class="lk-score mono">{h4}/{t4} &middot; {h16}/{t16} <span class="lk-sm">(16K)</span></div>
+              <div class="lk-note">breaks recall</div>
+            </div>""")
+        elif L == 24:
+            h16, t16 = s16k["ablate_attn_L24"]["exact_hits"], s16k["ablate_attn_L24"]["total"]
+            layer_cards.append(f"""
+            <div class="lk-card lk-warn">
+              <div class="lk-top"><span class="lk-name">L{L}</span><span class="badge badge-warn">93%</span></div>
+              <div class="lk-score mono">{h4}/{t4}</div>
+              <div class="lk-note">{h16}/{t16} at 16K</div>
+            </div>""")
+        else:
+            layer_cards.append(f"""
+            <div class="lk-card lk-pass">
+              <div class="lk-top"><span class="lk-name">L{L}</span><span class="badge badge-pass">PASS</span></div>
+              <div class="lk-score mono">{h4}/{t4}</div>
+              <div class="lk-note">survives</div>
+            </div>""")
+
+    arrow = '<svg width="26" height="16" viewBox="0 0 26 16" style="flex-shrink:0;"><line x1="2" y1="8" x2="20" y2="8" stroke="#64748B" stroke-width="2" stroke-linecap="round"/><polyline points="15,3 21,8 15,13" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+    html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+      {BASE_CSS}
+      .canvas {{ width: 1200px; height: 675px; padding: 38px 48px 30px 48px; display: flex; flex-direction: column; justify-content: space-between; }}
+      .header {{ margin-bottom: 0; }}
+      .title {{ font-size: 28px; margin-bottom: 6px; }}
+      .subtitle {{ font-size: 14.5px; color: #4B5563; }}
+
+      .arch-wrap {{
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
+        padding: 24px 26px 20px 26px;
+        background: #FFFFFF;
+      }}
+      .arch-row {{
+        display: grid;
+        grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;
+        align-items: center;
+        gap: 6px;
+      }}
+      .blk {{
+        border-radius: 10px;
+        padding: 18px 10px;
+        text-align: center;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.25;
+      }}
+      .blk-gdn {{ background: #0F2933; }}
+      .blk-attn {{ background: #E11D48; }}
+
+      .brackets {{
+        display: grid;
+        grid-template-columns: 4fr 1fr;
+        gap: 28px;
+        margin-top: 12px;
+      }}
+      .br-side {{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }}
+      .br-line {{
+        width: 100%;
+        height: 10px;
+        border: 1.5px solid #94A3B8;
+        border-top: none;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        margin-bottom: 9px;
+      }}
+      .br-line.attn {{ border-color: #FDA4AF; }}
+      .br-desc {{ font-size: 12.5px; color: #4B5563; margin-bottom: 6px; }}
+      .br-pill {{
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        display: inline-block;
+      }}
+      .br-pill-pass {{ background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }}
+      .br-pill-fail {{ background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; }}
+
+      .knock-wrap {{ }}
+      .lk-grid {{
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }}
+      .lk-card {{
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
+        padding: 12px 13px;
+        background: #FFFFFF;
+      }}
+      .lk-pass {{ background: #F8FAFC; }}
+      .lk-warn {{ background: #FFFBEB; border-color: #FDE68A; }}
+      .lk-fail {{ background: #FFF1F2; border: 1.8px solid #E11D48; }}
+      .lk-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }}
+      .lk-name {{ font-size: 14px; font-weight: 700; color: #111827; }}
+      .lk-score {{ font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 2px; }}
+      .lk-fail .lk-score {{ color: #BE123C; font-size: 14.5px; }}
+      .lk-sm {{ font-size: 11px; font-weight: 600; color: #9F1239; }}
+      .lk-note {{ font-size: 11.5px; color: #6B7280; }}
+      .lk-fail .lk-note {{ color: #BE123C; font-weight: 600; }}
+
+      .footer {{
+        font-size: 12px;
+        color: #6B7280;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #F1F5F9;
+        padding-top: 10px;
+      }}
+    </style></head><body>
+    <div class="canvas">
+      <div class="header">
+        <div class="eyebrow">OLMICRO-2.7B &middot; 4:1 HYBRID ARCHITECTURE DISSECTION</div>
+        <h1 class="title">Olmicro-2.7B&rsquo;s 4:1 Hybrid Pattern &mdash; Tested With Knockouts</h1>
+        <p class="subtitle">33 buried-PIN trials (30 at 4K + 3 at 16K) on a custom zero-ROCm Vulkan engine (AMD R9700)</p>
+      </div>
+
+      <div class="arch-wrap">
+        <div class="arch-row">
+          <div class="blk blk-gdn">Gated<br>DeltaNet</div>{arrow}
+          <div class="blk blk-gdn">Gated<br>DeltaNet</div>{arrow}
+          <div class="blk blk-gdn">Gated<br>DeltaNet</div>{arrow}
+          <div class="blk blk-gdn">Gated<br>DeltaNet</div>{arrow}
+          <div class="blk blk-attn">Full<br>Attention</div>
+        </div>
+        <div class="brackets">
+          <div class="br-side">
+            <div class="br-line"></div>
+            <div class="br-desc"><strong>24 GDN layers</strong> &middot; Fixed scratchpad state (repeated 6&times;)</div>
+            <div class="br-pill br-pill-pass mono">Wiped at readout &rarr; {w_hits}/33 pass</div>
+          </div>
+          <div class="br-side">
+            <div class="br-line attn"></div>
+            <div class="br-desc"><strong>6 Attn layers</strong> &middot; KV cache</div>
+            <div class="br-pill br-pill-fail mono">Blinded (&gt;64 tok) &rarr; {b_hits}/33</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="knock-wrap">
+        <div class="section-label">Zeroing One Full-Attention Layer at a Time (N = 30 at 4K)</div>
+        <div class="lk-grid">{"".join(layer_cards)}</div>
+      </div>
+
+      <div class="footer mono">
+        <span>github.com/harsha-gouru/olmicro-vk</span>
+        <span>22 GLSL shaders (zero ROCm) &middot; 187.6 tok/s speculative 2.7B (128/128 lossless)</span>
+      </div>
+    </div></body></html>"""
+    render_png("00_x_hero_4to1", html, 1200, 675)
+
+
 if __name__ == "__main__":
+    chart_00_x_hero()
     chart_01_vulkan_speedup()
     chart_02_gpu_breakdown()
     chart_03_pin_memory_test()

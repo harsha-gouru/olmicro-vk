@@ -1,24 +1,23 @@
 # Post & Thread Drafts
 
-Direct, concrete summaries matched to `docs/charts/01`–`06`.
+Direct, concrete summaries matched to `docs/charts/00`–`06`.
 
 ---
 
-## Single Post
+## Single Post (Attach `docs/charts/00_x_hero_4to1.png`)
 
-Across 30 needle-in-a-haystack trials at 4K (`10` random PINs × `3` depths across 3 domains) and 3 trials at 16K on AllenAI's **Olmicro-2.7B**:
+Everyone is highlighting @allen_ai's Olmicro `4:1` hybrid pattern (4 Gated DeltaNet layers + 1 full-attention layer, repeated).
 
-- Baseline recall: `30/30` at 4K, `3/3` at 16K, `1/1` at 32K
-- Erase all 24 GDN states right before the question (KV cache already built with GDN during prefill): `30/30` at 4K, `3/3` at 16K
-- Blind the 6 Full-Attention layers past 64 tokens at readout (GDN untouched): `0/30` at 4K, `0/3` at 16K
-- Knock out ONE Full-Attention layer at a time:
-  - `L4, L9, L14, L29`: `30/30` each
-  - `L24`: `28/30` at 4K (`3/3` at 16K)
-  - **`Layer 19` (`1` of `30` layers): `0/30` at 4K, `0/3` at 16K** (`19/30` output the first 3 digits, e.g. `770.`, then stall)
+I wrote a zero-ROCm C++/Vulkan engine for it on an AMD R9700 and ran layer knockouts across 33 buried-PIN trials (30 at 4K + 3 at 16K):
 
-All tests ran on a custom zero-ROCm C++17 + Vulkan 1.3 engine (`22` GLSL shaders) on an AMD R9700 (`596.1 tok/s` on `275M`, `187.6 tok/s` on lossless `2.7B` speculative decoding).
+- Wipe all 24 GDN states right before the question (KV cache built with GDN): 33/33 pass
+- Blind the 6 full-attention layers (>64 tok) at readout (GDN intact): 0/33 pass
+- Turn off 1 attention layer at a time: L4/L9/L14/L29 stay 30/30, L24 is 28/30 (3/3 at 16K)
+- Turn off only Layer 19: 0/30 at 4K, 0/3 at 16K
 
-Code, shader source, raw trial JSONs, and reproduction scripts: https://github.com/harsha-gouru/olmicro-vk
+On the same engine, using 275M (596 tok/s) to speculatively draft for 2.7B hits 187.6 tok/s with 128/128 exact match.
+
+22 Vulkan shaders, raw JSONs & scripts: https://github.com/harsha-gouru/olmicro-vk
 
 ---
 
