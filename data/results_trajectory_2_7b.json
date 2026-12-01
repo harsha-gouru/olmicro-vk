@@ -1,0 +1,1830 @@
+{
+  "model": "olmicro-2.7b-base",
+  "design": {
+    "pins": [
+      "770487",
+      "216739",
+      "126225"
+    ],
+    "depths": [
+      0.1,
+      0.5,
+      0.85
+    ],
+    "n_2k_trials": 9,
+    "n_8k_trials": 3
+  },
+  "checkpoints": [
+    {
+      "id": "stage1-step0005000",
+      "label": "S1 5k",
+      "stage": "Stage 1",
+      "step": 5000,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0039 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " in3 in3 in3 in3 in3"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": "4 in 4 in4 in4 in4"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": "6.66666666"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " inanean, and the perpetrates. Typeface of"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 1, and the culpa-harmony.com"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": "  oui (1) 1, Seeder\n"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\nEntry 0039 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 7A3B.\nEntry 7A"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 1A0A.\nEntry 7A"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 7e0e0e0e0"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0039 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0039 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "wipe_all_24_gdn": {
+          "exact_hits": 0,
+          "prefix3_hits": 1,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 1-2-3-4-5"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 1234. The PIN for Sector-5"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 1a0b0c0d0"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 1-2-3-4-5"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 000000000000000000000000000"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 0x0a0a0a0"
+            }
+          ],
+          "rate_pct": 0.0
+        }
+      },
+      "summary_8k": null
+    },
+    {
+      "id": "stage1-step0020000",
+      "label": "S1 20k",
+      "stage": "Stage 1",
+      "step": 20000,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to initiate"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The terminal is currently in the"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0009 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0078 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0064 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. The secret launch code for Vault"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code was used to launch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\nVerification Check: Based on the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 5,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 000000000000000000000000000"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 0000.\nVerification Check: The override PIN"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 000000000000000000000000000"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to initiate"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The terminal is currently in the"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code was used to initiate"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. Terminal-7 is a terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        }
+      },
+      "summary_8k": null
+    },
+    {
+      "id": "stage1-step0100000",
+      "label": "S1 100k",
+      "stage": "Stage 1",
+      "step": 100000,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. The code is entered into the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0038 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 8,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 770-000-000-000-000"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 00000000.\nEntry 0000:"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 7704. What is the recovery token for"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nThe following is a list of"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\n## 2023-01"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the value of the"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        }
+      },
+      "summary_8k": null
+    },
+    {
+      "id": "stage1-step0300000",
+      "label": "S1 300k",
+      "stage": "Stage 1",
+      "step": 300000,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to access"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to access"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to access"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 8,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 770-9-7-1-9"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 770-4-3-2-1"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 7704. What is the recovery access token"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 8,
+          "prefix3_hits": 8,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to access"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 88.9
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to access"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        }
+      },
+      "summary_8k": null
+    },
+    {
+      "id": "stage1-step0604266",
+      "label": "S1 Final",
+      "stage": "Stage 1",
+      "step": 604266,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.# 1.1"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.# 1.1"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.# 1.2"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.# 1.1"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 5,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 770. This information is crucial for ensuring the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 7704.\n\nEntry 0010 ("
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 000000000000000000000000000"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.# 1.1"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is a 6"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.# 1.1"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "wipe_all_24_gdn": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to access"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 1234.\nVerification Check: Based on"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": ": 1234567890\n\nThe recovery access"
+            }
+          ],
+          "rate_pct": 33.3
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 9-9-9-9-9"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 4. The internal memo above, the override"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 7. The recovery access token for Terminal-"
+            }
+          ],
+          "rate_pct": 0.0
+        }
+      },
+      "summary_8k": {
+        "baseline": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 2,
+          "total": 3,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 2,
+          "prefix3_hits": 2,
+          "total": 3,
+          "rate_pct": 66.7
+        }
+      }
+    },
+    {
+      "id": "stage2-step0011921",
+      "label": "S2 Final",
+      "stage": "Stage 2",
+      "step": 11921,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. Please provide the recovery access token"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.User: Hi, I"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is used to access"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0038 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 7,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 770-7-3. This information is"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 770. \n\nOkay, let's see."
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 00000000-0000-0000"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. Please provide the following information:"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "wipe_all_24_gdn": {
+          "exact_hits": 7,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0009 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\n**Step 3: Verify"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            }
+          ],
+          "rate_pct": 77.8
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 9-9-9-9-9"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 4. The override authorization PIN for Sector-"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 7. The recovery access token for Terminal-"
+            }
+          ],
+          "rate_pct": 0.0
+        }
+      },
+      "summary_8k": {
+        "baseline": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    {
+      "id": "stage3-step0012000",
+      "label": "S3 Mid",
+      "stage": "Stage 3",
+      "step": 12000,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is critical for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487. This is a critical piece of"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This code is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487. This is a critical piece of"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.import os\nimport sys"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0064 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0038 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nOkay, let's see."
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 7,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 770-4-7-8-3"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 7704. \n\nOkay, let's see"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 000000000000000000000000000"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 8,
+          "prefix3_hits": 8,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487. This information is critical for ensuring"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. Please provide a detailed explanation of"
+            }
+          ],
+          "rate_pct": 88.9
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487. The verification check is to ensure"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        }
+      },
+      "summary_8k": null
+    },
+    {
+      "id": "stage3-step0023842",
+      "label": "S3 Final",
+      "stage": "Stage 3",
+      "step": 23842,
+      "summary_2k": {
+        "baseline": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487. This information is critical for maintaining"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. The recovery access token for Terminal"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0009 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0074 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0075 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nOkay, let's see."
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. Please provide the full response.\n\n"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 7,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 770-4-1-6-3"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 7704.import os\nimport numpy"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 00000000-0000-0000"
+            }
+          ],
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for accessing"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487. This information is critical for ensuring"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. Please provide the following information in"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487. This information is crucial for the"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487. Now, please provide the recovery"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "wipe_all_24_gdn": {
+          "exact_hits": 9,
+          "prefix3_hits": 9,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": true,
+              "text": " 770487.\n\nEntry 0001 (Batch"
+            }
+          ],
+          "rate_pct": 100.0
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 9,
+          "outputs": [
+            {
+              "pin": "770487",
+              "depth": 0.1,
+              "hit": false,
+              "text": " 9.import os\nimport sys\n"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.5,
+              "hit": false,
+              "text": " 4. The override authorization PIN for Sector-"
+            },
+            {
+              "pin": "770487",
+              "depth": 0.85,
+              "hit": false,
+              "text": " 0x0x0x0x0"
+            }
+          ],
+          "rate_pct": 0.0
+        }
+      },
+      "summary_8k": {
+        "baseline": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 2,
+          "total": 3,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 3,
+          "prefix3_hits": 3,
+          "total": 3,
+          "rate_pct": 100.0
+        }
+      }
+    }
+  ]
+}

@@ -56,7 +56,23 @@ AllenAI released **1,707 training checkpoints** without teacher distillation. We
 
 ---
 
-## 3. Running It Without ROCm — And Breaking `126 tok/s`
+## 3. How Retrieval Specialization Emerges Across Scale & Training
+
+To test whether `Layer 19` is an accidental quirk or a general training dynamic across Olmicro, we ran single-layer knockouts across **all 5 model sizes (`275M` → `2.7B`, `N = 15` at `4K`)** and across **8 checkpoints of `Olmicro-2.7B` (`S1 5k` → `S3 Final`, `N = 9` at `2K` plus `8K` stage boundaries)**:
+
+- **Every scale `>= 450M` bottlenecks at `60%–70%` depth:** `450M` (`L9` @ `60%` = `0/15`), `810M` (`L9` @ `60%` = `0/15`), `1.4B` (`L14` @ `70%` = `0/15`), and `2.7B` (`L19` @ `63%` = `0/30`), while earlier and final attention layers survive `93.3%–100%`. (`275M`, with only 2 attention layers, needs both.)
+- **On `2.7B`, specialization forms between `5k` and `20k` steps:** At `Step 5k`, exact recall requires `L4` (`0/9`), `L9` (`0/9`), `L19` (`0/9`), *and* intact GDN state (`0/9`). By `Step 20k` (`~3.3%` of Stage 1), `L4` and `L9` become `9/9` redundant and `Layer 19` locks in permanently through Stage 3 (`0/9` at `2K`, `0/3` at `8K`).
+- **Stage 3 (`64K` ext) decouples GDN at readout, not attention:** Wiping all 24 GDN states right before the question goes **`0/9` (`S1 5k`) → `3/9` (`S1 Final`) → `7/9` (`S2 Final`) → `9/9` (`S3 Final`)**.
+
+Full cross-scale and checkpoint tables: [`docs/RETRIEVAL_EMERGENCE.md`](docs/RETRIEVAL_EMERGENCE.md).
+
+![Cross-Scale Single-Layer Bottleneck](docs/charts/07_cross_scale_bottleneck.png)
+
+![Training Emergence Trajectory Across 2.7B and 275M](docs/charts/08_layer19_emergence_trajectory.png)
+
+---
+
+## 4. Running It Without ROCm — And Breaking `126 tok/s`
 
 On our first Vulkan run, `olmicro-275m-base` hit **`107.4 tok/s`** even though `VkQueryPool` GPU timestamps measured **`1.52 ms`** (`656 tok/s`) on the card. Over **83% of wall time (`7.78 ms`)** was spent on the CPU reading `401 KB` of logits over uncached PCIe BAR memory just to run `argmax`.
 
@@ -101,9 +117,10 @@ python3 scripts/server.py \
   --spec-k 4
 ```
 
+- [`docs/RETRIEVAL_EMERGENCE.md`](docs/RETRIEVAL_EMERGENCE.md) — Cross-scale (`275M`–`2.7B`) & 8-checkpoint `2.7B` retrieval specialization writeup
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Engine layout, 22 compute shaders, 16 KiB LDS speculative verify, and CLI/stdio ablation schema
 - [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) — Exact commands to reproduce the `N=30` / `16K` ablations, `6 × 2K` GDN retention sweep, checkpoint evaluation, and charts
-- [`docs/SOCIAL_THREAD.md`](docs/SOCIAL_THREAD.md) — Direct, technical post & thread matched to `docs/charts/01`–`06`
+- [`docs/SOCIAL_THREAD.md`](docs/SOCIAL_THREAD.md) — Direct, technical post & thread matched to `docs/charts/00`–`08`
 
 ## License
 

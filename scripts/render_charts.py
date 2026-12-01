@@ -911,6 +911,200 @@ def chart_00_x_hero():
     render_png("00_x_hero_4to1", html, 1200, 675)
 
 
+def chart_07_cross_scale():
+    cs = json.loads((DATA_DIR / "results_cross_scale.json").read_text())
+    scales_order = ["275M", "450M", "810M", "1.4B", "2.7B"]
+
+    svg_w, svg_h = 1140, 395
+    left_x, right_x = 175, 985
+    plot_w = right_x - left_x
+    top_y = 48
+    row_h = 64
+
+    def px(rel):
+        return left_x + rel * plot_w
+
+    zx0 = px(0.56)
+    zx1 = px(0.735)
+    parts = [
+        f'<rect x="{zx0:.1f}" y="26" width="{zx1 - zx0:.1f}" height="{len(scales_order) * row_h + 10}" rx="8" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1" />',
+        f'<text x="{(zx0+zx1)/2:.1f}" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">60&ndash;70% DEPTH BOTTLENECK ZONE (&ge;450M)</text>',
+        '<text x="10" y="18" font-size="10.5" font-weight="700" fill="#6B7280">MODEL SCALE</text>',
+        '<text x="1062" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6B7280">WIPE GDN @ READOUT</text>',
+    ]
+
+    for pct_tick in [0.0, 0.25, 0.50, 0.75, 1.0]:
+        tx = px(pct_tick)
+        parts.append(f'<line x1="{tx:.1f}" y1="28" x2="{tx:.1f}" y2="{top_y + len(scales_order)*row_h - 14}" stroke="#F1F5F9" stroke-width="1" />')
+        parts.append(f'<text x="{tx:.1f}" y="{top_y + len(scales_order)*row_h + 6}" text-anchor="middle" font-size="11" fill="#6B7280" font-family="SF Mono, Menlo, monospace">{int(pct_tick*100)}% depth</text>')
+
+    for idx, name in enumerate(scales_order):
+        sc = cs["scales"][name]
+        cy = top_y + idx * row_h + 22
+        n_l = sc["n_layers"]
+        summ = sc["summary"]
+        wg = summ["wipe_all_gdn"]
+
+        parts.append(f'<text x="10" y="{cy - 2}" font-size="14.5" font-weight="700" fill="#111827">{name}</text>')
+        parts.append(f'<text x="10" y="{cy + 14}" font-size="11.5" fill="#6B7280" font-family="SF Mono, Menlo, monospace">{n_l} layers &middot; {len(sc["full_attn_layers"])} attn &middot; N={summ["baseline"]["total"]}</text>')
+        parts.append(f'<line x1="{left_x}" y1="{cy}" x2="{right_x}" y2="{cy}" stroke="#E5E7EB" stroke-width="2" />')
+
+        w_exact, w_tot = wg["exact_hits"], wg["total"]
+        w_bg = "#ECFDF5" if w_exact == w_tot else "#FEF2F2"
+        w_fg = "#059669" if w_exact == w_tot else "#DC2626"
+        w_bd = "#A7F3D0" if w_exact == w_tot else "#FECACA"
+        parts.append(f'<rect x="1012" y="{cy - 15}" width="100" height="30" rx="8" fill="{w_bg}" stroke="{w_bd}" stroke-width="1" />')
+        parts.append(f'<text x="1062" y="{cy + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="{w_fg}" font-family="SF Mono, Menlo, monospace">{w_exact}/{w_tot}</text>')
+
+        for L, rel in zip(sc["full_attn_layers"], sc["rel_depths"]):
+            st = summ[f"ablate_attn_L{L}"]
+            hits, tot = st["exact_hits"], st["total"]
+            cx = px(rel)
+            if hits == 0:
+                bg, bd, fg = "#E11D48", "#BE123C", "#FFFFFF"
+            elif hits < tot:
+                bg, bd, fg = "#FFFBEB", "#F59E0B", "#92400E"
+            else:
+                bg, bd, fg = "#ECFDF5", "#10B981", "#065F46"
+
+            pw, ph = 86, 38
+            parts.append(f'<rect x="{cx - pw/2:.1f}" y="{cy - ph/2}" width="{pw}" height="{ph}" rx="8" fill="{bg}" stroke="{bd}" stroke-width="1.5" />')
+            parts.append(f'<text x="{cx:.1f}" y="{cy - 3}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{fg}">L{L} ({int(round(rel*100))}%)</text>')
+            parts.append(f'<text x="{cx:.1f}" y="{cy + 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{fg}" font-family="SF Mono, Menlo, monospace">{hits}/{tot}</text>')
+
+    svg_diagram = f'<svg width="{svg_w}" height="{svg_h}" viewBox="0 0 {svg_w} {svg_h}" style="display:block; margin:0 auto;">{"".join(parts)}</svg>'
+
+    html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+      {BASE_CSS}
+      .canvas {{ width: 1280px; }}
+      .card {{ border: 1px solid #E5E7EB; border-radius: 12px; padding: 20px 22px 14px 22px; }}
+    </style></head><body>
+    <div class="canvas">
+      <div class="header">
+        <div class="eyebrow">OLMICRO FAMILY SCALING &middot; ALL 5 MODEL SIZES (275M &rarr; 2.7B) AT 4,096 TOKENS</div>
+        <h1 class="title">Single-Layer Retrieval Bottleneck Emerges Around 60&ndash;70% Depth Across Scales</h1>
+        <p class="subtitle">Each node shows exact 6-digit PIN recall survival when that Full-Attention layer is zeroed individually (<span class="mono">N=15</span> for 275M&ndash;1.4B; <span class="mono">N=30</span> for 2.7B; baseline is 100% on all 5).</p>
+      </div>
+      <div class="card">
+        {svg_diagram}
+      </div>
+      <div class="takeaway">
+        <strong>Scaling pattern:</strong> With 2 attention layers (<code>275M</code>), both <code>L4</code> and <code>L9</code> are required. Starting at 3+ attention layers (<code>450M, 810M, 1.4B, 2.7B</code>), one penultimate-zone layer at <strong>60&ndash;70% depth</strong> becomes the sole 0% knockout bottleneck while earlier and final attention layers stay 93&ndash;100% redundant. Note that <code>1.4B</code> still relies partially on GDN state at readout (<code>2/15</code>).
+      </div>
+    </div></body></html>"""
+    render_png("07_cross_scale_bottleneck", html, 1280, 685)
+
+
+def chart_08_trajectory():
+    tr = json.loads((DATA_DIR / "results_trajectory_2_7b.json").read_text())
+    cs = json.loads((DATA_DIR / "results_cross_scale.json").read_text())
+    ckpts = tr["checkpoints"]
+
+    cond_rows = [
+        ("baseline", "Baseline (Unablated)"),
+        ("ablate_attn_L4", "Zero Attention L4 (13%)"),
+        ("ablate_attn_L9", "Zero Attention L9 (30%)"),
+        ("ablate_attn_L14", "Zero Attention L14 (47%)"),
+        ("ablate_attn_L19", "Zero Attention L19 (63%)"),
+        ("ablate_attn_L24", "Zero Attention L24 (80%)"),
+        ("ablate_attn_L29", "Zero Attention L29 (97%)"),
+        ("wipe_all_24_gdn", "Wipe All 24 GDN @ Readout"),
+    ]
+
+    hdr_cells = "".join(
+        f'<th class="c-th"><div>{c["label"]}</div><div class="th-sub mono">{c["stage"]}</div></th>'
+        for c in ckpts
+    )
+
+    body_rows = []
+    for key, label in cond_rows:
+        row_style = ' style="border-top:2px solid #E5E7EB;"' if key == "wipe_all_24_gdn" else ""
+        cells = []
+        for ck in ckpts:
+            st = ck["summary_2k"].get(key)
+            if st is None:
+                cells.append('<td class="td-na mono">&mdash;</td>')
+            else:
+                hits, tot = st["exact_hits"], st["total"]
+                if hits == 0:
+                    cls = "cell-fail"
+                elif hits < tot:
+                    cls = "cell-warn" if hits >= 6 else "cell-mid"
+                else:
+                    cls = "cell-pass"
+                sub = ""
+                if key == "ablate_attn_L19" and ck["summary_8k"]:
+                    s8 = ck["summary_8k"]["ablate_attn_L19"]
+                    sub = f'<div class="cell-sub">8K: {s8["exact_hits"]}/{s8["total"]}</div>'
+                cells.append(f'<td class="td-c"><div class="pill {cls} mono">{hits}/{tot}{sub}</div></td>')
+        lbl_cls = "td-lbl bld" if key in ("ablate_attn_L19", "wipe_all_24_gdn") else "td-lbl"
+        body_rows.append(f'<tr{row_style}><td class="{lbl_cls}">{label}</td>{"".join(cells)}</tr>')
+
+    m275_cells = []
+    for ck in cs["ckpts_275m"]:
+        s = ck["summary"]
+        b, l4, l9 = s["baseline"]["exact_hits"], s["ablate_attn_L4"]["exact_hits"], s["ablate_attn_L9"]["exact_hits"]
+        m275_cells.append(f"""
+        <div class="m-card">
+          <div class="m-top">{ck['label']} <span class="mono m-tok">({ck['tokens_b']:.0f}B)</span></div>
+          <div class="m-vals mono">Base <strong>{b}/15</strong> &middot; L4 <span class="{'m-red' if l4<=1 else 'm-grn'}">{l4}/15</span> &middot; L9 <span class="{'m-red' if l9<=1 else ('m-amb' if l9<15 else 'm-grn')}">{l9}/15</span></div>
+        </div>""")
+
+    html = f"""<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+      {BASE_CSS}
+      .canvas {{ width: 1320px; }}
+      .tbl-card {{ border: 1px solid #E5E7EB; border-radius: 12px; padding: 16px 18px; background: #FFFFFF; margin-bottom: 18px; }}
+      table {{ width: 100%; border-collapse: collapse; }}
+      th {{ text-align: left; font-size: 11px; font-weight: 700; color: #374151; padding: 6px 8px 10px 8px; border-bottom: 1px solid #E5E7EB; }}
+      .c-th {{ text-align: center; }}
+      .th-sub {{ font-size: 10px; font-weight: 500; color: #6B7280; margin-top: 2px; }}
+      td {{ padding: 6px 6px; border-bottom: 1px solid #F1F5F9; }}
+      tr:last-child td {{ border-bottom: none; }}
+      .td-lbl {{ font-size: 12.8px; color: #374151; width: 230px; }}
+      .td-lbl.bld {{ font-weight: 700; color: #111827; }}
+      .td-c {{ text-align: center; }}
+      .td-na {{ text-align: center; color: #CBD5E1; font-size: 13px; }}
+      .pill {{ border-radius: 7px; padding: 6px 4px; font-size: 12.5px; font-weight: 700; }}
+      .cell-pass {{ background: #ECFDF5; color: #059669; }}
+      .cell-warn {{ background: #FFFBEB; color: #B45309; }}
+      .cell-mid  {{ background: #FFEDD5; color: #C2410C; }}
+      .cell-fail {{ background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; }}
+      .cell-sub {{ font-size: 10px; font-weight: 600; margin-top: 1px; color: #9F1239; }}
+
+      .m-wrap {{ border: 1px solid #E5E7EB; border-radius: 12px; padding: 14px 18px; background: #F8FAFC; }}
+      .m-grid {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }}
+      .m-card {{ background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 8px 9px; }}
+      .m-top {{ font-size: 11.5px; font-weight: 700; color: #111827; margin-bottom: 4px; }}
+      .m-tok {{ font-size: 10.5px; font-weight: 500; color: #6B7280; }}
+      .m-vals {{ font-size: 10.5px; color: #4B5563; line-height: 1.35; }}
+      .m-red {{ color: #E11D48; font-weight: 700; }}
+      .m-amb {{ color: #D97706; font-weight: 700; }}
+      .m-grn {{ color: #059669; font-weight: 700; }}
+    </style></head><body>
+    <div class="canvas">
+      <div class="header">
+        <div class="eyebrow">OLMICRO-2.7B &amp; 275M &middot; TRAINING EMERGENCE TRAJECTORY (STAGE 1 &rarr; STAGE 3)</div>
+        <h1 class="title">How Retrieval Specialization Forms Across Pretraining &amp; Long-Context Extension</h1>
+        <p class="subtitle">Exact 6-digit PIN recall across 8 snapshots of <code>2.7B</code> (<span class="mono">N=9</span> at 2K, plus <span class="mono">N=3</span> at 8K on stage boundaries) and 7 snapshots of <code>275M</code> (<span class="mono">N=15</span> at 2K).</p>
+      </div>
+      <div class="tbl-card">
+        <div class="section-label">1 &middot; Olmicro-2.7B Layer &amp; GDN-Readout Ablations From Step 5,000 Through Stage 3 Final</div>
+        <table>
+          <thead><tr><th>Condition (2K Context &middot; N=9)</th>{hdr_cells}</tr></thead>
+          <tbody>{"".join(body_rows)}</tbody>
+        </table>
+      </div>
+      <div class="m-wrap">
+        <div class="section-label">2 &middot; Olmicro-275M Mirror Trajectory (L4 Dominates Early Stage 1; L9 Recruited Late Stage 1 &rarr; Stage 2)</div>
+        <div class="m-grid">{"".join(m275_cells)}</div>
+      </div>
+      <div class="takeaway" style="margin-top:16px;">
+        <strong>Two distinct timescales:</strong> At <code>2.7B</code> step 5k, recall needs <code>L4</code>, <code>L9</code>, <code>L19</code>, and GDN state (all <code>0/9</code>). By step 20k, attention specialization locks permanently onto <strong>Layer 19</strong> (before Stage 2 or Stage 3), whereas GDN readout decoupling finishes gradually across Stage 1&rarr;3 (<code>0/9 &rarr; 3/9 &rarr; 7/9 &rarr; 9/9</code>).
+      </div>
+    </div></body></html>"""
+    render_png("08_layer19_emergence_trajectory", html, 1320, 845)
+
+
 if __name__ == "__main__":
     chart_00_x_hero()
     chart_01_vulkan_speedup()
@@ -919,3 +1113,5 @@ if __name__ == "__main__":
     chart_04_attention_layers()
     chart_05_gdn_horizons()
     chart_06_checkpoint_emergence()
+    chart_07_cross_scale()
+    chart_08_trajectory()

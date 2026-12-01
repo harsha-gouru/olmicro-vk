@@ -1,6 +1,20 @@
 # Post & Thread Drafts
 
-Direct, concrete summaries matched to `docs/charts/00`–`06`.
+Direct, concrete summaries matched to `docs/charts/00`–`08`.
+
+---
+
+## Research Follow-Up Post (Attach `docs/charts/07_cross_scale_bottleneck.png` and `docs/charts/08_layer19_emergence_trajectory.png`)
+
+On @allen_ai's Olmicro `4:1` hybrids, why does exact retrieval bottleneck on a single full-attention layer (`Layer 19` in 2.7B)?
+
+I swept all 5 model sizes (`275M → 2.7B`, `N=15–30`) and 8 checkpoints of `2.7B` (`S1 5k → S3 Final`) on an AMD R9700:
+
+- **Every scale >= 450M concentrates verbatim recall at 60–70% depth:** `450M` (`L9`, 60% = `0/15`), `810M` (`L9`, 60% = `0/15`), `1.4B` (`L14`, 70% = `0/15`), `2.7B` (`L19`, 63% = `0/30`), while earlier & final attention layers survive `93–100%`.
+- **On 2.7B, it starts distributed at step 5k** (`L4=0/9`, `L9=0/9`, `L19=0/9`, `wipeGDN=0/9`) and collapses onto **Layer 19 by step 20k** — long before Stage 2 or 64K extension (`S1/S2/S3` are all `0/3` at 8K).
+- **Stage 1 → Stage 3 decouples GDN readout:** Wiping all 24 GDN states right before the question goes `0/9` (`S1 5k`) → `3/9` (`S1 Final`) → `7/9` (`S2 Final`) → `9/9` (`S3 Final`).
+
+All data, Vulkan shaders, & scripts: https://github.com/harsha-gouru/olmicro-vk
 
 ---
 

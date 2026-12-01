@@ -1,0 +1,648 @@
+{
+  "design": {
+    "pins": [
+      "770487",
+      "216739",
+      "126225",
+      "877572",
+      "388389"
+    ],
+    "depths": [
+      0.1,
+      0.5,
+      0.85
+    ],
+    "n_trials_per_scale": 15,
+    "ctx_scales": 4096,
+    "ctx_275m_ckpts": 2048
+  },
+  "scales": {
+    "275M": {
+      "n_layers": 10,
+      "hidden_size": 640,
+      "full_attn_layers": [
+        4,
+        9
+      ],
+      "rel_depths": [
+        0.4,
+        0.9
+      ],
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "wipe_all_gdn": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        }
+      }
+    },
+    "450M": {
+      "n_layers": 15,
+      "hidden_size": 768,
+      "full_attn_layers": [
+        4,
+        9,
+        14
+      ],
+      "rel_depths": [
+        0.267,
+        0.6,
+        0.933
+      ],
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "wipe_all_gdn": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 14,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 4,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 93.3
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "810M": {
+      "n_layers": 15,
+      "hidden_size": 1024,
+      "full_attn_layers": [
+        4,
+        9,
+        14
+      ],
+      "rel_depths": [
+        0.267,
+        0.6,
+        0.933
+      ],
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "wipe_all_gdn": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "1.4B": {
+      "n_layers": 20,
+      "hidden_size": 1280,
+      "full_attn_layers": [
+        4,
+        9,
+        14,
+        19
+      ],
+      "rel_depths": [
+        0.2,
+        0.45,
+        0.7,
+        0.95
+      ],
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "wipe_all_gdn": {
+          "exact_hits": 2,
+          "prefix3_hits": 3,
+          "total": 15,
+          "by_depth": {
+            "0.1": 2,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 13.3
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "by_depth": {
+            "0.1": 5,
+            "0.5": 5,
+            "0.85": 5
+          },
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "2.7B": {
+      "n_layers": 30,
+      "hidden_size": 2560,
+      "full_attn_layers": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        29
+      ],
+      "rel_depths": [
+        0.133,
+        0.3,
+        0.467,
+        0.633,
+        0.8,
+        0.967
+      ],
+      "summary": {
+        "baseline": {
+          "exact_hits": 30,
+          "prefix3_hits": 30,
+          "by_depth": {
+            "0.1": 10,
+            "0.5": 10,
+            "0.85": 10
+          },
+          "rate_pct": 100.0,
+          "total": 30
+        },
+        "wipe_all_gdn": {
+          "exact_hits": 30,
+          "prefix3_hits": 30,
+          "by_depth": {
+            "0.1": 10,
+            "0.5": 10,
+            "0.85": 10
+          },
+          "rate_pct": 100.0,
+          "total": 30
+        },
+        "blind_attn_win64": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0,
+          "total": 30
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 30,
+          "prefix3_hits": 30,
+          "by_depth": {
+            "0.1": 10,
+            "0.5": 10,
+            "0.85": 10
+          },
+          "rate_pct": 100.0,
+          "total": 30
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 30,
+          "prefix3_hits": 30,
+          "by_depth": {
+            "0.1": 10,
+            "0.5": 10,
+            "0.85": 10
+          },
+          "rate_pct": 100.0,
+          "total": 30
+        },
+        "ablate_attn_L14": {
+          "exact_hits": 30,
+          "prefix3_hits": 30,
+          "by_depth": {
+            "0.1": 10,
+            "0.5": 10,
+            "0.85": 10
+          },
+          "rate_pct": 100.0,
+          "total": 30
+        },
+        "ablate_attn_L19": {
+          "exact_hits": 0,
+          "prefix3_hits": 19,
+          "by_depth": {
+            "0.1": 0,
+            "0.5": 0,
+            "0.85": 0
+          },
+          "rate_pct": 0.0,
+          "total": 30
+        },
+        "ablate_attn_L24": {
+          "exact_hits": 28,
+          "prefix3_hits": 28,
+          "by_depth": {
+            "0.1": 9,
+            "0.5": 10,
+            "0.85": 9
+          },
+          "rate_pct": 93.3,
+          "total": 30
+        },
+        "ablate_attn_L29": {
+          "exact_hits": 30,
+          "prefix3_hits": 30,
+          "by_depth": {
+            "0.1": 10,
+            "0.5": 10,
+            "0.85": 10
+          },
+          "rate_pct": 100.0,
+          "total": 30
+        }
+      },
+      "note": "Copied from data/results_hybrid.json (N=30 at 4K)"
+    }
+  },
+  "ckpts_275m": [
+    {
+      "id": "stage1-step0000000",
+      "label": "Step 0",
+      "tokens_b": 0.0,
+      "summary": {
+        "baseline": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "rate_pct": 0.0
+        }
+      }
+    },
+    {
+      "id": "stage1-step0005000",
+      "label": "S1 5k",
+      "tokens_b": 13.1,
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    {
+      "id": "stage1-step0020000",
+      "label": "S1 20k",
+      "tokens_b": 52.4,
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 4,
+          "total": 15,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    {
+      "id": "stage1-step0060000",
+      "label": "S1 60k",
+      "tokens_b": 157.3,
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 1,
+          "prefix3_hits": 10,
+          "total": 15,
+          "rate_pct": 6.7
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    {
+      "id": "stage1-step0161186",
+      "label": "S1 Final",
+      "tokens_b": 422.5,
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 5,
+          "total": 15,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 5,
+          "prefix3_hits": 5,
+          "total": 15,
+          "rate_pct": 33.3
+        }
+      }
+    },
+    {
+      "id": "stage2-step0038147",
+      "label": "S2 Mid",
+      "tokens_b": 522.5,
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 1,
+          "total": 15,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 0,
+          "prefix3_hits": 0,
+          "total": 15,
+          "rate_pct": 0.0
+        }
+      }
+    },
+    {
+      "id": "stage3-step0047684",
+      "label": "S3 64K",
+      "tokens_b": 622.5,
+      "summary": {
+        "baseline": {
+          "exact_hits": 15,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 100.0
+        },
+        "ablate_attn_L4": {
+          "exact_hits": 0,
+          "prefix3_hits": 15,
+          "total": 15,
+          "rate_pct": 0.0
+        },
+        "ablate_attn_L9": {
+          "exact_hits": 1,
+          "prefix3_hits": 1,
+          "total": 15,
+          "rate_pct": 6.7
+        }
+      }
+    }
+  ]
+}
