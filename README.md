@@ -118,6 +118,7 @@ python3 scripts/server.py \
 ```
 
 - [`docs/RETRIEVAL_EMERGENCE.md`](docs/RETRIEVAL_EMERGENCE.md) — Cross-scale (`275M`–`2.7B`) & 8-checkpoint `2.7B` retrieval specialization writeup
+- [How Olmicro finishes a number it read earlier](docs/PHASE_RECALL.md) — Timed layer-19 interventions, source-token exchanges, held-out PINs, and independent CPU/Vulkan comparisons.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Engine layout, 22 compute shaders, 16 KiB LDS speculative verify, and CLI/stdio ablation schema
 - [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) — Exact commands to reproduce the `N=30` / `16K` ablations, `6 × 2K` GDN retention sweep, checkpoint evaluation, and charts
 - [`docs/SOCIAL_THREAD.md`](docs/SOCIAL_THREAD.md) — Direct, technical post & thread matched to `docs/charts/00`–`08`

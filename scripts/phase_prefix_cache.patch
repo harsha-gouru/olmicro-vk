@@ -1,0 +1,155 @@
+--- a/src/olmicro_vk.cpp
++++ b/src/olmicro_vk.cpp
+@@ -1455,10 +1455,11 @@
+     double prefill_ms = 0.0, decode_ms = 0.0;
+     double draft_ms = 0.0, verify_ms = 0.0, commit_ms = 0.0;
+     uint32_t rounds = 0, total_accepted = 0, total_drafted = 0;
+-};
+-
+-static void prefill_prompt(OlmicroEngine& eng, const std::vector<uint32_t>& prompt, size_t count, int32_t wipe_gdn_at = -1) {
+-    size_t i = 0;
++    uint32_t restored_prefix_tokens = 0;
++};
++
++static void prefill_prompt(OlmicroEngine& eng, const std::vector<uint32_t>& prompt, size_t count,
++                           int32_t wipe_gdn_at = -1, size_t i = 0) {
+     while (i < count) {
+         if (wipe_gdn_at >= 0 && (int32_t)i == wipe_gdn_at) {
+             eng.wipe_linear_state();
+@@ -1477,9 +1478,91 @@
+     }
+ }
+ 
++
++// All recurrent GDN/short-convolution state and attention K/V tables reside in
++// buf_state. Non-speculative prefill rewrites its temporaries from its inputs;
++// no scratch, saved speculative projections, or host prediction survives a batch.
++struct PhasePrefixCache {
++    struct Slot {
++        GpuBuf snapshot;
++        std::vector<uint32_t> tokens;
++        int32_t ablated = -1;
++        int32_t muted = -1;
++    };
++    OlmicroEngine& eng;
++    Slot slots[3];  // intact, full layer ablation, output-only mute
++
++    explicit PhasePrefixCache(OlmicroEngine& engine) : eng(engine) {}
++    ~PhasePrefixCache() {
++        for (Slot& slot : slots) eng.vk->free_buf(slot.snapshot);
++    }
++
++    void copy_state(const GpuBuf& src, const GpuBuf& dst) {
++        VkCtx& vk = *eng.vk;
++        VkFlags transfer = VK_PIPELINE_STAGE_TRANSFER_BIT;
++        VkFlags compute = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
++        vk.begin();
++        // Also order the zero fill in reset_state and writes to reused slots.
++        vk.barrier(VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
++                   VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
++                   compute | transfer, transfer);
++        VkBufferCopy copy{0, 0, eng.buf_state.size};
++        vkCmdCopyBuffer(vk.cb, src.buf, dst.buf, 1, &copy);
++        vk.barrier(VK_ACCESS_TRANSFER_WRITE_BIT,
++                   VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_TRANSFER_READ_BIT,
++                   transfer, compute | transfer);
++        vk.submit_and_wait();
++    }
++
++    // Reuse only the two pre-registered phase-recall contexts (with optional
++    // supplied prefix). Their queries are <= 32 tokens. Leaving 128 tokens
++    // untouched places the checkpoint > 64 positions before either question.
++    size_t checkpoint(const std::vector<uint32_t>& prompt) const {
++        for (uint32_t context : {2048u, 4096u}) {
++            if (prompt.size() < context || prompt.size() > context + MAX_BATCH) continue;
++            size_t cut = ((context - 128) / MAX_BATCH) * MAX_BATCH;
++            // This includes sham splits. Reject any internal split, even if
++            // it would leave the effective mute unchanged. Otherwise the
++            // entire prefix uses the same sequence of full MAX_BATCH calls.
++            if (eng.mute.prefill_limit(0, prompt.size() - 1) < cut) return 0;
++            return cut;
++        }
++        return 0;
++    }
++
++    uint32_t prefill(const std::vector<uint32_t>& prompt) {
++        size_t cut = checkpoint(prompt);
++        size_t count = prompt.size() - 1;
++        if (cut == 0) {
++            prefill_prompt(eng, prompt, count);
++            return 0;
++        }
++        int32_t muted = eng.mute.layer_at(0);
++        int32_t ablated = eng.ablate_attn_layer;
++        Slot& slot = slots[ablated >= 0 ? 1 : muted >= 0 ? 2 : 0];
++        bool hit = slot.ablated == ablated && slot.muted == muted && slot.tokens.size() == cut &&
++                   std::equal(slot.tokens.begin(), slot.tokens.end(), prompt.begin());
++        if (hit) {
++            // generate_tokens reset the complete target state before this call.
++            copy_state(slot.snapshot, eng.buf_state);
++        } else {
++            prefill_prompt(eng, prompt, cut);
++            if (!slot.snapshot.buf)
++                slot.snapshot = eng.vk->alloc(eng.buf_state.size, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
++            copy_state(eng.buf_state, slot.snapshot);
++            slot.tokens.assign(prompt.begin(), prompt.begin() + cut);
++            slot.ablated = ablated;
++            slot.muted = muted;
++        }
++        prefill_prompt(eng, prompt, count, -1, cut);
++        return hit ? (uint32_t)cut : 0;
++    }
++};
++
+ static std::vector<uint32_t> generate_tokens(OlmicroEngine& eng, OlmicroEngine* draft, uint32_t spec_k,
+                                              const std::vector<uint32_t>& prompt, uint32_t max_new, float temp,
+-                                             float top_p, uint32_t seed, uint32_t eos, GenStats& gs, int32_t wipe_gdn_at = -1) {
++                                             float top_p, uint32_t seed, uint32_t eos, GenStats& gs, int32_t wipe_gdn_at = -1,
++                                             PhasePrefixCache* cache = nullptr) {
+     eng.reset_state();
+     if (draft) draft->reset_state();
+     gs = {};
+@@ -1488,7 +1571,10 @@
+ 
+     auto t0 = std::chrono::steady_clock::now();
+     uint32_t pos = 0;
+-    prefill_prompt(eng, prompt, prompt.size() - 1, wipe_gdn_at);
++    if (cache && !draft && temp == 0.0f && wipe_gdn_at < 0 && eng.attn_window == 0)
++        gs.restored_prefix_tokens = cache->prefill(prompt);
++    else
++        prefill_prompt(eng, prompt, prompt.size() - 1, wipe_gdn_at);
+     if (wipe_gdn_at >= 0 && (int32_t)(prompt.size() - 1) == wipe_gdn_at) eng.wipe_linear_state();
+     pos = (uint32_t)(prompt.size() - 1);
+ 
+@@ -1653,6 +1739,9 @@
+     }
+ 
+     if (serve_stdio) {
++        PhasePrefixCache cache(eng);
++        const char* cache_flag = std::getenv("OLMICRO_PHASE_CACHE");
++        const bool cache_enabled = cache_flag && std::strcmp(cache_flag, "1") == 0;
+         std::cout << "READY\n" << std::flush;
+         std::string line;
+         while (std::getline(std::cin, line)) {
+@@ -1681,7 +1770,8 @@
+             eng.attn_window_from = req.get("attn_window_from") ? (uint32_t)req.get("attn_window_from")->as_int(0) : attn_window_from;
+             int32_t req_wipe = req.get("wipe_gdn_at") ? (int32_t)req.get("wipe_gdn_at")->as_int(-1) : wipe_gdn_at;
+             GenStats gs{};
+-            auto gen = generate_tokens(eng, draft_ptr, spec_k, prompt, req_max, req_temp, req_top_p, req_seed, eos, gs, req_wipe);
++            auto gen = generate_tokens(eng, draft_ptr, spec_k, prompt, req_max, req_temp, req_top_p, req_seed, eos, gs, req_wipe,
++                                       cache_enabled ? &cache : nullptr);
+             double tok_s = gs.decode_ms > 0.0 ? (double)gen.size() * 1000.0 / gs.decode_ms : 0.0;
+ 
+             std::cout << "{\"generated\":[";
+@@ -1693,7 +1783,10 @@
+                       << ",\"tok_s\":" << tok_s << ",\"rounds\":" << gs.rounds
+                       << ",\"accepted\":" << gs.total_accepted << ",\"drafted\":" << gs.total_drafted
+                       << ",\"draft_ms\":" << gs.draft_ms << ",\"verify_ms\":" << gs.verify_ms
+-                      << ",\"commit_ms\":" << gs.commit_ms << "}\n" << std::flush;
++                      << ",\"commit_ms\":" << gs.commit_ms;
++            if (cache_enabled)
++                std::cout << ",\"restored_prefix_tokens\":" << gs.restored_prefix_tokens;
++            std::cout << "}\n" << std::flush;
+         }
+         return 0;
+     }

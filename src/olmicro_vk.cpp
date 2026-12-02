@@ -586,6 +586,22 @@ struct LayerAddrs {
     uint64_t st_k_cache = 0, st_v_cache = 0;
 };
 
+struct AttentionMute {
+    int32_t layer = -1;
+    uint32_t from = 0, until = 0;
+
+    int32_t layer_at(uint32_t pos) const {
+        return pos >= from && pos < until ? layer : -1;
+    }
+
+    // An explicit layer of -1 can use the same batch boundaries for a sham run.
+    size_t prefill_limit(size_t pos, size_t limit) const {
+        if (pos < from) return std::min<size_t>(limit, from);
+        if (pos < until) return std::min<size_t>(limit, until);
+        return limit;
+    }
+};
+
 struct OlmicroEngine {
     ModelConfig cfg;
     VkCtx* vk = nullptr;
@@ -609,9 +625,38 @@ struct OlmicroEngine {
     std::vector<std::vector<float>> host_A_log, host_dt_bias;
     std::vector<uint32_t> linear_layer_indices;
     int32_t ablate_attn_layer = -1;
+    AttentionMute mute;
     uint32_t attn_window = 0;
     uint32_t attn_window_from = 0;
     bool capture_gdn_a = false;
+
+    const char* configure_attention_mute(const JsonVal& req, bool speculative) {
+        mute = {};
+        const JsonVal* layer = req.get("mute_attn_layer");
+        const JsonVal* from = req.get("mute_attn_from");
+        const JsonVal* until = req.get("mute_attn_until");
+        if (!layer) {
+            return from || until ? "mute bounds require mute_attn_layer" : nullptr;
+        }
+        auto integer_in_range = [](const JsonVal& v, double low, double high) {
+            return v.type == JsonVal::NUM && v.num >= low && v.num <= high && std::floor(v.num) == v.num;
+        };
+        if (!integer_in_range(*layer, -1, (double)layers.size() - 1)) {
+            return "mute_attn_layer must be -1 or an in-range full-attention layer index";
+        }
+        int32_t idx = (int32_t)layer->num;
+        if (idx >= 0 && layers[idx].is_linear) return "mute_attn_layer must be a full-attention layer";
+        if (idx >= 0 && idx == ablate_attn_layer) return "cannot mute and ablate the same attention layer";
+        if ((from && !integer_in_range(*from, 0, max_ctx)) || (until && !integer_in_range(*until, 0, max_ctx))) {
+            return "mute bounds must be integer positions between 0 and max_ctx inclusive";
+        }
+        uint32_t start = from ? (uint32_t)from->num : 0;
+        uint32_t end = until ? (uint32_t)until->num : max_ctx;
+        if (start > end) return "mute_attn_from exceeds mute_attn_until";
+        if (idx >= 0 && start < end && speculative) return "attention muting requires non-speculative decoding";
+        mute = {idx, start, end};
+        return nullptr;
+    }
 
     void init(VkCtx& ctx, const std::string& model_dir, uint32_t max_ctx_len, uint32_t num_draft_snaps = 0) {
         vk = &ctx;
@@ -871,6 +916,7 @@ struct OlmicroEngine {
     }
 
     void record_single_layers(uint32_t pos) {
+        const int32_t muted_layer = mute.layer_at(pos);
         uint32_t H = cfg.hidden_size;
         uint32_t I = cfg.intermediate_size;
         uint32_t key_dim = cfg.linear_num_key_heads * cfg.linear_key_head_dim;
@@ -949,7 +995,7 @@ struct OlmicroEngine {
                 vk->barrier();
             }
 
-            if (L.is_linear || (int32_t)i != ablate_attn_layer) {
+            if (L.is_linear || ((int32_t)i != ablate_attn_layer && (int32_t)i != muted_layer)) {
                 vk->dispatch(vk->p_post_res, PCPostNormResAdd{s_proj_out, L.post_attn_ln, s_x, H, cfg.rms_norm_eps}, 1);
                 vk->barrier();
             }
@@ -1028,6 +1074,8 @@ struct OlmicroEngine {
     // or speculative verify (write_state=0, save_spec=1, out_pred!=nullptr)
     void forward_batch(const uint32_t* toks, uint32_t B, uint32_t pos, bool write_state, bool save_spec,
                        uint32_t* out_pred) {
+        // Prefill splits at both mute boundaries, so every row has the same policy.
+        const int32_t muted_layer = mute.layer_at(pos);
         if (B == 0 || B > MAX_BATCH || pos + B > max_ctx) {
             std::fprintf(stderr, "Bad batch B=%u pos=%u\n", B, pos);
             std::exit(1);
@@ -1116,7 +1164,7 @@ struct OlmicroEngine {
                 vk->barrier();
             }
 
-            if (L.is_linear || (int32_t)i != ablate_attn_layer) {
+            if (L.is_linear || ((int32_t)i != ablate_attn_layer && (int32_t)i != muted_layer)) {
                 vk->dispatch(vk->p_post_res_b, PCPostNormResAdd{s_proj_out, L.post_attn_ln, s_x, H, cfg.rms_norm_eps}, B);
                 vk->barrier();
             }
@@ -1415,8 +1463,8 @@ static void prefill_prompt(OlmicroEngine& eng, const std::vector<uint32_t>& prom
         if (wipe_gdn_at >= 0 && (int32_t)i == wipe_gdn_at) {
             eng.wipe_linear_state();
         }
-        size_t limit = count;
-        if (wipe_gdn_at > (int32_t)i) limit = std::min<size_t>(count, (size_t)wipe_gdn_at);
+        size_t limit = eng.mute.prefill_limit(i, count);
+        if (wipe_gdn_at > (int32_t)i) limit = std::min<size_t>(limit, (size_t)wipe_gdn_at);
         uint32_t chunk = (uint32_t)std::min<size_t>(MAX_BATCH, limit - i);
         bool crosses_window = (eng.attn_window > 0 && i + chunk > eng.attn_window_from);
         if (chunk == 1 || crosses_window) {
@@ -1625,6 +1673,10 @@ int main(int argc, char** argv) {
             uint32_t eos = req.get("eos_token_id") ? (uint32_t)req.get("eos_token_id")->as_int(eng.cfg.eos_token_id)
                                                    : eng.cfg.eos_token_id;
             eng.ablate_attn_layer = req.get("ablate_attn_layer") ? (int32_t)req.get("ablate_attn_layer")->as_int(-1) : ablate_attn_layer;
+            if (const char* err = eng.configure_attention_mute(req, draft_ptr && spec_k > 0 && req_temp <= 0.0f)) {
+                std::cout << "{\"error\":\"" << err << "\"}\n" << std::flush;
+                continue;
+            }
             eng.attn_window = req.get("attn_window") ? (uint32_t)req.get("attn_window")->as_int(0) : attn_window;
             eng.attn_window_from = req.get("attn_window_from") ? (uint32_t)req.get("attn_window_from")->as_int(0) : attn_window_from;
             int32_t req_wipe = req.get("wipe_gdn_at") ? (int32_t)req.get("wipe_gdn_at")->as_int(-1) : wipe_gdn_at;
